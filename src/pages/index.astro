@@ -34,7 +34,7 @@ const description =
           <p class="lede">
             A personal finance app for Malaysian bank statements. It reads your PDFs and CSVs on your own device,
             checks every row against the balances your bank printed, and files your spending into categories you can
-            trust. Your statements never leave your phone.
+            trust.
           </p>
         </div>
         <img class="mascot" src="/kira-mascot.png" alt="Kira the proboscis monkey" width="240" height="240" />
@@ -124,7 +124,9 @@ const description =
       .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-9) var(--space-6); max-width: 640px; }
       label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
       .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-      input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-pill); background: var(--primary); color: var(--ink); }
+      /* #8C8576 and ink-secondary are the Landing Page Audit 2026-10-13 fixes: borders 3:1, placeholder 4.5:1 on cream. */
+      input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-3) var(--space-4); border: 1px solid #8c8576; border-radius: var(--radius-pill); background: var(--primary); color: var(--ink); }
+      input::placeholder { color: var(--ink-secondary); }
       button { font: 600 1rem var(--font-body); padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-pill); background: var(--secondary); color: var(--on-secondary); cursor: pointer; }
       button:hover { background: var(--secondary-strong); }
       button:disabled { opacity: 0.6; cursor: progress; }
