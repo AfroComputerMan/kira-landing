@@ -11,8 +11,9 @@ async function resend(key: string, method: string, path: string, body?: unknown,
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) {
-    const { name } = (await res.json().catch(() => ({}))) as { name?: string };
-    throw new Error(`resend ${method} ${path.split('/')[1]} ${res.status} ${name ?? ''}`.trim());
+    const { name, message } = (await res.json().catch(() => ({}))) as { name?: string; message?: string };
+    const detail = message?.replace(/\S+@\S+/g, '<email>') ?? '';
+    throw new Error(`resend ${method} ${path.split('/')[1]} ${res.status} ${name ?? ''} ${detail}`.trim());
   }
   return res.json();
 }

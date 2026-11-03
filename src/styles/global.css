@@ -4,6 +4,7 @@
   --primary: #f7f3ec;
   --surface: #ffffff;
   --border: #e4dccd;
+  --control-border: #8c8576; /* input and control outlines: 3.3:1 on cream, 3.7:1 on white */
   --secondary: #1f5e45;
   --secondary-strong: #16463a;
   --on-secondary: #ffffff;
