@@ -1,0 +1,45 @@
+/* Colour and layout tokens mirror the Colors and Layout variables in AI Designs/Kira Landing.fig
+   (themselves taken from KiraColors, KiraRadii and KiraSpace in the app). Change both together. */
+:root {
+  --primary: #f7f3ec;
+  --surface: #ffffff;
+  --border: #e4dccd;
+  --secondary: #1f5e45;
+  --secondary-strong: #16463a;
+  --on-secondary: #ffffff;
+  --tertiary: #e2703a;
+  --ink: #1b2420;
+  --ink-secondary: #5b655f;
+  --ink-muted: #646a65;
+  --danger: #b33c36;
+
+  --radius-sm: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-9: 48px;
+
+  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--primary);
+  color: var(--ink);
+  font: 400 16px/1.55 var(--font-body);
+}
+
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.1; margin: 0 0 var(--space-4); }
+h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 800; }
+h2 { font-size: 1.75rem; font-weight: 800; }
+h3 { font-size: 1.25rem; font-weight: 700; }
+p { margin: 0 0 var(--space-4); }
+a { color: var(--secondary); font-weight: 600; }
+
+:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 2px; }
