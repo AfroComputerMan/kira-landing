@@ -15,7 +15,7 @@ npm run dev        # needs the env vars below
 | Name | What |
 |---|---|
 | `TESTERS_GROUP` | The Google Group on the closed test, e.g. `kirakira-testers@googlegroups.com` |
-| `RESEND_API_KEY` | Resend key with full access (a sending-only key can't save contacts) |
+| `RESEND_API_KEY` | Resend key with full access (a sending-only key can't save contacts). Unset: the form answers "Signups aren't open yet" (503) |
 | `RESEND_FROM` | Sender on a domain verified in Resend, e.g. `Kira Kira <hello@example.com>`. Unset: signups are saved but not emailed |
 | `PUBLIC_POSTHOG_KEY` | PostHog project API key, shared with the app (`vars.POSTHOG_TOKEN` in the kira repo); analytics is off when unset |
 | `PUBLIC_POSTHOG_HOST` | `https://us.i.posthog.com` (default, the app's region) |

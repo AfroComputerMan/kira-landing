@@ -22,7 +22,12 @@ export const POST: APIRoute = async ({ request }) => {
     return Response.json({ error: 'Enter a valid email address.' }, { status: 400 });
   }
 
-  // RESEND_FROM stays unset until Kira Kira's domain is verified in Resend: signups are saved, the page shows the steps.
+  // Resend arrives with Kira Kira's domain (Vercel Marketplace). Until then there's no key and signups are refused.
+  if (RESEND_API_KEY === undefined) {
+    log({ ok: false, outcome: 'not_configured', requestId });
+    return Response.json({ error: "Signups aren't open yet. Check back soon." }, { status: 503 });
+  }
+  // With a key but no RESEND_FROM (domain not verified yet), signups are saved and the page shows the steps.
   const emailed = RESEND_FROM !== undefined;
   try {
     await saveContact(RESEND_API_KEY, signup.email);

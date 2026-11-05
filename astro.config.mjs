@@ -6,7 +6,7 @@ export default defineConfig({
   adapter: vercel(),
   env: {
     schema: {
-      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret' }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
       RESEND_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       TESTERS_GROUP: envField.string({ context: 'server', access: 'public' }),
       PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
