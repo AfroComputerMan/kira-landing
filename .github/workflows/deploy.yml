@@ -1,0 +1,31 @@
+# Vercel's GitHub integration can't deploy a private org repo on the Hobby plan, so production deploys run here.
+# Vercel's documented pattern: https://vercel.com/kb/guide/how-can-i-use-github-actions-with-vercel
+# Run it by hand (Actions → Deploy → Run workflow) after changing env vars on Vercel.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+# IDs from .vercel/project.json. Not credentials: they do nothing without the token.
+env:
+  VERCEL_ORG_ID: team_3Y217zWNdDX9FhBrLZLAi3ES
+  VERCEL_PROJECT_ID: prj_Sfjd2jKq6F6X2f6AsKmuh6dL5EzC
+
+jobs:
+  production:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}

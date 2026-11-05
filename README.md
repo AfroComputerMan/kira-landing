@@ -10,6 +10,10 @@ npm test           # signup rules
 npm run dev        # needs the env vars below
 ```
 
+Pushes to `main` deploy to Vercel through `.github/workflows/deploy.yml`, because Vercel's GitHub integration can't deploy a
+private organization repo on the Hobby plan. It needs a Vercel token in the repo secret `VERCEL_TOKEN`.
+After changing env vars on Vercel, run the workflow by hand (Actions → Deploy → Run workflow).
+
 ## Env vars
 
 | Name | What |
