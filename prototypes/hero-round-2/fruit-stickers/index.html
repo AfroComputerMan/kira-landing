@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Kira: drop in your bank statement</title>
+<meta name="description" content="Drop in your bank statement. Kira Kira sorts every ringgit. Reads your PDFs and CSVs on your own device.">
+<link rel="icon" href="../kit/kira-logo.png">
+<link rel="preload" href="../kit/fonts/BricolageGrotesque-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../kit/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<script>
+  document.documentElement.classList.add('js');
+  setTimeout(function () { if (!window.__kira) document.documentElement.classList.remove('js'); }, 2500);
+</script>
+<style>
+@font-face { font-family: 'Bricolage'; src: url(../kit/fonts/BricolageGrotesque-Variable.ttf) format('truetype'); font-weight: 200 800; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(../kit/fonts/Inter-Variable.ttf) format('truetype'); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --cream: #f7f3ec; --stock: #fbf6ea; --surface: #ffffff; --border: #e4dccd;
+  --green: #1f5e45; --green-press: #16463a; --orange: #e2703a; --red: #d8432c; --yellow: #f2c12e;
+  --ink: #1b2420; --ink-2: #5b655f;
+  --display: 'Bricolage', 'Inter', sans-serif; --body: 'Inter', sans-serif;
+  --halftone: radial-gradient(rgba(0, 0, 0, .13) 30%, transparent 34%) 0 0 / 4px 4px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--cream); color: var(--ink); }
+body { font-family: var(--body); -webkit-font-smoothing: antialiased; overflow: hidden; }
+::selection { background: var(--yellow); color: var(--ink); }
+
+.hero {
+  position: relative; height: 100svh; min-height: 620px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr);
+  background: var(--page-speckle, none) 0 0 / 260px, var(--cream);
+}
+
+/* ---------- stickers: die-cut stock + worn ink ---------- */
+.stk {
+  position: relative; display: inline-block; padding: 5px; border-radius: var(--r, 22px);
+  background: var(--speckle, none) 0 0 / 220px, var(--stock);
+  box-shadow: 0 1px 0 rgba(27, 36, 32, .10), 0 10px 18px -12px rgba(27, 36, 32, .45);
+  will-change: transform;
+}
+.ink {
+  display: block; position: relative; border-radius: calc(var(--r, 22px) - 5px);
+  -webkit-mask-image: var(--wear); mask-image: var(--wear);
+  -webkit-mask-size: 240px; mask-size: 240px;
+}
+.oval { --r: 50%; }
+.oval > .ink { border-radius: 50%; }
+.pill { --r: 999px; }
+.ring > .ink { box-shadow: inset 0 0 0 4px var(--green); }
+.fill-green > .ink { background: var(--halftone), var(--green); color: var(--stock); }
+.fill-red > .ink { background: var(--halftone), var(--red); color: var(--stock); }
+.fill-orange > .ink { background: var(--halftone), var(--orange); color: var(--stock); }
+.fill-yellow > .ink { background: var(--halftone), var(--yellow); color: var(--green); }
+
+/* ---------- copy (left / top) ---------- */
+.copy {
+  position: relative; z-index: 5; align-self: center;
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 0 0 0 clamp(28px, 5.6vw, 92px);
+}
+.js .copy .stk, .js .stage > * { visibility: hidden; }
+
+.brand > .ink { display: flex; align-items: center; gap: 12px; padding: 10px 26px 10px 12px; }
+.brand img { width: 52px; height: 52px; border-radius: 13px; display: block; }
+.brand span { font: 800 30px/1 var(--display); letter-spacing: -.02em; color: var(--red); }
+
+h1 { display: flex; flex-direction: column; align-items: flex-start; margin-top: 22px; font-weight: 800; }
+h1 .stk > .ink {
+  font: 800 clamp(30px, 4.05vw, 60px)/.98 var(--display); letter-spacing: -.028em;
+  padding: .3em .5em .36em; max-width: 12.4em; text-wrap: balance;
+}
+h1 .h1a > .ink { color: var(--green); }
+h1 .h1b { margin: -12px 0 0 clamp(14px, 3vw, 46px); }
+.sub { margin: 18px 0 0 6px; }
+.sub > .ink { font: 600 clamp(14.5px, 1.25vw, 18px)/1.3 var(--body); color: var(--green); padding: 12px 22px; box-shadow: inset 0 0 0 2.5px var(--green); text-wrap: balance; }
+.cta { margin: 16px 0 0 clamp(20px, 2.6vw, 40px); text-decoration: none; border-radius: 999px; }
+.cta > .ink {
+  display: flex; align-items: center; gap: 12px; padding: 17px 26px 17px 30px;
+  font: 800 clamp(17px, 1.45vw, 21px)/1 var(--display); letter-spacing: -.01em;
+  box-shadow: inset 0 0 0 2px rgba(251, 246, 234, .9), inset 0 0 0 5px var(--green);
+  transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), background-color .15s;
+}
+.cta svg { width: 22px; height: 22px; flex: none; }
+.cta:hover > .ink { transform: translateY(-2px) rotate(-1deg); }
+.cta:active > .ink { background: var(--halftone), var(--green-press); transform: translateY(1px); }
+.cta:focus-visible { outline: 3px solid var(--orange); outline-offset: 5px; }
+
+/* ---------- stage (right / below), 680 x 820 design units ---------- */
+.stage-box { position: relative; padding: 40px 40px 40px 0; }
+.stage { position: absolute; left: 0; top: 0; width: 680px; height: 820px; transform-origin: 0 0; }
+.stage > * { position: absolute; left: 0; top: 0; }
+
+.statement {
+  left: 60px; top: 95px; width: 560px; height: 630px; border-radius: 6px;
+  background: #fffdf8; border: 1px solid var(--border);
+  box-shadow: 0 34px 60px -34px rgba(27, 36, 32, .45), 0 2px 6px rgba(27, 36, 32, .05);
+  font-variant-numeric: tabular-nums; color: var(--ink); will-change: transform;
+}
+.st-head { height: 128px; padding: 26px 30px 0; display: flex; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.st-head small { display: block; font: 700 10.5px/1 var(--body); letter-spacing: .16em; color: var(--ink-2); }
+.st-head b { display: block; margin-top: 10px; font: 700 18px/1.2 var(--body); }
+.st-head em { display: block; margin-top: 6px; font: 500 12.5px/1.3 var(--body); font-style: normal; color: var(--ink-2); }
+.st-head .r { text-align: right; }
+.st-cols, .row { display: grid; grid-template-columns: 74px 1fr 100px; align-items: center; padding: 0 30px; }
+.st-cols { height: 28px; font: 700 9.5px/1 var(--body); letter-spacing: .14em; color: var(--ink-2); border-bottom: 1px solid var(--border); }
+.st-cols span:last-child, .row span:last-child { text-align: right; }
+.rows { height: 440px; }
+.row { height: 44px; border-bottom: 1px dashed #ece4d5; font: 500 13px/1 var(--body); will-change: transform; transform-origin: 50% 50%; }
+.row span:first-child { color: var(--ink-2); font-size: 12px; }
+.row span:nth-child(2) { font-weight: 650; letter-spacing: .01em; }
+.st-foot { height: 34px; display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 0 30px; font: 600 12.5px/1 var(--body); color: var(--ink-2); }
+.st-foot b { color: var(--ink); }
+
+/* amount sticker: cream speckled stock, green ring, PLU numerals over a translucent yellow overprint */
+.amt { width: 152px; height: 92px; }
+.amt > .ink, .tot > .ink, .tab > .ink { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.amt > .ink { box-shadow: inset 0 0 0 4.5px var(--green); color: var(--green); }
+.amt .m { font: 800 10.5px/1 var(--display); letter-spacing: .12em; margin-top: 2px; }
+.plu { position: relative; display: flex; align-items: flex-start; gap: 3px; margin-top: 3px; }
+.plu::before {
+  content: ''; position: absolute; left: -12px; right: -10px; top: 3px; bottom: -1px; border-radius: 50%;
+  background: radial-gradient(rgba(216, 67, 44, .18) 30%, transparent 34%) 0 0 / 4px 4px, rgba(242, 193, 46, .78);
+  transform: translate(3px, 2px) rotate(-3deg);
+}
+.plu small { position: relative; font: 800 12px/1 var(--display); margin-top: 6px; color: var(--green); }
+.plu b { position: relative; font: 800 46px/.9 var(--display); font-stretch: 75%; letter-spacing: -.01em; color: var(--red); }
+.amt .plu b { font-size: 39px; }
+.rr { --r: 22px; }
+.pebble { --r: 48% 52% 45% 55% / 55% 46% 54% 45%; }
+.pebble > .ink { border-radius: 48% 52% 45% 55% / 55% 46% 54% 45%; }
+
+.tot { width: 176px; height: 106px; }
+.tot > .ink { box-shadow: inset 0 0 0 6px var(--green), inset 0 0 0 8.5px var(--stock); }
+.tot .m { font: 800 10.5px/1 var(--display); letter-spacing: .14em; color: var(--yellow); }
+.tot .plu::before { display: none; }
+.tot .plu small { color: var(--stock); }
+.tot .plu b { color: var(--yellow); font-size: 48px; }
+
+.tab { height: 44px; }
+.tab > .ink { font: 800 18px/1 var(--display); letter-spacing: -.01em; padding: 0 16px 2px; white-space: nowrap; }
+
+/* Kira's oval label */
+.kira { width: 300px; height: 252px; }
+.kira > .ink { height: 100%; overflow: hidden; background: var(--halftone), var(--green); }
+.kira .arc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kira .arc text { font: 800 30px var(--display); font-variation-settings: 'wdth' 75; letter-spacing: .1em; fill: rgba(242, 193, 46, .95); }
+.kira-art { position: absolute; left: 50%; bottom: -6px; width: 188px; margin-left: -94px; }
+.kira-art svg {
+  display: block; width: 100%; height: auto; overflow: visible;
+  filter: drop-shadow(2.5px 0 0 var(--stock)) drop-shadow(-2.5px 0 0 var(--stock)) drop-shadow(0 2.5px 0 var(--stock)) drop-shadow(0 -2.5px 0 var(--stock));
+}
+#kira-eye-left .kira-eye-open { transform: scaleY(var(--el, 1)); }
+#kira-eye-right .kira-eye-open { transform: scaleY(var(--er, 1)); }
+#kira-mouth { transform-box: fill-box; transform-origin: 30% 50%; transform: scale(var(--m, 1)) rotate(var(--mr, 0deg)); }
+#kira-nose { transform-origin: 320px 212px; transform: rotate(var(--nose, 0deg)); }
+
+/* ---------- phone: copy above, stage below ---------- */
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .copy { align-self: start; padding: 18px 16px 0 18px; }
+  .brand > .ink { gap: 9px; padding: 7px 18px 7px 8px; }
+  .brand img { width: 36px; height: 36px; border-radius: 9px; }
+  .brand span { font-size: 22px; }
+  h1 { margin-top: 12px; }
+  h1 .stk > .ink { font-size: 31px; padding: .28em .45em .34em; }
+  h1 .h1b { margin-top: -8px; }
+  .sub { margin-top: 10px; }
+  .sub > .ink { padding: 9px 16px; }
+  .cta { margin-top: 10px; }
+  .cta > .ink { padding: 13px 20px 13px 22px; }
+  .cta svg { width: 18px; height: 18px; }
+  .stage-box { padding: 6px 8px 8px; }
+}
+</style>
+</head>
+<body>
+<main class="hero">
+  <div class="copy">
+    <div class="stk brand pill ring" data-r="-4"><span class="ink"><img src="../kit/kira-logo.png" alt="" width="52" height="52"><span>Kira Kira</span></span></div>
+    <h1>
+      <span class="stk h1a ring" data-r="-2" style="--r:26px"><span class="ink">Drop in your bank statement.</span></span>
+      <span class="stk h1b fill-red" data-r="1.6" style="--r:26px"><span class="ink">Kira Kira sorts every ringgit.</span></span>
+    </h1>
+    <p class="stk sub pill" data-r="-1.2"><span class="ink">Reads your PDFs and CSVs on your own device.</span></p>
+    <a class="stk cta pill fill-green" href="#join" data-r="2.4"><span class="ink">Join the Android test
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+  </div>
+
+  <div class="stage-box" aria-hidden="true">
+    <div class="stage" id="stage">
+      <div class="statement" id="statement">
+        <div class="st-head">
+          <div><small>STATEMENT OF ACCOUNT</small><b>Savings account</b><em>Account •••• 4821</em></div>
+          <div class="r"><small>1 – 31 OCT 2026</small><b>RM 3,215.40</b><em>Opening balance</em></div>
+        </div>
+        <div class="st-cols"><span>DATE</span><span>DESCRIPTION</span><span>AMOUNT (RM)</span></div>
+        <div class="rows" id="rows"></div>
+        <div class="st-foot">Closing balance <b id="closing"></b></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="gsap.min.js"></script>
+<script>
+(() => {
+  const W = 680, H = 820;
+  const stage = document.getElementById('stage');
+  const box = stage.parentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- deterministic print textures: speckled stock, worn ink ----
+  let seed = 7;
+  const rnd = () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const tex = (size, draw) => { const c = document.createElement('canvas'); c.width = c.height = size; draw(c.getContext('2d'), size); return `url(${c.toDataURL('image/png')})`; };
+  const dots = (x, s, n, color, rMax) => { for (let i = 0; i < n; i++) { x.fillStyle = color(); x.beginPath(); x.arc(rnd() * s, rnd() * s, .35 + rnd() ** 3 * rMax, 0, 7); x.fill(); } };
+  const root = document.documentElement.style;
+  root.setProperty('--speckle', tex(220, (x, s) => {
+    dots(x, s, 1100, () => `rgba(${120 + rnd() * 50 | 0},${100 + rnd() * 40 | 0},${70 + rnd() * 30 | 0},${.12 + rnd() * .3})`, 1.3);
+    dots(x, s, 260, () => `rgba(255,255,255,${.5 + rnd() * .5})`, 1.6);
+  }));
+  root.setProperty('--page-speckle', tex(260, (x, s) => dots(x, s, 260, () => `rgba(120,100,70,${.05 + rnd() * .1})`, 1)));
+  root.setProperty('--wear', tex(240, (x, s) => {
+    x.fillStyle = '#000'; x.fillRect(0, 0, s, s); x.globalCompositeOperation = 'destination-out';
+    dots(x, s, 420, () => `rgba(0,0,0,${.35 + rnd() * .6})`, 1.5);
+    for (let i = 0; i < 7; i++) { x.strokeStyle = `rgba(0,0,0,${.25 + rnd() * .3})`; x.lineWidth = .6; x.beginPath(); const a = rnd() * s, b = rnd() * s; x.moveTo(a, b); x.lineTo(a + 18 + rnd() * 30, b + (rnd() - .5) * 6); x.stroke(); }
+  }));
+
+  // ---- the statement (example rows) ----
+  const CATS = [
+    { n: 'makan', cls: 'fill-orange' }, { n: 'transport', cls: 'fill-red' },
+    { n: 'bills', cls: 'fill-green' }, { n: 'shopping', cls: 'fill-yellow' },
+  ];
+  const ROWS = [
+    ['02 OCT', 'MYDIN SUBANG JAYA', 'MYDIN', 86.40, 0],
+    ['03 OCT', 'GRAB* RIDE KL', 'GRAB', 18.00, 1],
+    ['04 OCT', 'TEALIVE SS15', 'TEALIVE', 12.50, 0],
+    ['06 OCT', 'TNB BILL PAYMENT', 'TNB', 142.35, 2],
+    ['09 OCT', 'SHOPEEPAY', 'SHOPEE', 47.90, 3],
+    ['11 OCT', 'PETRONAS PJ', 'PETRONAS', 60.00, 1],
+    ['14 OCT', 'ZUS COFFEE', 'ZUS COFFEE', 9.90, 0],
+    ['17 OCT', 'UNIFI HOME', 'UNIFI', 129.00, 2],
+    ['21 OCT', 'WATSONS 1 UTAMA', 'WATSONS', 32.80, 3],
+    ['25 OCT', "TOUCH 'N GO RELOAD", "TOUCH 'N GO", 25.00, 1],
+  ];
+  const money = (v) => v.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const spent = ROWS.reduce((s, r) => s + r[3], 0);
+  document.getElementById('closing').textContent = 'RM ' + money(3215.40 - spent);
+  const rowsEl = document.getElementById('rows');
+  const rowEls = ROWS.map(([d, desc, , a]) => {
+    const el = document.createElement('div'); el.className = 'row';
+    el.innerHTML = `<span>${d}</span><span>${desc}</span><span>-${money(a)}</span>`;
+    rowsEl.appendChild(el); return el;
+  });
+
+  const make = (cls, html) => { const el = document.createElement('div'); el.className = 'stk ' + cls; el.innerHTML = `<div class="ink">${html}</div>`; stage.appendChild(el); return el; };
+  const SHAPES = ['oval', 'rr', 'pebble'];
+  const ROT = [-6, 5, -3, 7, -8, 3, 6, -5, 4, -7];
+  const tabs = CATS.map((c, r) => make(`tab pill ${c.cls}`, c.n));
+  const amts = ROWS.map(([, , m, a], i) => make(`amt ${SHAPES[i % 3]}`, `<span class="m">${m}</span><span class="plu"><small>RM</small><b>${money(a)}</b></span>`));
+  const tots = CATS.map((c, r) => {
+    const t = ROWS.filter((row) => row[4] === r).reduce((s, row) => s + row[3], 0);
+    return make('tot oval fill-green', `<span class="m">TOTAL</span><span class="plu"><small>RM</small><b>${money(t)}</b></span>`);
+  });
+  const kira = make('kira oval', `<svg class="arc" viewBox="0 0 290 242"><path id="kira-arc" d="M40 140 A 105 92 0 0 1 250 140" fill="none"/><text text-anchor="middle"><textPath href="#kira-arc" startOffset="50%">KIRA KIRA</textPath></text></svg><div class="kira-art"></div>`);
+
+  // ---- geometry (stage units) ----
+  const onStatement = (i) => ({ x: 340 + (i % 2 ? 105 : -105) + ((i * 37) % 17 - 8), y: 95 + 156 + 44 * i + 22, rot: ROT[i] * .7 });
+  const rowY = (r) => 362 + r * 118;
+  const slots = {};
+  ROWS.forEach((row, i) => (slots[row[4]] ||= []).push(i));
+  const target = {};
+  Object.entries(slots).forEach(([r, list]) => {
+    const xs = list.length === 3 ? [178, 301, 424] : [204, 350];
+    list.forEach((i, k) => (target[i] = { x: xs[k], y: rowY(+r) + ((i * 29) % 13 - 6), rot: ROT[(i + 3) % 10] * .75 }));
+  });
+  const KX = 372, KY = 196;
+
+  const fit = () => {
+    const r = box.getBoundingClientRect();
+    const cs = getComputedStyle(box);
+    const pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight), pt = parseFloat(cs.paddingTop), pb = parseFloat(cs.paddingBottom);
+    const bw = r.width - pl - pr, bh = r.height - pt - pb;
+    const s = Math.min(bw / W, bh / H);
+    const ox = pl + (bw - W * s) / 2, oy = pt + (innerWidth <= 760 ? 0 : (bh - H * s) / 2);
+    stage.style.transform = `translate(${ox}px, ${oy}px) scale(${s})`;
+    return { s, left: r.left + ox };
+  };
+  let geo = fit();
+  addEventListener('resize', () => { geo = fit(); });
+
+  const loadArt = fetch('../kit/kira-mascot-eyes.svg').then((r) => r.text()).then((svg) => {
+    const art = kira.querySelector('.kira-art');
+    art.innerHTML = svg;
+    const el = art.querySelector('svg');
+    el.removeAttribute('width'); el.removeAttribute('height');
+    el.setAttribute('viewBox', '56 48 528 548');
+    el.setAttribute('aria-hidden', 'true');
+  });
+  const fontsReady = Promise.race([Promise.all([document.fonts.load('800 40px Bricolage'), document.fonts.load('600 16px Inter')]), new Promise((r) => setTimeout(r, 1200))]);
+
+  Promise.all([loadArt, fontsReady]).then(build);
+
+  function build() {
+    window.__kira = true;
+    const q = (s) => kira.querySelector(s);
+    const eyeL = { open: q('#kira-eye-left .kira-eye-open'), closed: q('#kira-eye-left .kira-eye-closed') };
+    const eyeR = { open: q('#kira-eye-right .kira-eye-open'), closed: q('#kira-eye-right .kira-eye-closed') };
+    const svgRoot = q('.kira-art svg');
+    const P = 700;
+
+    const copy = [...document.querySelectorAll('.copy .stk')];
+    gsap.set([...amts, ...tots, ...tabs, kira], { xPercent: -50, yPercent: -50, transformPerspective: P });
+    amts.forEach((el, i) => { const p = onStatement(i); gsap.set(el, { x: p.x, y: p.y, rotation: p.rot, rotationX: -90, autoAlpha: 0, zIndex: 10 + i }); });
+    tabs.forEach((el, r) => gsap.set(el, { xPercent: 0, transformOrigin: '0% 50%', x: -8, y: rowY(r) - 2, rotation: -5 + r * 2.5, autoAlpha: 0, zIndex: 35 }));
+    tots.forEach((el, r) => gsap.set(el, { x: 590, y: rowY(r) + 2, rotation: [-4, 3, -2, 5][r], autoAlpha: 0, zIndex: 40 + r }));
+    gsap.set(kira, { autoAlpha: 0, zIndex: 60 });
+    gsap.set(rowEls, { transformPerspective: P });
+    gsap.set('#statement', { autoAlpha: 1 });
+    svgRoot.style.setProperty('--el', 1); svgRoot.style.setProperty('--er', 1);
+
+    const tl = gsap.timeline({ paused: true });
+
+    // beat 1: statement slides up at right, copy stickers slap on at left
+    tl.fromTo('#statement', { y: 860, rotation: 4 }, { y: 0, rotation: 0, duration: .85, ease: 'back.out(1.1)' }, .05);
+    copy.forEach((el, i) => {
+      const r = +el.dataset.r;
+      tl.fromTo(el, { autoAlpha: 0, scale: 1.45, rotation: r + (i % 2 ? -9 : 9) }, { autoAlpha: 1, scale: 1, rotation: r, duration: .44, ease: 'back.out(2.3)' }, .18 + i * .13);
+    });
+
+    // beat 2: the turn, rows flip over in a travelling wave, their backs are stickers
+    const T2 = 1.25;
+    rowEls.forEach((row, i) => {
+      const t = T2 + i * .07;
+      tl.to(row, { rotationX: 90, duration: .19, ease: 'power2.in' }, t);
+      tl.set(amts[i], { autoAlpha: 1 }, t + .19);
+      tl.fromTo(amts[i], { rotationX: -90, scale: .78 }, { rotationX: 0, scale: 1, duration: .5, ease: 'back.out(1.9)', immediateRender: false }, t + .19);
+    });
+
+    // beat 3: stickers peel off and fall into four category rows, each ending in a total
+    const T3 = 2.62;
+    tl.to('#statement', { y: 900, rotation: -5, duration: .62, ease: 'power3.in' }, T3 + .14);
+    tabs.forEach((el, r) => tl.fromTo(el, { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: .4, ease: 'back.out(2.4)' }, T3 + .05 + r * .08));
+    const landed = [0, 0, 0, 0];
+    ROWS.forEach((row, i) => {
+      const t = T3 + i * .05, el = amts[i], g = target[i];
+      tl.set(el, { zIndex: 20 + i }, t);
+      tl.to(el, { scale: 1.12, rotationX: -24, rotationY: i % 2 ? -10 : 10, duration: .14, ease: 'power2.out' }, t);
+      tl.to(el, { x: g.x, y: g.y, rotation: g.rot, duration: .56, ease: 'back.out(1.3)' }, t + .1);
+      tl.to(el, { rotationX: 0, rotationY: 0, duration: .38, ease: 'power2.inOut' }, t + .16);
+      tl.to(el, { scale: 1, duration: .34, ease: 'back.out(2.8)' }, t + .46);
+      landed[row[4]] = Math.max(landed[row[4]], t + .56);
+    });
+    tots.forEach((el, r) => {
+      const rot = gsap.getProperty(el, 'rotation');
+      tl.fromTo(el, { autoAlpha: 0, scale: 1.7, rotation: rot + 14 }, { autoAlpha: 1, scale: 1, rotation: rot, duration: .42, ease: 'back.out(2.6)' }, landed[r] + .04);
+    });
+
+    // beat 4: Kira's oval label rolls in from the frame edge, lands on the pile, opens both eyes, winks
+    const T4 = 3.82;
+    const startX = (innerWidth - geo.left) / geo.s + 170;
+    const roll = ((startX - KX) / 125) * 57.3;
+    tl.set(kira, { x: startX, y: KY, rotation: roll, autoAlpha: 1 }, T4);
+    tl.to(kira, { x: KX, duration: .8, ease: 'power3.out' }, T4);
+    tl.to(kira, { rotation: 0, duration: .98, ease: 'back.out(1.8)' }, T4);
+    tl.to(kira, { y: KY - 34, duration: .3, ease: 'power2.out' }, T4 + .1);
+    tl.to(kira, { y: KY, duration: .26, ease: 'power2.in' }, T4 + .4);
+    tl.to(kira, { scaleX: 1.07, scaleY: .91, duration: .07, ease: 'power2.out' }, T4 + .66);
+    tl.to(kira, { scaleX: 1, scaleY: 1, duration: .5, ease: 'back.out(3)' }, T4 + .73);
+    tl.to(amts.filter((_, i) => ROWS[i][4] === 0).concat(tots[0], tabs[0]), { y: '+=7', duration: .08, ease: 'power2.out', yoyo: true, repeat: 1 }, T4 + .66);
+    tl.fromTo(svgRoot, { '--nose': '-12deg' }, { '--nose': '0deg', duration: 1.2, ease: 'elastic.out(1, .32)' }, T4 + .7);
+
+    const T5 = T4 + .95;
+    tl.to([eyeL.closed, eyeR.closed], { opacity: 0, duration: .06 }, T5);
+    tl.set([eyeL.open, eyeR.open], { opacity: 1 }, T5);
+    tl.fromTo(svgRoot, { '--el': .1, '--er': .1 }, { '--el': 1, '--er': 1, duration: .34, ease: 'back.out(2.6)' }, T5);
+    tl.to(svgRoot, { '--m': 1.08, duration: .3, ease: 'back.out(2)' }, T5);
+    const TW = T5 + .48;
+    tl.to(svgRoot, { '--er': .08, duration: .09, ease: 'power2.in' }, TW);
+    tl.set(eyeR.open, { opacity: 0 }, TW + .09);
+    tl.set(eyeR.closed, { opacity: 1 }, TW + .09);
+    tl.to(svgRoot, { '--m': 1.16, '--mr': '-5deg', duration: .14, ease: 'power2.out' }, TW);
+    tl.to(kira, { rotation: -3, duration: .14, ease: 'power2.out' }, TW);
+    tl.set(eyeR.closed, { opacity: 0 }, TW + .45);
+    tl.set(eyeR.open, { opacity: 1 }, TW + .45);
+    tl.to(svgRoot, { '--er': 1, duration: .28, ease: 'back.out(2.4)' }, TW + .45);
+    tl.to(svgRoot, { '--m': 1.08, '--mr': '0deg', duration: .4, ease: 'back.out(2)' }, TW + .45);
+    tl.to(kira, { rotation: 0, duration: .5, ease: 'back.out(2)' }, TW + .45);
+
+    if (reduce) { tl.progress(1); return; }
+    tl.eventCallback('onComplete', idle);
+    tl.play();
+
+    // resting loop: Kira blinks, a sticker re-flips, the label rocks a little
+    function idle() {
+      gsap.fromTo(kira, { rotation: 0 }, { rotation: 1.6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+      const blink = () => {
+        gsap.timeline()
+          .to(svgRoot, { '--el': .08, '--er': .08, duration: .08, ease: 'power2.in' })
+          .to(svgRoot, { '--el': 1, '--er': 1, duration: .2, ease: 'back.out(2)' })
+          .fromTo(svgRoot, { '--nose': '4deg' }, { '--nose': '0deg', duration: .9, ease: 'elastic.out(1, .4)' }, .05);
+        gsap.delayedCall(2.8 + Math.random() * 1.6, blink);
+      };
+      const flips = [...amts, ...tots];
+      let last = -1;
+      const reflip = () => {
+        let k; do { k = Math.floor(Math.random() * flips.length); } while (k === last);
+        last = k;
+        const el = flips[k];
+        gsap.timeline()
+          .to(el, { rotationY: 90, scale: 1.08, duration: .17, ease: 'power2.in' })
+          .set(el, { rotationY: -90 })
+          .to(el, { rotationY: 0, duration: .5, ease: 'back.out(2.2)' })
+          .to(el, { scale: 1, duration: .32, ease: 'back.out(3)' }, '<.12');
+        gsap.delayedCall(2.1 + Math.random() * 1.2, reflip);
+      };
+      gsap.delayedCall(.6, reflip);
+      gsap.delayedCall(1.6, blink);
+    }
+  }
+})();
+</script>
+</body>
+</html>
