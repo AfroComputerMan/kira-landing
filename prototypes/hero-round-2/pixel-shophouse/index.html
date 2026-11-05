@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Kira: budgeting for Malaysians</title>
+<meta name="description" content="Drop in your bank statement. Kira Kira sorts every ringgit.">
+<link rel="preload" href="../kit/fonts/BricolageGrotesque-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../kit/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face { font-family: 'Bricolage'; src: url(../kit/fonts/BricolageGrotesque-Variable.ttf) format('truetype'); font-weight: 200 800; font-display: block; }
+@font-face { font-family: 'Inter'; src: url(../kit/fonts/Inter-Variable.ttf) format('truetype'); font-weight: 100 900; font-display: block; }
+:root { --cream: #f7f3ec; --green: #1f5e45; --green-d: #16463a; --ink: #1b2420; --ink-2: #5b655f; --orange: #e2703a; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: var(--cream); color: var(--ink); }
+body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; }
+#scene { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+.nav { position: absolute; z-index: 2; top: 30px; left: clamp(20px, 6vw, 88px); display: flex; align-items: center; gap: 12px;
+  font: 800 23px/1 'Bricolage', sans-serif; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.nav img { width: 42px; height: 42px; display: block; }
+.copy { position: absolute; z-index: 2; left: clamp(20px, 6vw, 88px); top: 50%; transform: translateY(-46%); width: min(540px, 40vw); }
+h1 { font: 800 clamp(40px, 4.3vw, 64px)/1.02 'Bricolage', sans-serif; letter-spacing: -0.025em; }
+h1 .accent { color: var(--green); }
+#hcanvas { position: absolute; left: 0; top: 0; pointer-events: none; }
+.copy p { margin-top: 24px; max-width: 29em; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+.cta { display: inline-block; margin-top: 32px; padding: 17px 26px 16px; background: var(--green); color: #fff;
+  font: 600 17px/1 'Inter', sans-serif; text-decoration: none; box-shadow: 0 5px 0 var(--green-d); transition: transform .12s, box-shadow .12s; }
+.cta:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--green-d); }
+.cta:active { transform: translateY(5px); box-shadow: 0 0 0 var(--green-d); }
+.cta:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+@media (max-width: 859px) {
+  .nav { top: 18px; left: 20px; font-size: 20px; gap: 10px; }
+  .nav img { width: 36px; height: 36px; }
+  .copy { top: 78px; left: 20px; right: 20px; width: auto; transform: none; }
+  h1 { font-size: 33px; }
+  .copy p { margin-top: 12px; font-size: 15px; line-height: 1.5; }
+  .cta { margin-top: 18px; padding: 15px 22px 14px; font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<main class="hero">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <a class="nav" href="/" aria-label="Kira Kira home"><img src="../kit/kira-logo.png" alt="" width="42" height="42">Kira Kira</a>
+  <div class="copy">
+    <h1 id="headline">Drop in your bank statement. <span class="accent">Kira Kira sorts every ringgit.</span></h1>
+    <canvas id="hcanvas" aria-hidden="true"></canvas>
+    <p>Reads your PDFs and CSVs on your own device, and checks every row against the balances your bank printed.</p>
+    <a class="cta" href="#join">Join the Android test</a>
+  </div>
+</main>
+<script src="hero.js"></script>
+</body>
+</html>

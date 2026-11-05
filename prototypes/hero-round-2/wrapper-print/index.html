@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kira Kira: Drop in your bank statement. Kira Kira sorts every ringgit.</title>
+<meta name="description" content="Drop in your bank statement. Kira Kira sorts every ringgit. Reads your PDFs and CSVs on your own device.">
+<link rel="icon" href="../kit/kira-logo.png">
+<link rel="preload" href="../kit/fonts/BricolageGrotesque-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../kit/fonts/Inter-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(../kit/fonts/BricolageGrotesque-Variable.ttf) format("truetype");font-weight:200 800;font-stretch:75% 100%;font-display:block}
+@font-face{font-family:"Inter";src:url(../kit/fonts/Inter-Variable.ttf) format("truetype");font-weight:100 900;font-display:block}
+:root{
+  --cream:#f7f3ec;--green:#1f5e45;--green-d:#16463a;--orange:#e2703a;
+  --paper:#fcfaf5;
+  --wax:color-mix(in srgb,#f7f3ec 84%,#e2703a 16%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--cream);color:var(--green);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,47fr) minmax(0,53fr);overflow:hidden;isolation:isolate}
+.copy{align-self:center;padding:56px 24px 56px clamp(40px,6.6vw,104px);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px;font:800 30px/1 Bricolage;letter-spacing:-.01em}
+.brand img{width:54px;height:54px;border-radius:13px;display:block}
+h1{font:800 clamp(46px,5.3vw,80px)/.98 Bricolage;letter-spacing:-.028em;margin-top:44px;max-width:9.6em}
+h1 .w{display:inline-block}
+h1 .o{color:var(--orange)}
+.lede{font:500 clamp(20px,1.75vw,26px)/1.36 Inter;margin-top:28px;max-width:22ch;letter-spacing:-.01em}
+.cta{margin-top:36px}
+.btn{display:inline-block;background:var(--green);color:var(--cream);font:800 24px/1 Bricolage;letter-spacing:-.005em;padding:23px 34px 24px;border-radius:8px;text-decoration:none;transition:background-color .2s}
+.btn:hover{background:var(--green-d)}
+.btn:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.rules{display:flex;flex-direction:column;gap:4px;margin-top:40px;width:min(340px,70%)}
+.rules i{display:block;height:3px;background:var(--green);border-radius:2px}
+.rules i:nth-child(2){width:86%}.rules i:nth-child(3){width:72%}
+
+.stage-wrap{position:relative;min-height:380px}
+.stage{position:absolute;left:0;top:0;width:600px;height:700px;transform-origin:0 0}
+.stage *{position:absolute}
+
+/* roll + statement */
+.roll{left:96px;top:38px;width:408px;height:62px;border-radius:9px;z-index:4;
+  background:linear-gradient(180deg,#e6dfd0 0%,#fffdf8 30%,#f7f2e8 58%,#e0d8c7 88%,#d5ccb9 100%);
+  box-shadow:0 10px 18px -12px rgba(31,94,69,.35);overflow:hidden}
+.roll .ln{left:0;top:30px;height:3px;border-radius:2px;background:var(--green);will-change:transform,opacity}
+.cap{top:36px;width:22px;height:66px;border-radius:50%;z-index:5;background:radial-gradient(closest-side,var(--green) 0 26%,#efe8da 30% 78%,#d8cfbc 100%);box-shadow:inset 0 0 0 2px rgba(31,94,69,.25)}
+.cap.l{left:86px}.cap.r{left:492px}
+.mask{left:100px;top:92px;width:400px;height:608px;overflow:hidden;z-index:3}
+.strip{left:20px;top:0;width:360px;height:530px;background:var(--paper);box-shadow:0 18px 30px -18px rgba(31,94,69,.35),0 1px 0 rgba(31,94,69,.08);will-change:transform}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:-11px;height:11px;
+  background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/16px 11px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/16px 11px;}
+.st-title{left:22px;top:20px;font:800 46px/1 Bricolage;font-stretch:75%;letter-spacing:.01em}
+.st-month{right:22px;top:28px;font:700 14px/1 Inter;letter-spacing:.08em}
+.st-month b{display:block;font:800 22px/1 Bricolage;font-stretch:75%;letter-spacing:.02em;margin-top:4px;position:static;text-align:right}
+.st-rules{left:22px;right:22px;top:76px;height:13px;border-top:2.5px solid var(--green);border-bottom:2.5px solid var(--green)}
+.st-rules::after{content:"";position:absolute;left:0;right:0;top:3px;height:2.5px;background:var(--green)}
+.st-open{left:22px;right:22px;top:96px;display:flex;justify-content:space-between;font:600 13px/18px Inter;opacity:.85}
+.st-open span,.st-close span{position:static}
+.row{left:22px;width:316px;height:36px;font:600 18px/36px Inter;color:var(--green);white-space:nowrap}
+.row .d,.row .m,.row .a{top:0}
+.row .d{left:0;font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.8}
+.row .m{left:58px}
+.row .a{right:0;font-weight:600;font-variant-numeric:tabular-nums;font-size:17px}
+.st-close{left:22px;right:22px;top:414px;height:100px;border-top:2.5px dashed var(--green)}
+.st-close .lbl{position:absolute;left:0;top:18px;font:600 13px/1 Inter;letter-spacing:.06em;text-transform:uppercase}
+.st-close .bal{position:absolute;left:0;top:40px;font:800 40px/1 Bricolage;font-stretch:80%;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tick{right:-2px;top:26px;width:56px;height:56px}
+
+/* slips */
+.slip{width:165px;height:190px;left:0;top:0;z-index:4;background-color:var(--wax);background-size:165px 190px;
+  box-shadow:0 14px 26px -16px rgba(150,70,30,.45),inset 0 0 0 1px rgba(255,255,255,.45);color:var(--orange);overflow:hidden;will-change:transform,opacity}
+.slip .rev{left:-6px;bottom:30px;font:800 74px/1 Bricolage;font-stretch:75%;opacity:.11;transform:scaleX(-1);filter:blur(.6px);white-space:nowrap}
+.slip .cat{left:14px;top:12px;font:800 46px/1 Bricolage;font-stretch:75%;letter-spacing:-.005em}
+.slip .lnx{left:16px;font:600 15px/26px Inter;white-space:nowrap}
+.slip .foot{left:14px;right:12px;bottom:12px;height:34px}
+.slip .foot i{left:0;height:2.5px;background:var(--orange);border-radius:2px}
+.slip .foot i:nth-child(1){top:6px;right:100px}.slip .foot i:nth-child(2){top:15.5px;right:100px}.slip .foot i:nth-child(3){top:25px;right:100px}
+.slip .price{right:0;top:0;width:94px;height:34px;background:var(--orange);color:var(--wax);font:800 19px/34px Bricolage;font-stretch:82%;text-align:center;font-variant-numeric:tabular-nums;border-radius:2px}
+
+.fly{z-index:7;left:0;top:0;transform-origin:0 18px;will-change:transform,opacity}
+.kira{left:160px;top:328px;width:280px;height:280px;z-index:5;will-change:transform,opacity}
+.kira svg{position:static;width:100%;height:100%;display:block}
+
+.grain{position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.55}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .copy{align-self:start;padding:24px 22px 0}
+  .brand{font-size:24px;gap:11px}
+  .brand img{width:42px;height:42px;border-radius:10px}
+  h1{font-size:clamp(34px,10vw,46px);margin-top:22px;line-height:.98}
+  .lede{font-size:16.5px;margin-top:14px;max-width:30ch}
+  .cta{margin-top:20px}
+  .btn{font-size:18px;padding:16px 22px 17px}
+  .rules{display:none}
+}
+</style>
+</head>
+<body>
+<main class="hero">
+  <section class="copy">
+    <div class="brand" data-in="0.05"><img src="../kit/kira-logo.png" alt="" width="54" height="54">Kira Kira</div>
+    <h1 id="h1">Drop in your bank statement. Kira Kira sorts <span class="o">every ringgit.</span></h1>
+    <p class="lede" data-in="0.42">Reads your PDFs and CSVs on your own device.</p>
+    <div class="cta" data-in="0.52"><a class="btn" href="#join">Join the Android test</a></div>
+    <div class="rules" data-in="0.62" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+  <div class="stage-wrap" id="wrap" aria-hidden="true">
+    <div class="stage" id="stage">
+      <div class="roll" id="roll"></div>
+      <div class="cap l"></div><div class="cap r"></div>
+      <div class="mask"><div class="strip" id="strip">
+        <div class="st-title">STATEMENT</div>
+        <div class="st-month">OCT<b>2026</b></div>
+        <div class="st-rules"></div>
+        <div class="st-open"><span>Opening balance</span><span>RM 2,480.00</span></div>
+        <div class="st-close"><span class="lbl">Closing balance</span><span class="bal">RM 1,960.65</span>
+          <svg class="tick" viewBox="0 0 56 56" fill="none" stroke="#1f5e45" stroke-linecap="round" stroke-linejoin="round">
+            <circle id="tickC" cx="28" cy="28" r="25" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 28 28)"/>
+            <path id="tickP" d="M16 29 l8 8 l16 -18" stroke-width="5" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+          </svg>
+        </div>
+      </div></div>
+      <div class="kira" id="kira"></div>
+    </div>
+  </div>
+  <canvas class="grain" id="grain"></canvas>
+</main>
+<script>
+(() => {
+  const ROWS = [
+    ['02 Oct', 'Mydin', 86.40, 0], ['04 Oct', 'Grab', 18.00, 1], ['07 Oct', 'TNB', 132.75, 2], ['11 Oct', 'Shopee', 45.90, 3],
+    ['15 Oct', 'ZUS Coffee', 14.50, 0], ['19 Oct', 'Petronas', 60.00, 1], ['23 Oct', 'Unifi', 129.00, 2], ['28 Oct', 'Watsons', 32.80, 3],
+  ];
+  const CATS = ['makan', 'transport', 'bil', 'belanja'];
+  const SLIP = [[122.5, 262, -1.6], [312.5, 262, 1.2], [122.5, 472, 1.0], [312.5, 472, -0.9]]; // x, y, resting tilt
+  const PART = [-1, 1, -1, 1];
+  let partMax = 150; // how far the slips part, capped so they stay on screen
+  const STRIP_L = 530, U_START = 34, U_STUB = 126, MASK_TOP = 92, ROW_TOP = 120;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const stage = $('#stage'), strip = $('#strip'), roll = $('#roll'), kira = $('#kira');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RM = (n) => 'RM ' + n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // easing
+  const clamp = (x) => (x < 0 ? 0 : x > 1 ? 1 : x);
+  const seg = (t, a, d) => clamp((t - a) / d);
+  const eo = (p) => 1 - Math.pow(1 - p, 3);
+  const eo5 = (p) => 1 - Math.pow(1 - p, 5);
+  const eio = (p) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
+  const lerp = (a, b, p) => a + (b - a) * p;
+  const mix = (c1, c2, p) => `rgb(${c1.map((v, i) => Math.round(lerp(v, c2[i], p))).join(',')})`;
+  const GREEN = [31, 94, 69], ORANGE = [226, 112, 58];
+
+  // headline words
+  const h1 = $('#h1');
+  const words = [];
+  const wrapWords = (node) => {
+    for (const n of [...node.childNodes]) {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach((part) => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) frag.append(part);
+          else { const s = document.createElement('span'); s.className = 'w'; s.textContent = part; frag.append(s); words.push(s); }
+        });
+        n.replaceWith(frag);
+      } else wrapWords(n);
+    }
+  };
+  wrapWords(h1);
+  const intro = [...document.querySelectorAll('[data-in]')].map((el) => [el, +el.dataset.in]);
+
+  // roll ink lines (print on the roll, turning)
+  const rollLines = [0, 1, 2, 3, 4, 5, 6, 7].map((k) => {
+    const el = document.createElement('div');
+    el.className = 'ln';
+    const w = [230, 150, 270, 120, 200, 250, 90, 180][k];
+    el.style.width = w + 'px';
+    el.style.left = 204 - w / 2 + [10, -30, 0, 40, -20, 6, -50, 24][k] + 'px';
+    roll.append(el);
+    return { el, a: (k / 8) * Math.PI * 2 };
+  });
+
+  // statement rows (inside strip) and their flying twins (stage level)
+  const rowHTML = ([d, m, a]) => `<span class="d">${d}</span><span class="m">${m}</span><span class="a">${RM(a)}</span>`;
+  const rows = ROWS.map((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'row';
+    el.style.top = ROW_TOP + i * 36 + 'px';
+    el.innerHTML = rowHTML(r);
+    strip.append(el);
+    const fly = document.createElement('div');
+    fly.className = 'row fly';
+    fly.innerHTML = rowHTML(r);
+    stage.append(fly);
+    return { el, fly, d: fly.querySelector('.d'), a: fly.querySelector('.a'), cat: r[3], slot: i >> 2, amt: r[2],
+      hx: [-8, 10, -4, 12, -12, 6, -6, 9][i], hr: [-2.4, 1.6, -1.2, 2.2, -1.8, 1.1, -2.6, 1.9][i] };
+  });
+
+  // slips
+  const crease = creaseTexture();
+  const slips = CATS.map((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'slip';
+    el.style.backgroundImage = `url(${crease})`;
+    el.style.backgroundPosition = `${-i * 37}px ${-i * 53}px`;
+    el.innerHTML = `<div class="rev">${c}</div><div class="cat">${c}</div>` +
+      rows.filter((r) => r.cat === i).map((r) => `<div class="lnx" style="top:${68 + r.slot * 26}px">${ROWS[rows.indexOf(r)][1]}</div>`).join('') +
+      `<div class="foot"><i></i><i></i><i></i><div class="price">RM 0.00</div></div>`;
+    stage.insertBefore(el, stage.firstChild);
+    return { el, price: el.querySelector('.price'), lines: [...el.querySelectorAll('.lnx')], last: '' };
+  });
+  rows.forEach((r) => (r.line = slips[r.cat].lines[r.slot]));
+
+  // kira
+  let eyes = null;
+  const kiraReady = fetch('../kit/kira-mascot-eyes.svg').then((r) => r.text()).then((svg) => {
+    kira.innerHTML = svg;
+    const s = kira.querySelector('svg');
+    s.removeAttribute('width'); s.removeAttribute('height');
+    const eye = (id) => ({ open: kira.querySelector(`#${id} .kira-eye-open`), closed: kira.querySelector(`#${id} .kira-eye-closed`) });
+    eyes = { l: eye('kira-eye-left'), r: eye('kira-eye-right'), mouth: kira.querySelector('#kira-mouth') };
+    eyes.mouth.style.transformBox = 'fill-box';
+    eyes.mouth.style.transformOrigin = '50% 30%';
+  });
+
+  // layout: scale the 600x700 stage into its box
+  const wrap = $('#wrap');
+  function layout() {
+    const b = wrap.getBoundingClientRect();
+    const narrow = innerWidth <= 760;
+    const pad = narrow ? 6 : 28;
+    const s = Math.min((b.width - pad * 2) / 600, (b.height - pad * 2) / 700);
+    const ox = (b.width - 600 * s) / 2;
+    partMax = Math.min(150, 600 + ox / s - 477.5 - 8 / s + 14);
+    stage.style.transform = `translate(${ox}px, ${(b.height - 700 * s) / 2}px) scale(${s})`;
+  }
+  layout();
+  addEventListener('resize', layout);
+
+  // timeline
+  const T = {
+    unspool: [0.2, 1.25], lift: 1.5, rewind: [2.5, 0.7], drop: 1.58, rain: 1.8, rainGap: 0.08, rainDur: 0.64,
+    tick: 3.25, part: [3.8, 0.9], kira: [3.95, 0.9], close: [4.5, 0.5], open: 5.15, wink: 5.78, unwink: 6.22, settle: 6.5,
+  };
+  const set = (el, k, v) => { if (el['_' + k] !== v) { el['_' + k] = v; el.style[k] = v; } };
+
+  function render(t, still) {
+    // copy
+    words.forEach((w, i) => {
+      const p = eo5(seg(t, 0.12 + i * 0.035, 0.7));
+      set(w, 'transform', `translateY(${((1 - p) * 0.45).toFixed(3)}em)`);
+      set(w, 'opacity', p.toFixed(3));
+    });
+    intro.forEach(([el, a]) => {
+      const p = eo5(seg(t, a, 0.7));
+      set(el, 'transform', `translateY(${((1 - p) * 18).toFixed(2)}px)`);
+      set(el, 'opacity', p.toFixed(3));
+    });
+
+    // roll: appear, unspool, rewind
+    const rp = eo(seg(t, 0, 0.45));
+    const rollT = `translateY(${((1 - rp) * -18).toFixed(2)}px)`;
+    set(roll, 'transform', rollT); set(roll, 'opacity', rp.toFixed(3));
+    document.querySelectorAll('.cap').forEach((c) => { set(c, 'transform', rollT); set(c, 'opacity', rp.toFixed(3)); });
+    let u = lerp(U_START, STRIP_L, eo(seg(t, ...T.unspool)));
+    u = lerp(u, U_STUB, eio(seg(t, ...T.rewind)));
+    set(strip, 'transform', `translateY(${(u - STRIP_L).toFixed(2)}px)`);
+    set(strip, 'opacity', rp.toFixed(3));
+    const phi = u / 31;
+    rollLines.forEach(({ el, a }) => {
+      const th = ((a + phi) % (Math.PI * 2)) - Math.PI; // -pi..pi, 0 = facing viewer
+      const c = Math.cos(th);
+      const vis = c > 0 ? c : 0;
+      set(el, 'transform', `translateY(${(Math.sin(th) * 27).toFixed(2)}px) scaleY(${Math.max(vis, 0.05).toFixed(3)})`);
+      set(el, 'opacity', (vis * 0.55).toFixed(3));
+    });
+
+    // slips drop in, then part and close round kira
+    const pa = eio(seg(t, ...T.part)), cl = eo(seg(t, ...T.close));
+    slips.forEach((s, i) => {
+      const [x, y, r] = SLIP[i];
+      const p = eo(seg(t, T.drop + i * 0.07, 0.6));
+      const dx = PART[i] * (partMax * pa - 14 * cl);
+      const rot = lerp(PART[i] * -5, r, p) + PART[i] * 1.2 * pa;
+      set(s.el, 'transform', `translate(${(x + dx).toFixed(2)}px, ${(y - 90 * (1 - p)).toFixed(2)}px) rotate(${rot.toFixed(3)}deg)`);
+      set(s.el, 'opacity', eo(seg(t, T.drop + i * 0.07, 0.08)).toFixed(3));
+      let total = 0;
+      rows.forEach((r, j) => { if (r.cat === i) total += r.amt * eo(seg(t, T.rain + j * T.rainGap + T.rainDur - 0.12, 0.5)); });
+      const txt = RM(Math.round(total * 100) / 100);
+      if (s.last !== txt) { s.last = txt; s.price.textContent = txt; }
+    });
+
+    // rows: lift off, hover, rain into slips
+    rows.forEach((r, i) => {
+      const lp = eo(seg(t, T.lift + i * 0.045, 0.42));
+      const t0 = T.rain + i * T.rainGap;
+      const fp = seg(t, t0, T.rainDur);
+      const land = seg(t, t0 + T.rainDur - 0.1, 0.12);
+      set(r.el, 'opacity', lp > 0 ? '0' : '1');
+      set(r.line, 'opacity', land.toFixed(3));
+      if (lp <= 0 || land >= 1) { set(r.fly, 'opacity', '0'); return; }
+      const x0 = 100 + 20 + 22 + r.hx * lp, y0 = MASK_TOP + ROW_TOP + i * 36 - 12 * lp;
+      const s1 = 15 / 18;
+      const [sx, sy] = SLIP[r.cat];
+      const x1 = sx + 16 - 58 * s1, y1 = sy + 68 + r.slot * 26 + 13 - 18;
+      const e = eio(fp);
+      const x = lerp(x0, x1, e), y = lerp(y0, y1, e) - Math.sin(Math.PI * fp) * 26;
+      const rot = lerp(r.hr * lp, SLIP[r.cat][2], eo(fp));
+      const sc = lerp(1 + 0.04 * lp, s1, eo(fp));
+      set(r.fly, 'transform', `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(3)}deg) scale(${sc.toFixed(4)})`);
+      set(r.fly, 'opacity', (1 - land).toFixed(3));
+      set(r.fly, 'color', mix(GREEN, ORANGE, eio(seg(fp, 0.12, 0.5))));
+      const side = (1 - eo(seg(fp, 0.05, 0.4))).toFixed(3);
+      set(r.d, 'opacity', side); set(r.a, 'opacity', side);
+    });
+
+    // the closing balance checks out
+    for (const [id, a, d] of [['#tickC', T.tick, 0.45], ['#tickP', T.tick + 0.25, 0.35]]) {
+      const el = $(id), p = eo(seg(t, a, d));
+      set(el, 'strokeDashoffset', (1 - p).toFixed(4));
+      set(el, 'opacity', p > 0 ? '1' : '0');
+    }
+
+    // kira rises into the gap
+    const kp = eo(seg(t, ...T.kira));
+    set(kira, 'transform', `translateY(${((1 - kp) * 120).toFixed(2)}px) scale(${lerp(0.9, 1, kp).toFixed(4)})`);
+    set(kira, 'opacity', eo(seg(t, T.kira[0], 0.4)).toFixed(3));
+    renderEyes(t, still);
+  }
+
+  function renderEyes(t, still) {
+    if (!eyes) return;
+    const o = still ? 0 : eo(seg(t, T.open, 0.2));
+    const w = eo(seg(t, T.wink, 0.12)) * (1 - eo(seg(t, T.unwink, 0.16)));
+    let b = 0; // blink every 4 s once settled
+    if (!still && t > T.settle) {
+      const k = (t - T.settle) % 4;
+      const bt = k - 3.6;
+      if (bt > 0 && bt < 0.26) b = bt < 0.09 ? eio(bt / 0.09) : 1 - eio((bt - 0.09) / 0.17);
+    }
+    const sy = lerp(0.2, 1, o) * (1 - 0.92 * b);
+    for (const [eye, wk] of [[eyes.l, 0], [eyes.r, w]]) {
+      const op = o * (1 - wk);
+      set(eye.open, 'opacity', op.toFixed(3));
+      set(eye.open, 'transform', `scaleY(${(sy * (1 - 0.85 * wk)).toFixed(3)})`);
+      set(eye.closed, 'opacity', (1 - op).toFixed(3));
+    }
+    set(eyes.mouth, 'transform', `scale(${(1 + 0.07 * w).toFixed(4)})`);
+  }
+
+  // textures: worn print grain over everything, creases for the wax slips
+  function grain() {
+    const c = $('#grain'), x = c.getContext('2d');
+    const draw = () => {
+      const w = (c.width = Math.ceil(innerWidth / 2)), h = (c.height = Math.ceil(c.parentElement.offsetHeight / 2));
+      let seed = 7;
+      const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+      x.fillStyle = '#f7f3ec';
+      for (let i = 0; i < (w * h) / 26; i++) { x.globalAlpha = 0.25 + rnd() * 0.6; x.fillRect(rnd() * w, rnd() * h, rnd() < 0.85 ? 0.6 : 1.3, rnd() < 0.85 ? 0.6 : 1.1); }
+    };
+    draw();
+    let id; addEventListener('resize', () => { clearTimeout(id); id = setTimeout(draw, 150); });
+  }
+  function creaseTexture() {
+    const c = document.createElement('canvas');
+    c.width = 330; c.height = 380;
+    const x = c.getContext('2d');
+    let seed = 11;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 5; i++) {
+      const g = x.createRadialGradient(rnd() * 330, rnd() * 380, 0, rnd() * 330, rnd() * 380, 120 + rnd() * 120);
+      g.addColorStop(0, 'rgba(255,253,246,.35)'); g.addColorStop(1, 'rgba(255,253,246,0)');
+      x.fillStyle = g; x.fillRect(0, 0, 330, 380);
+    }
+    for (let i = 0; i < 22; i++) {
+      let px = rnd() * 330, py = rnd() * 380;
+      const ang = rnd() * Math.PI * 2, segs = 2 + Math.floor(rnd() * 3);
+      const pts = [[px, py]];
+      for (let s = 0; s < segs; s++) { const a = ang + (rnd() - 0.5) * 1.1, l = 40 + rnd() * 110; px += Math.cos(a) * l; py += Math.sin(a) * l; pts.push([px, py]); }
+      const line = (dx, dy, style, wdt) => { x.beginPath(); pts.forEach(([a, b], k) => (k ? x.lineTo(a + dx, b + dy) : x.moveTo(a + dx, b + dy))); x.strokeStyle = style; x.lineWidth = wdt; x.stroke(); };
+      line(1.2, 1.2, 'rgba(150,70,30,.10)', 1.4);
+      line(0, 0, 'rgba(255,255,255,.75)', 1.1);
+    }
+    return c.toDataURL();
+  }
+  grain();
+
+  // big category words fill the slip without spilling past its edge
+  const fitCats = () => slips.forEach(({ el }) => {
+    const cat = el.querySelector('.cat');
+    cat.style.fontSize = '';
+    const w = cat.offsetWidth;
+    if (w > 137) cat.style.fontSize = (46 * 137) / w + 'px';
+  });
+  const fontsReady = Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 600))]).then(fitCats);
+
+  // run
+  render(0);
+  if (reduce) {
+    Promise.all([kiraReady, fontsReady]).then(() => render(7, true));
+    render(7, true);
+    return;
+  }
+  const go = () => {
+    const start = performance.now();
+    let settled = false;
+    const frame = (now) => {
+      const t = (now - start) / 1000;
+      if (t < T.settle + 0.1) render(t);
+      else if (!settled) { settled = true; render(T.settle + 0.1); }
+      else renderEyes(t);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  };
+  fontsReady.then(go);
+})();
+</script>
+</body>
+</html>
