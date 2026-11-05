@@ -22,13 +22,15 @@ export const POST: APIRoute = async ({ request }) => {
     return Response.json({ error: 'Enter a valid email address.' }, { status: 400 });
   }
 
+  // RESEND_FROM stays unset until Kira Kira's domain is verified in Resend: signups are saved, the page shows the steps.
+  const emailed = RESEND_FROM !== undefined;
   try {
     await saveContact(RESEND_API_KEY, signup.email);
-    await sendEmail(RESEND_API_KEY, { from: RESEND_FROM, to: signup.email, ...testerStepsEmail(TESTERS_GROUP) });
+    if (emailed) await sendEmail(RESEND_API_KEY, { from: RESEND_FROM, to: signup.email, ...testerStepsEmail(TESTERS_GROUP) });
   } catch (err) {
     log({ ok: false, outcome: 'resend_failed', error: String(err), requestId });
     return Response.json({ error: "We couldn't sign you up just now. Try again in a minute." }, { status: 502 });
   }
-  log({ ok: true, outcome: 'emailed', requestId });
-  return Response.json({ ok: true });
+  log({ ok: true, outcome: emailed ? 'emailed' : 'saved', requestId });
+  return Response.json({ ok: true, emailed });
 };

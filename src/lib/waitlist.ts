@@ -2,7 +2,8 @@
 // Play only lets a closed test take testers from a Google Group, and a googlegroups.com group has no
 // member API, so testers join the group themselves with the Google account they use on Play.
 
-export const PLAY_PACKAGE = 'com.originalbyteme.kira_app';
+// The Play Console app's package, not the sideload APKs' com.originalbyteme.kira_app.
+export const PLAY_PACKAGE = 'com.afrocomputerman.kira_app';
 export const PLAY_OPT_IN_URL = `https://play.google.com/apps/testing/${PLAY_PACKAGE}`;
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
 
@@ -27,20 +28,20 @@ export function groupJoinUrl(groupEmail: string): string {
 
 export function testerSteps(groupEmail: string) {
   return [
-    { label: 'Join the Kira testers group', note: 'Use the Google account you sign in to Google Play with.', url: groupJoinUrl(groupEmail) },
+    { label: 'Join the Kira Kira testers group', note: 'Use the Google account you sign in to Google Play with.', url: groupJoinUrl(groupEmail) },
     { label: 'Opt in to the test', note: 'Same account. Play shows the tester terms and an opt-in button.', url: PLAY_OPT_IN_URL },
-    { label: 'Install Kira from Google Play', note: 'Stay opted in for at least 14 days so your install counts.', url: PLAY_STORE_URL },
+    { label: 'Install Kira Kira from Google Play', note: 'Stay opted in for at least 14 days so your install counts.', url: PLAY_STORE_URL },
   ];
 }
 
 export function testerStepsEmail(groupEmail: string) {
   const steps = testerSteps(groupEmail);
-  const intro = "Thanks for helping test Kira. Three steps get it onto your phone:";
+  const intro = 'Thanks for helping test Kira Kira. Three steps get it onto your phone:';
   return {
-    subject: "You're in: how to install the Kira Android test",
-    text: [intro, '', ...steps.map((s, i) => `${i + 1}. ${s.label}: ${s.url}\n   ${s.note}`), '', 'Kira'].join('\n'),
+    subject: "You're in: how to install the Kira Kira Android test",
+    text: [intro, '', ...steps.map((s, i) => `${i + 1}. ${s.label}: ${s.url}\n   ${s.note}`), '', 'Kira Kira'].join('\n'),
     html: `<p>${intro}</p><ol>${steps
       .map((s) => `<li><a href="${s.url}">${s.label}</a><br>${s.note}</li>`)
-      .join('')}</ol><p>Kira</p>`,
+      .join('')}</ol><p>Kira Kira</p>`,
   };
 }

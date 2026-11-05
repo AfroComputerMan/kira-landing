@@ -7,7 +7,7 @@ export default defineConfig({
   env: {
     schema: {
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret' }),
-      RESEND_FROM: envField.string({ context: 'server', access: 'secret' }),
+      RESEND_FROM: envField.string({ context: 'server', access: 'secret', optional: true }),
       TESTERS_GROUP: envField.string({ context: 'server', access: 'public' }),
       PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_POSTHOG_HOST: envField.string({ context: 'client', access: 'public', default: 'https://us.i.posthog.com' }),

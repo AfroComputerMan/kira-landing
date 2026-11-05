@@ -31,7 +31,7 @@ test('the steps email carries the group join link and the Play opt-in link in bo
   const mail = testerStepsEmail('kira-testers@googlegroups.com');
   for (const part of [mail.text, mail.html]) {
     assert.ok(part.includes('https://groups.google.com/g/kira-testers'));
-    assert.ok(part.includes('https://play.google.com/apps/testing/com.originalbyteme.kira_app'));
+    assert.ok(part.includes('https://play.google.com/apps/testing/com.afrocomputerman.kira_app'));
   }
-  assert.equal(PLAY_OPT_IN_URL, 'https://play.google.com/apps/testing/com.originalbyteme.kira_app');
+  assert.equal(PLAY_OPT_IN_URL, 'https://play.google.com/apps/testing/com.afrocomputerman.kira_app');
 });

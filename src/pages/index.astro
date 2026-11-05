@@ -7,16 +7,16 @@ import { testerSteps } from '../lib/waitlist';
 
 const steps = testerSteps(TESTERS_GROUP);
 const description =
-  'Kira is a local-first finance app for Malaysian bank statements. Join the Android closed test on Google Play.';
+  'Kira Kira is a local-first finance app for Malaysian bank statements. Join the Android closed test on Google Play.';
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kira: drop in your bank statement, Kira sorts every ringgit</title>
+    <title>Kira Kira: drop in your bank statement, Kira Kira sorts every ringgit</title>
     <meta name="description" content={description} />
-    <meta property="og:title" content="Kira sorts every ringgit" />
+    <meta property="og:title" content="Kira Kira sorts every ringgit" />
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/kira-logo.png" />
     <link rel="icon" href="/kira-logo.png" />
@@ -24,13 +24,13 @@ const description =
   <body>
     <header class="top">
       <img src="/kira-logo.png" alt="" width="40" height="40" />
-      <span>Kira</span>
+      <span>Kira Kira</span>
     </header>
 
     <main>
       <section class="hero">
         <div>
-          <h1>Drop in your bank statement. Kira sorts every ringgit.</h1>
+          <h1>Drop in your bank statement. Kira Kira sorts every ringgit.</h1>
           <p class="lede">
             A personal finance app for Malaysian bank statements. It reads your PDFs and CSVs on your own device,
             checks every row against the balances your bank printed, and files your spending into categories you can
@@ -41,10 +41,10 @@ const description =
       </section>
 
       <section class="card" aria-labelledby="test-title">
-        <h2 id="test-title">Test Kira on Android</h2>
+        <h2 id="test-title">Test Kira Kira on Android</h2>
         <p>
-          Kira is in closed testing on Google Play. Leave the Google account you use on Play and we'll email you the
-          three steps to install it.
+          Kira Kira is in closed testing on Google Play. Leave the Google account you use on Play to get the three steps
+          to install it.
         </p>
 
         <form id="signup" method="post" action="/api/waitlist">
@@ -57,11 +57,11 @@ const description =
             <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
           </div>
           <p id="status" class="status" role="status"></p>
-          <p class="fine">We only use your email to send these steps and news about Kira's testing.</p>
+          <p class="fine">We only use your email to send these steps and news about Kira Kira's testing.</p>
         </form>
 
         <div id="steps" hidden>
-          <h3 tabindex="-1">You're in. Here's how to install Kira:</h3>
+          <h3 tabindex="-1">You're in. Here's how to install Kira Kira:</h3>
           <ol>
             {steps.map((s) => (
               <li>
@@ -70,7 +70,7 @@ const description =
               </li>
             ))}
           </ol>
-          <p class="fine">We've emailed you these steps too.</p>
+          <p id="emailed" class="fine" hidden>We've emailed you these steps too.</p>
         </div>
       </section>
     </main>
@@ -104,6 +104,7 @@ const description =
           if (!res.ok) throw new Error(body.error ?? 'Something went wrong. Try again.');
           form.hidden = true;
           steps.hidden = false;
+          document.querySelector<HTMLElement>('#emailed')!.hidden = body.emailed !== true;
           steps.querySelector('h3')!.focus();
           if (PUBLIC_POSTHOG_KEY) posthog.capture('waitlist_submitted');
         } catch (err) {

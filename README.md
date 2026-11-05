@@ -1,6 +1,6 @@
-# Kira landing page
+# Kira Kira landing page
 
-The public site for [Kira](https://github.com/OriginalByteMe/kira), and the way Android testers join its Google Play closed test.
+The public site for [Kira Kira](https://github.com/OriginalByteMe/kira), and the way Android testers join its Google Play closed test.
 Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI Designs/Kira Landing.fig` on Nextcloud (OpenPencil).
 
 ```bash
@@ -14,11 +14,11 @@ npm run dev        # needs the env vars below
 
 | Name | What |
 |---|---|
-| `TESTERS_GROUP` | The Google Group on the closed test, e.g. `kira-testers@googlegroups.com` |
+| `TESTERS_GROUP` | The Google Group on the closed test, e.g. `kirakira-testers@googlegroups.com` |
 | `RESEND_API_KEY` | Resend key with full access (a sending-only key can't save contacts) |
-| `RESEND_FROM` | Sender on a domain verified in Resend, e.g. `Kira <kira@example.com>` |
-| `PUBLIC_POSTHOG_KEY` | PostHog project API key; analytics is off when unset |
-| `PUBLIC_POSTHOG_HOST` | `https://us.i.posthog.com` (default) or `https://eu.i.posthog.com` |
+| `RESEND_FROM` | Sender on a domain verified in Resend, e.g. `Kira Kira <hello@example.com>`. Unset: signups are saved but not emailed |
+| `PUBLIC_POSTHOG_KEY` | PostHog project API key, shared with the app (`vars.POSTHOG_TOKEN` in the kira repo); analytics is off when unset |
+| `PUBLIC_POSTHOG_HOST` | `https://us.i.posthog.com` (default, the app's region) |
 
 ## How a tester gets in
 
@@ -30,5 +30,6 @@ same steps after submitting. The opt-in link only works once a closed test relea
 One-time setup in Google:
 
 1. Create the group at groups.google.com: "Who can join" set to anyone on the web.
-2. Play Console → Kira → Test and release → Testing → Closed testing → Manage track → Testers → Google Groups → add the group address → Save.
+2. Play Console → Kira Kira (`com.afrocomputerman.kira_app`) → Test and release → Testing → Closed testing → Manage track → Testers → Google Groups → add the group address → Save.
 3. In PostHog, Settings → Project → Web analytics → turn on cookieless tracking (the site runs `cookieless_mode: 'always'`).
+   The site shares the app's project: the app never sends `$pageview`, so Web analytics shows only the site.
