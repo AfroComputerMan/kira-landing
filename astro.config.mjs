@@ -1,9 +1,12 @@
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
+import { satteri } from '@astrojs/markdown-satteri';
+import { legalMarkdown } from './src/lib/legal-markdown.ts';
 
 // Pages are static; only /api/waitlist runs as a Vercel function (it opts out of prerendering).
 export default defineConfig({
   adapter: vercel(),
+  markdown: { processor: satteri({ mdastPlugins: [legalMarkdown] }) },
   env: {
     schema: {
       RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true }),
