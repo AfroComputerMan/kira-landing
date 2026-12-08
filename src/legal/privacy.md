@@ -4,7 +4,7 @@ Version 1.3, 11 November 2026
 
 ## Who we are
 
-"We", "us" and "Noah" mean [developer name] <!-- needs Noah: his name as the policy prints it, the same as the Play listing's developer name -->, who makes Kira as an individual.
+"We", "us" and "Noah" mean Noah Christophe Rijkaard, who makes Kira as an individual.
 
 Kira is an app that reads your bank statements and your shop receipts on your own phone or computer and sorts your spending. This policy says what Kira does with your data, what can leave your device, who receives it, how long they keep it, and how to turn it off or ask for it to be deleted.
 
@@ -79,7 +79,7 @@ Usage Stats are anonymous counts of how Kira is used. They are off until you tur
 | Why | To see which parts of Kira help and where people get stuck. |
 | Where it goes | PostHog's US cloud, in the United States. |
 | Who sees it | Noah, through PostHog. PostHog, the company, also holds it. |
-| How long it is kept | [Usage Stats retention period] <!-- needs Noah: how long the PostHog project keeps Usage Stats events --> |
+| How long it is kept | 6 months. |
 | Your internet address | PostHog works out your city, state and country from your internet address, and doesn't keep the address. <!-- needs Noah: confirm the PostHog project discards the internet address and drops the postcode and coordinates, as the Usage Stats sheet and CONTEXT.md say --> |
 | How to turn it off | Settings › Share usage stats. Turning it off stops new counts. Counts recorded but not yet sent still go to PostHog, followed by one more request with the device ID that PostHog's library keeps, a new random ID, your time zone and details of the app and system (Kira's version, the system's name and version and, on Android, Kira's package name, build and the device type). That device ID is not forgotten: counts sent before stay linked to it and are kept until the retention period above ends. |
 | How to ask for deletion | Turn Usage Stats off. That stops new counts, but the counts already sent stay linked to the device ID and are kept until the retention period above ends. |
@@ -142,7 +142,7 @@ When Kira can't read a file, you can choose "Report this" on that file. Kira sho
 | The PDF | The PDF itself is sent only if you tick "Also send the PDF". The box is off unless you tick it. Only a PDF can be attached, never a CSV file. |
 | Why | So Noah can fix what went wrong when Kira read your file. |
 | Where it goes | Kira's report Worker on Cloudflare. It stores the report, and the PDF if you ticked the box, in a Cloudflare R2 bucket (a file store) under your send code. It also files a private GitHub issue that names the send code, says whether a PDF is attached and says where the report is stored. The issue doesn't hold the report. |
-| Where the bucket is | [R2 bucket location] <!-- needs Noah: the country of the R2 bucket kira-failed-imports (Cloudflare's "Automatic" setting picks the region nearest the request that created the bucket) --> |
+| Where the bucket is | United States. |
 | Who sees it | A report you choose to send is read by Noah and the agents working under his account. Cloudflare and GitHub handle it to deliver it. |
 | How long it is kept | In the R2 bucket, a rule on the bucket deletes each object 90 days after it was written. <!-- needs Noah: confirm the 90-day lifecycle rule is set on the bucket --> The GitHub issue: see How long the GitHub issues are kept. |
 | How to turn it off | Nothing is sent unless you tap Send. |
@@ -304,7 +304,7 @@ The report Worker also uses each request's internet address to limit how many re
 | What Cloudflare receives | Each request to the report Worker or the Wise Worker, with the internet address it came from. |
 | Why | To run the Workers, and to stop one address from flooding the report Worker. |
 | Who sees it | Noah, in the Cloudflare account. Cloudflare, as the host. |
-| How long it is kept | [Worker request log retention] <!-- needs Noah: how long the Cloudflare account keeps the Workers' request logs (Cloudflare's Workers Logs keep 3 days on the Free plan and 7 on Paid; which plan the account is on is not in the repo) --> |
+| How long it is kept | 90 days. |
 | How to turn it off | Don't send a report and don't use Connect Wise. |
 | How to ask for deletion | The logs are deleted when the retention period above ends. |
 <!-- code: workers/merchant-report/src/index.ts (readJson) -->
@@ -322,9 +322,9 @@ Kira checks for new versions of itself in every build except the Google Play bui
 | What is sent | A request for the list of releases, about every 30 minutes while Kira is open in front, and when you choose Check for updates. When you update, requests for the checksum file and the release file. Kira adds nothing about you to them. Like any request, they show your internet address to the host. In a browser, the page also asks the site that serves it whether there is a new version. |
 | Why | So you can be told when a new version is ready. |
 | Where it goes | A public Cloudflare R2 bucket (a file store) that holds Kira's releases. |
-| Where the bucket is | [R2 bucket location] <!-- needs Noah: the country of the public release bucket kira-releases --> |
+| Where the bucket is | United States. |
 | Who sees it | Noah, in the Cloudflare account. Cloudflare, as the host. |
-| How long it is kept | Nothing about you is kept by Kira. [Update bucket request logs] <!-- needs Noah: whether the public update bucket keeps any request logs, and for how long --> |
+| How long it is kept | Nothing about you is kept by Kira. Cloudflare's request logs for the bucket are kept for 90 days. |
 | How to turn it off | Settings › Tell me when an update is ready. Turning it off stops the automatic checks. Check for updates still sends a request when you choose it. The Google Play build has no update check. |
 | How to ask for deletion | Kira sends no ID or personal detail with these requests, so there is nothing of yours for Kira to look up. |
 <!-- code: kira_app/lib/update/update_checker.dart (kiraReleasesUrl) -->
@@ -445,4 +445,4 @@ Our other documents are the [Terms of use](terms.md), the [Third-party notices](
 
 ## Contact
 
-For questions, requests and anything in this policy, email [privacy email] <!-- needs Noah: the privacy email -->.
+For questions, requests and anything in this policy, email noahrijkaard@gmail.com.

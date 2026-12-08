@@ -4,7 +4,7 @@ Version 1.0, 7 November 2026
 
 ## About this page
 
-"We", "us" and "Noah" mean [developer name] <!-- needs Noah: his name as the policy prints it, the same as the Play listing's developer name -->, who makes Kira as an individual.
+"We", "us" and "Noah" mean Noah Christophe Rijkaard, who makes Kira as an individual.
 
 This page lists the material from other people that Kira bundles inside the app, where it comes from, and the licence or terms it comes with. It lists only what ships in the app. Material that Kira only links to is not here.
 
@@ -123,4 +123,4 @@ Kira also bundles open-source Flutter and Dart packages. Their licences ship ins
 
 ## Contact
 
-[privacy email] <!-- needs Noah: the privacy email -->
+noahrijkaard@gmail.com
