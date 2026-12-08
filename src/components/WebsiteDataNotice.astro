@@ -1,12 +1,45 @@
+---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    heading: 'This website',
+    lead: 'This section is about this website only. The Kira app policy on this page is separate and covers the app.',
+    analytics: 'Analytics.',
+    analyticsBody:
+      'This website counts visits with PostHog, an analytics service in the United States. It records that a page was opened, which story sections of the home page were scrolled into view, when a "Join the Android closed test" button is clicked, when a question in the FAQ is opened, and that the affordability calculator was used. Nothing you type into the calculator or any form is sent. It does not record sessions, screens or keystrokes. It sets no cookies and uses no local or session storage, so there is no cookie banner. If your browser sends Do Not Track or Global Privacy Control, this website sends nothing to PostHog. Each event carries the usual details of a web request: the page address, the page you came from, your browser, operating system and screen size, and your internet address as seen by PostHog. PostHog keeps these events for 6 months and does not store your internet address.',
+    joining: 'Joining the closed test.',
+    joiningBody:
+      "If you send your email to join the Android closed test, we use it to email you the steps and news about Kira Kira's testing. It is saved as a contact with our email provider, Resend. We keep your email until the closed test ends.",
+  },
+  ms: {
+    heading: 'Laman web ini',
+    lead: 'Bahagian ini hanya tentang laman web ini. Dasar aplikasi Kira pada halaman ini adalah berasingan dan meliputi aplikasi.',
+    analytics: 'Analitik.',
+    analyticsBody:
+      'Laman web ini mengira lawatan dengan PostHog, perkhidmatan analitik di Amerika Syarikat. Ia merekodkan bahawa sesuatu halaman dibuka, bahagian cerita pada halaman utama yang digulung ke dalam paparan, bila butang "Sertai ujian tertutup Android" diklik, bila soalan dalam Soalan lazim dibuka, dan bahawa kalkulator kemampuan telah digunakan. Tiada apa yang anda taip dalam kalkulator atau mana-mana borang dihantar. Ia tidak merekodkan sesi, skrin atau ketukan kekunci. Ia tidak menetapkan kuki dan tidak menggunakan storan setempat atau storan sesi, jadi tiada sepanduk kuki. Jika pelayar anda menghantar Do Not Track atau Global Privacy Control, laman web ini tidak menghantar apa-apa kepada PostHog. Setiap peristiwa membawa butiran biasa bagi permintaan web: alamat halaman, halaman yang anda datang daripadanya, pelayar, sistem pengendalian dan saiz skrin anda, dan alamat internet anda seperti yang dilihat oleh PostHog. PostHog menyimpan peristiwa ini selama 6 bulan dan tidak menyimpan alamat internet anda.',
+    joining: 'Menyertai ujian tertutup.',
+    joiningBody:
+      'Jika anda menghantar e-mel anda untuk menyertai ujian tertutup Android, kami menggunakannya untuk menghantar e-mel kepada anda tentang langkah-langkah dan berita mengenai ujian Kira Kira. Ia disimpan sebagai kenalan pada penyedia e-mel kami, Resend. Kami menyimpan e-mel anda sehingga ujian tertutup tamat.',
+  },
+}[lang];
+---
+
 <section id="this-website" class="site-data" aria-labelledby="this-website-title">
-  <h2 id="this-website-title">This website</h2>
-  <p class="site-data-lead">This section is about this website only. The Kira app policy on this page is separate and covers the app.</p>
+  <h2 id="this-website-title">{copy.heading}</h2>
+  <p class="site-data-lead">{copy.lead}</p>
   <div class="site-data-panel">
     <p>
-      <strong>Analytics.</strong> This website counts visits with PostHog, an analytics service in the United States. It records that a page was opened, which story sections of the home page were scrolled into view, when a "Join the Android closed test" button is clicked, when a question in the FAQ is opened, and that the affordability calculator was used. Nothing you type into the calculator or any form is sent. It does not record sessions, screens or keystrokes. It sets no cookies and uses no local or session storage, so there is no cookie banner. If your browser sends Do Not Track or Global Privacy Control, this website sends nothing to PostHog. Each event carries the usual details of a web request: the page address, the page you came from, your browser, operating system and screen size, and your internet address as seen by PostHog. PostHog keeps these events for 6 months and does not store your internet address.
+      <strong>{copy.analytics}</strong> {copy.analyticsBody}
     </p>
     <p>
-      <strong>Joining the closed test.</strong> If you send your email to join the Android closed test, we use it to email you the steps and news about Kira Kira's testing. It is saved as a contact with our email provider, Resend. We keep your email until the closed test ends.
+      <strong>{copy.joining}</strong> {copy.joiningBody}
     </p>
   </div>
 </section>

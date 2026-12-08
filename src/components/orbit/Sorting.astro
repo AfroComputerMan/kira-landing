@@ -1,53 +1,66 @@
+---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = HOME[lang].sorting;
+const appLang = lang === 'en' ? undefined : 'en';
+---
+
 <section class="sec2 w" id="sorting" aria-labelledby="sorting-h">
   <div class="glo glo-p" style="--gx:68%;--gy:260px;--gs:620px" aria-hidden="true"></div>
   <div class="wrap">
     <header class="head head-sort">
-      <h2 id="sorting-h">After the scan, Kira takes on the headache of working out which transaction was what.</h2>
+      <h2 id="sorting-h">{c.heading}</h2>
     </header>
 
     <article class="beat" aria-labelledby="b1-h">
       <div class="beat-t">
-        <span class="eyebrow"><b aria-hidden="true">1</b>Who you paid</span>
-        <h3 id="b1-h">Kira finds the business.</h3>
-        <p>Each row gets the business name and, where Kira has one, its logo. More than 900 businesses are built in.</p>
-        <p class="beat-s">Doesn't know one? Sort it once and every row like it follows. Share it with the community if you like, or keep it on your phone. Sharing sends the shop text, the category you picked and an optional note, never amounts or dates.</p>
+        <span class="eyebrow"><b aria-hidden="true">1</b>{c.paidEyebrow}</span>
+        <h3 id="b1-h">{c.paidHeading}</h3>
+        <p>{c.paidBody}</p>
+        <p class="beat-s">{c.paidShare}</p>
       </div>
       <div class="orb sr">
         <ul class="tiles" aria-hidden="true">
           <li class="tile nf" style="--a:158deg;--lr:-5deg;--ft:6s"><img src="/img/merchants/zus-coffee.webp" alt="" width="84" height="84" loading="lazy"></li>
           <li class="tile nf" style="--a:-24deg;--lr:-4deg;--ft:9s"><img src="/img/merchants/grab-rides.webp" alt="" width="84" height="84" loading="lazy"></li>
         </ul>
-        <div class="sx" data-scene="identify"></div>
+        <div class="sx" lang={appLang} data-scene="identify"></div>
       </div>
     </article>
 
     <article class="beat beat-r" aria-labelledby="b2-h">
       <div class="beat-t">
-        <span class="eyebrow"><b aria-hidden="true">2</b>Where it goes</span>
-        <h3 id="b2-h">Kira sorts every row.</h3>
-        <p>Food, groceries, transport and the rest. Each row lands in a category on its own, so you can see where the month went.</p>
+        <span class="eyebrow"><b aria-hidden="true">2</b>{c.goesEyebrow}</span>
+        <h3 id="b2-h">{c.goesHeading}</h3>
+        <p>{c.goesBody}</p>
       </div>
       <div class="orb orb-bare sr">
-        <div class="sx" data-scene="sort"></div>
+        <div class="sx" lang={appLang} data-scene="sort"></div>
       </div>
     </article>
 
     <article class="beat-big" aria-labelledby="b3-h">
       <div class="bb-kira" aria-hidden="true"><div class="kira-subs" data-kira data-eyes="open" data-breathe style="--k:230px"></div></div>
-      <span class="eyebrow eyebrow-w"><b aria-hidden="true">3</b>Subscriptions</span>
-      <h3 id="b3-h">Kira keeps track of your subscriptions.</h3>
+      <span class="eyebrow eyebrow-w"><b aria-hidden="true">3</b>{c.subsEyebrow}</span>
+      <h3 id="b3-h">{c.subsHeading}</h3>
       <div class="bb-lines">
-        <p>It knows the common ones, like Netflix and Spotify.</p>
-        <p>For the rest, it notices the same charge showing up every month, then asks you.</p>
+        <p>{c.subsCommon}</p>
+        <p>{c.subsRest}</p>
       </div>
       <div class="orb orb-3 sr">
         <ul class="tiles" aria-hidden="true">
           <li class="tile nf" style="--a:162deg;--lr:-5deg;--ft:7s"><img src="/img/merchants/netflix.webp" alt="" width="84" height="84" loading="lazy"></li>
           <li class="tile nf" style="--a:20deg;--lr:4deg;--ft:8s"><img src="/img/merchants/spotify.webp" alt="" width="84" height="84" loading="lazy"></li>
         </ul>
-        <div class="sx" data-scene="subs"></div>
+        <div class="sx" lang={appLang} data-scene="subs"></div>
       </div>
-      <p class="beat-end">Say yes and Kira tracks it for you.</p>
+      <p class="beat-end">{c.subsEnd}</p>
     </article>
   </div>
 </section>

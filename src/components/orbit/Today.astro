@@ -1,13 +1,26 @@
+---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = HOME[lang].today;
+const appLang = lang === 'en' ? undefined : 'en';
+---
+
 <section class="sec2" id="today" aria-labelledby="today-h">
   <div class="glo glo-p" style="--gx:-160px;--gy:80px;--gs:600px" aria-hidden="true"></div>
   <div class="wrap tab">
     <div class="tab-copy">
-      <h2 id="today-h" class="h2">What can I spend today?</h2>
-      <p>Set a budget. Kira counts every row against it and shows what's left, and about how much that is a day until it refills.</p>
-      <p>Put money into a Maybank tabung and Kira spots it on its own, from the transfer lines on your statement. Add what it finds in one tap.</p>
+      <h2 id="today-h" class="h2">{c.heading}</h2>
+      <p>{c.budget}</p>
+      <p>{c.tabung}</p>
     </div>
     <div class="orb orb-bare sr">
-      <div class="sx" data-scene="spend"></div>
+      <div class="sx" lang={appLang} data-scene="spend"></div>
     </div>
   </div>
 </section>

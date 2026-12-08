@@ -65,3 +65,69 @@ export const FAQ: Faq[] = [
     answer: 'Pricing will be shared later.',
   },
 ];
+
+export const FAQ_MS: Faq[] = [
+  {
+    id: 'upload',
+    question: 'Adakah penyata saya dimuat naik ke mana-mana?',
+    answer: 'Tidak. Kira membaca PDF anda pada telefon anda dan fail itu kekal di situ. Tiada apa yang dimuat naik untuk membaca atau menyusunnya.',
+    policyLink: true,
+  },
+  {
+    id: 'open-source',
+    question: 'Adakah Kira sumber terbuka?',
+    answer: 'Tidak. Semua hak terpelihara bagi kod, nama dan maskot Kira. Anda masih boleh menyemak bahagian privasi sendiri: hidupkan mod pesawat, masukkan penyata dan lihat ia berfungsi.',
+  },
+  {
+    id: 'offline',
+    question: 'Bagaimana ia berfungsi luar talian?',
+    answer: 'Segala yang Kira perlukan ada di dalam aplikasi: model yang membaca PDF anda, senarai perniagaan dan logonya, peraturan anda dan angka anda.',
+  },
+  {
+    id: 'on-device-ai',
+    question: 'Apa yang AI pada peranti lakukan?',
+    answer: 'Ia membaca. Ia mengimbas PDF anda dan menukar setiap halaman menjadi baris dengan tarikh, keterangan dan jumlah. Ia ialah satu set model kecil yang masing-masing melakukan satu tugas, bukan model bahasa besar, jadi ia berjalan pada telefon biasa. Peraturan dan jumlah anda selepas itu hanyalah kod biasa, jadi penyata yang sama sentiasa memberikan hasil yang sama.',
+  },
+  {
+    id: 'subscriptions',
+    question: 'Bagaimana Kira mengesan langganan?',
+    answer: 'Ia mengenali yang biasa seperti Netflix dan Spotify. Bagi caj lain, ia mencari jumlah yang sama daripada perniagaan yang sama muncul bulan demi bulan, kemudian bertanya kepada anda sebelum menjejaki apa-apa.',
+  },
+  {
+    id: 'backup-export',
+    question: 'Bolehkah saya membuat sandaran atau mengeksport data saya?',
+    answer: 'Boleh. Anda boleh membuat sandaran ke fail yang disulitkan dengan frasa laluan yang hanya anda tahu, atau ke Nextcloud anda sendiri, dan mengeksport penyata anda ke CSV atau Excel. Jika anda kehilangan frasa laluan itu, sandaran tidak boleh dibuka.',
+  },
+  {
+    id: 'community-data',
+    question: 'Dari mana datangnya data perniagaan komuniti?',
+    answer: 'Daripada orang yang memilih untuk berkongsi. Apabila anda menyusun sesebuah perniagaan, anda boleh menawarkannya kepada semua orang. Hanya teks kedai yang anda edit, kategori yang anda pilih dan nota pilihan yang dihantar, tidak pernah jumlah, tarikh atau akaun, dan anda melihat dengan tepat apa yang akan dihantar sebelum anda menghantarnya. Nama baharu sampai kepada semua orang dalam kemas kini aplikasi yang kemudian.',
+    policyLink: true,
+  },
+  {
+    id: 'what-leaves',
+    question: 'Apa yang keluar daripada telefon saya?',
+    answer: 'Tiada apa-apa, melainkan anda menghantarnya atau menghidupkannya. Perkara yang boleh anda pilih untuk dihantar ialah nama kedai dan kategori yang anda kongsi, laporan apabila Kira tersalah baca sesuatu, dan kiraan penggunaan tanpa nama yang kekal dimatikan sehingga anda menghidupkannya. Laporan tentang penyata yang Kira tidak dapat baca hanya menyertakan fail itu jika anda menanda kotaknya. Sandaran telefon Android sendiri berada di luar kawalan Kira.',
+    policyLink: true,
+  },
+  {
+    id: 'banks',
+    question: 'Bank mana yang boleh dibaca Kira?',
+    answer: 'Maybank, HSBC Malaysia, OCBC Malaysia, TNG eWallet, Wise dan GrabMerchant, sebagai penyata PDF, dan Wise serta GrabMerchant juga sebagai eksport CSV. Jika bank anda tiada dalam senarai, anda boleh memberitahu Kira bank apa itu dan berkongsi susun atur penyatanya supaya ia boleh ditambah.',
+  },
+  {
+    id: 'pdf-password',
+    question: 'Bagaimana jika PDF saya mempunyai kata laluan?',
+    answer: 'Kira meminta kata laluan itu. Ia menggunakannya sekali pada telefon anda untuk membuka fail itu, kemudian memadamkannya.',
+  },
+  {
+    id: 'platforms',
+    question: 'Adakah Kira ada di Android dan iPhone?',
+    answer: 'Kira ada di Android dahulu, sebagai ujian tertutup di Google Play. Tambah e-mel akaun Google anda di bawah dan saya akan hantar langkah-langkahnya. iPhone belum tersedia lagi.',
+  },
+  {
+    id: 'cost',
+    question: 'Berapakah harganya?',
+    answer: 'Harga akan dikongsi kemudian.',
+  },
+];

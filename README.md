@@ -5,9 +5,15 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 
 | Route | What |
 |---|---|
-| `/` | The Orbit landing page: `src/pages/index.astro` composes `src/components/orbit/*`; motion in `src/scripts/orbit.js`, scenes in `src/scripts/scenes/` |
+| `/` | The Orbit landing page: `src/pages/index.astro` renders `src/components/orbit/Home.astro`, which composes `src/components/orbit/*`; copy in `src/lib/home-copy.ts`, motion in `src/scripts/orbit.js`, scenes in `src/scripts/scenes/` |
+| `/ms/` | The Bahasa Melayu landing page: `src/pages/ms/index.astro` renders the same `Home.astro` with `lang="ms"` |
 | `/privacy`, `/notices` | The app's policies, copied verbatim from `kira_app/assets/policies/{privacy,notices}.md` into `src/legal/`. Unfilled placeholders (`[developer name]`, `[privacy email]`, ...) render as orange TODO markers. `/privacy` ends with a separate "This website" section (`src/components/WebsiteDataNotice.astro`) |
+| `/ms/privacy` | The Bahasa Melayu privacy policy, copied from `kira_app/assets/policies/privacy.ms.md` into `src/legal/privacy.ms.md` with the same placeholders filled, plus the BM "Laman web ini" section |
 | `/attic/storybook` | The Storybook concept, kept for later. `noindex`, linked from nowhere |
+
+## Languages
+
+English lives at the existing paths and Bahasa Melayu under `/ms/` (`/` ↔ `/ms/`, `/privacy` ↔ `/ms/privacy`); section ids are the same in both, so `/#faq` maps to `/ms/#faq`. Each page with a counterpart has an EN/BM switcher (`src/components/LangSwitch.astro`). An English page with a BM counterpart redirects to it once, from a script in `<head>` (`src/layouts/Base.astro`), only when the visitor arrived from outside the site (empty or cross-origin referrer) and the first of Malay or English in `navigator.languages` is Malay (`prefersMalay` in `src/lib/i18n.ts`). The switcher is a same-origin navigation, so choosing English on a BM page never bounces back, and BM pages never redirect. Nothing is stored: no cookies, no local or session storage. The app itself is English only, so the phone screens, scene animations and hero notification chips stay English in both languages. `/notices` is English only and has no switcher.
 
 ```bash
 nvm use            # Node from .nvmrc
