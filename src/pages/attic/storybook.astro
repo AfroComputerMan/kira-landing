@@ -1,0 +1,458 @@
+---
+import Base from '../../layouts/Base.astro';
+import KiraTemplate from '../../components/KiraTemplate.astro';
+import '../../styles/kira.css';
+import '../../styles/scenes.css';
+import '../../styles/storybook.css';
+---
+
+<Base
+  title="Kira Kira: Storybook (attic)"
+  description="Storybook layout concept for the Kira Kira landing page, kept in the attic."
+  noindex
+>
+  <KiraTemplate />
+  <main id="storybook">
+    <svg class="e-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <symbol id="e-star" viewBox="0 0 40 40"><path d="M20 2.5Q23.5 16.5 37.5 20 23.5 23.5 20 37.5 16.5 23.5 2.5 20 16.5 16.5 20 2.5Z" stroke-linejoin="round"/><circle cx="20" cy="20" r="2" fill="#fff" stroke="none"/></symbol>
+        <symbol id="e-i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+        <symbol id="e-i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+        <symbol id="e-i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+        <symbol id="e-i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+        <symbol id="e-i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="e-i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+        <symbol id="e-i-key" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+        <symbol id="e-i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+        <symbol id="e-i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="e-i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+        <symbol id="e-i-bus" viewBox="0 0 24 24"><path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/></symbol>
+        <symbol id="e-i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+        <symbol id="e-i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+        <symbol id="e-i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+        <symbol id="e-i-eyeoff" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+        <symbol id="e-i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+        <symbol id="e-i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+        <symbol id="e-i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+        <symbol id="e-i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="e-i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+        <symbol id="e-i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+        <symbol id="e-i-sheet" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/></symbol>
+        <symbol id="e-i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+        <symbol id="e-i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+        <symbol id="e-i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+        <symbol id="e-i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+        <symbol id="e-i-bank" viewBox="0 0 24 24"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 20 7H4Z"/></symbol>
+        <symbol id="e-i-msg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+
+        <g id="e-g-glasses" stroke-linejoin="round">
+          <rect x="166.8" y="209.4" width="44.6" height="7.8" rx="3.9" fill="#1E5D45"/>
+          <rect x="430.5" y="209.4" width="44.6" height="7.8" rx="3.9" fill="#1E5D45"/>
+          <rect x="310.3" y="201.7" width="21.3" height="7.8" rx="3.9" fill="#1E5D45"/>
+          <circle cx="262.8" cy="212.3" r="47.5" fill="#fff" fill-opacity=".33" stroke="#1E5D45" stroke-width="7.8"/>
+          <circle cx="379" cy="212.3" r="47.5" fill="#fff" fill-opacity=".33" stroke="#1E5D45" stroke-width="7.8"/>
+        </g>
+        <g id="e-g-scarf" stroke="#1E5D45" stroke-width="7.3" stroke-linejoin="round">
+          <g transform="rotate(-6 419.5 460.5)"><rect x="378" y="387" width="83" height="147" rx="17.5" fill="#4A78A8"/><rect x="378" y="432" width="83" height="10.2" fill="#F7F3EC" stroke="none"/><rect x="378" y="477" width="83" height="10.2" fill="#F7F3EC" stroke="none"/></g>
+          <rect x="115" y="329" width="410" height="90" rx="45" fill="#4A78A8"/>
+          <g fill="#F7F3EC" stroke="none"><rect x="171.6" y="332" width="11.6" height="84"/><rect x="237" y="332" width="11.6" height="84"/><rect x="304" y="332" width="11.6" height="84"/><rect x="369.5" y="332" width="11.6" height="84"/><rect x="435" y="332" width="11.6" height="84"/></g>
+        </g>
+        <g id="e-g-hat" stroke="#1E5D45" stroke-linejoin="round">
+          <g transform="translate(258.8 -114.1) scale(1.3913)"><g transform="rotate(8 64 81)">
+            <polygon points="64,2.5 125.5,147.5 2.5,147.5" fill="#4A78A8" stroke-width="5"/>
+            <circle cx="60" cy="70" r="7" fill="#FBE2D3" stroke="none"/><circle cx="40" cy="106" r="6" fill="#FBE2D3" stroke="none"/><circle cx="84" cy="106" r="6" fill="#FBE2D3" stroke="none"/>
+            <circle cx="65" cy="-1" r="9" fill="#fff" stroke-width="4"/>
+            <rect x="2.5" y="136.5" width="123" height="21" rx="10.5" fill="#E2703A" stroke-width="5"/>
+          </g></g>
+        </g>
+        <g id="e-g-cap" stroke="#1E5D45" stroke-linejoin="round">
+          <g transform="translate(197.1 -79.4) scale(1.28)"><g transform="rotate(6 104.5 81)">
+            <polygon points="104.5,9.5 188,111.5 21,111.5" fill="#4A78A8" stroke-width="5"/>
+            <circle cx="105" cy="0" r="16" fill="#fff" stroke-width="4"/>
+            <use href="#e-star" x="91.5" y="55" width="26" height="26" fill="#FBE2D3" stroke-width="3"/>
+            <rect x="2.5" y="98.5" width="204" height="27" rx="13.5" fill="#F7F3EC" stroke-width="5"/>
+          </g></g>
+        </g>
+        <g id="e-g-q">
+          <circle cx="470" cy="40" r="58" fill="#E2703A" stroke="#1E5D45" stroke-width="9.7"/>
+          <g transform="translate(431.6 0) scale(3.2)" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+        </g>
+      </defs>
+    </svg>
+
+    <div class="e-page"><span id="e-top" class="anchor" aria-hidden="true"></span>
+    <div class="stage">
+
+    <section id="e1" class="sec" data-stop="hero" aria-label="Kira Kira, hero">
+      <header class="nav rev a" style="--x:60px;--y:28px;--w:1320px;--h:72px">
+        <a class="nav-brand" href="#e-top"><img src="/kira-logo.png" alt="" width="44" height="44"><span>Kira Kira</span></a>
+        <nav class="nav-links" aria-label="Sections">
+          <a href="#e-problem" style="--x:300px">The problem</a>
+          <a href="#e-phone" style="--x:420px">On your phone</a>
+          <a href="#e-sorting" style="--x:560px">Sorting</a>
+          <a href="#e-afford" style="--x:650px">Afford it</a>
+          <a href="#e-privacy" style="--x:752px">Privacy</a>
+          <a href="#e-faq" style="--x:832px">FAQ</a>
+        </nav>
+        <a class="btn btn-nav" href="#e-join">Join the Android closed test</a>
+      </header>
+      <div class="sk sk-hero" style="--ox:0px;--oy:130px;--dw:560px;--dh:690px">
+        <div class="disc a" style="--x:-30px;--y:210px;--w:600px;--h:600px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:40px;--y:270px;--w:38px;--h:38px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <svg class="star star-pink a" style="--x:500px;--y:560px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <i class="dot dot-orange a" style="--x:70px;--y:520px;--w:16px;--h:16px"></i>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:20px;--y:240px;--k:520px"></div>
+        <div class="bubble bubble-down kb a" style="--x:200px;--y:140px;--w:270px;--h:84px"><p>Hai, I'm Kira!</p></div>
+      </div>
+      <div class="col hero-copy a" style="--x:850px;--y:168px;--w:550px;--g:20px">
+        <span class="pill rev">Android closed test</span>
+        <h1 class="h1 rev">Kira Kira is your <br>personal finance <br>app, focused <br>on you.</h1>
+        <p class="lead rev">Works offline, no internet required. All compute on device, including the AI that reads your PDF statements.</p>
+        <div class="cta-row rev">
+          <a class="btn btn-cta" href="#e-join"><span>Join the Android closed test</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-arrow"/></svg></a>
+          <a class="link-down" href="#e-problem"><span>See what Kira does</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-down"/></svg></a>
+        </div>
+      </div>
+      <div class="sk sk-phone" style="--ox:536px;--oy:226px;--dw:320px;--dh:600px">
+        <div class="dev dev-hero rev a" style="--x:552px;--y:240px;--w:262px;--h:544px;--r:3deg"><div class="scr"><img src="/img/app-home.webp" alt="Kira app home screen with accounts, budgets and bills"></div><i class="notch"></i></div>
+      </div>
+      <div class="chips hero-chips a" style="--x:60px;--y:866px;--w:1320px">
+        <span class="chip-line rev"><span class="ic-disc"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-phone"/></svg></span>Read on this phone</span>
+        <span class="chip-line rev"><span class="ic-disc ic-orange"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-plane"/></svg></span>Airplane mode: still works</span>
+        <span class="chip-line rev"><span class="ic-disc"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-lock"/></svg></span>Nothing is uploaded</span>
+      </div>
+      <div class="tags a" style="--x:60px;--y:942px;--w:1320px">
+        <span class="tag rev" style="--i:0">ZUS Coffee · Food</span><span class="tag rev" style="--i:1">Netflix due Fri · RM 54.90</span><span class="tag rev" style="--i:2">Found your Raya tabung</span>
+      </div>
+    </section>
+
+    <section id="e2" class="sec" data-stop="problem" aria-label="The problem">
+      <span id="e-problem" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:100px;--w:600px;--g:24px">
+        <span class="pill rev">The problem</span>
+        <h2 class="h2 rev" style="--fs:68px;--lh:74px">Personal finance <br>is hard.</h2>
+        <p class="big rev">We all remember reading a long PDF statement and copying every line into a spreadsheet, trying to add up the month.</p>
+      </div>
+      <div class="stmt-wrap rev a" style="--x:720px;--y:96px;--w:660px"><div data-hsbc></div></div>
+      <div class="sk sk-problem" style="--ox:40px;--oy:660px;--dw:420px;--dh:420px">
+        <div class="disc a" style="--x:60px;--y:690px;--w:360px;--h:360px;--disc:#EFE8DC"></div>
+        <svg class="star a" style="--x:410px;--y:670px;--w:32px;--h:32px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:60px;--y:670px;--k:360px"><svg class="prop prop-q" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-q"/></svg></div>
+      </div>
+    </section>
+
+    <section id="e3" class="sec" aria-label="Let Kira handle this">
+      <span id="e-phone" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:90px;--w:420px;--g:20px">
+        <span class="pill rev">On your phone</span>
+        <h2 class="h2 rev" style="--fs:68px;--lh:74px">Let Kira <br>handle this.</h2>
+      </div>
+      <div class="col ocr a" style="--x:500px;--y:90px;--w:880px;--g:14px">
+        <h3 class="ocr-h rev">Kira reads your statement with <span style="white-space:nowrap">on-device</span> models.</h3>
+        <p class="ocr-sub rev">On-device OCR makes the results more accurate.</p>
+      </div>
+      <ol class="steps rev a" style="--x:60px;--y:360px;--w:410px">
+        <li class="step st-1"><span class="st-n">1</span><p>Kira uses your phone's own power to scan the PDF with machine learning.</p></li>
+        <li class="step st-2"><span class="st-n">2</span><p>It finds every transaction and pulls out the date, the description and the amount.</p></li>
+        <li class="step st-3"><span class="st-n">3</span><p>Then it stores them on your phone. Nothing is uploaded.</p></li>
+      </ol>
+      <div class="fig rev a" style="--x:500px;--y:310px;--w:880px"><div class="sx" data-scene="scan"></div></div>
+    </section>
+
+    <section id="e4" class="sec" data-stop="after" aria-label="After the scan">
+      <span id="e-sorting" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:120px;--w:1000px;--g:26px">
+        <span class="pill rev">After the scan</span>
+        <h2 class="h2 rev" style="--fs:60px;--lh:68px">After the scan, Kira takes on the <br>headache of working out which <br>transaction was what.</h2>
+      </div>
+      <div class="sk sk-after" style="--ox:1040px;--oy:80px;--dw:380px;--dh:420px">
+        <div class="disc a" style="--x:1070px;--y:110px;--w:340px;--h:340px;--disc:#F7F3EC"></div>
+        <svg class="star star-pink a" style="--x:1380px;--y:90px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <i class="dot dot-blue a" style="--x:1060px;--y:400px;--w:14px;--h:14px"></i>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:1070px;--y:100px;--k:340px"></div>
+      </div>
+    </section>
+
+    <section id="e5" class="sec" data-stop="who" aria-label="Who you paid">
+      <span id="e-biz" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:160px;--w:520px;--g:22px">
+        <div class="kick rev"><span class="beat-n" aria-hidden="true">1</span><span class="pill">Who you paid</span></div>
+        <h3 class="h2 rev" style="--fs:64px;--lh:70px">Kira finds <br>the business.</h3>
+        <p class="beat-line rev">Each row gets the business name and, where Kira has one, its logo. More than 900 businesses are built in.</p>
+        <p class="fine fine-icon rev"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-lock"/></svg><span>Doesn't know one? Sort it once and every row like it follows. Share it with the community if you like, or keep it on your phone. Sharing sends the shop text, the category you picked and an optional note, never amounts or dates.</span></p>
+      </div>
+      <div class="fig rev a" style="--x:960px;--y:90px;--w:400px"><div class="sx" data-scene="identify"></div></div>
+      <div class="sk sk-who" style="--ox:580px;--oy:390px;--dw:340px;--dh:380px">
+        <div class="disc a" style="--x:600px;--y:430px;--w:300px;--h:300px;--disc:#DCEBE1"></div>
+        <svg class="star a" style="--x:880px;--y:400px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:590px;--y:410px;--k:320px"><svg class="prop prop-glasses" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-glasses"/></svg></div>
+      </div>
+    </section>
+
+    <section id="e6" class="sec" data-stop="sort" aria-label="Where it goes">
+      <div class="col a" style="--x:900px;--y:100px;--w:480px;--g:22px">
+        <div class="kick rev"><span class="beat-n" aria-hidden="true">2</span><span class="pill">Where it goes</span></div>
+        <h3 class="h2 rev" style="--fs:64px;--lh:70px">Kira sorts <br>every row.</h3>
+        <p class="beat-line rev">Food, groceries, transport and the rest. Each row lands in a category on its own, so you can see where the month went.</p>
+      </div>
+      <div class="fig rev a" style="--x:100px;--y:90px;--w:400px"><div class="sx" data-scene="sort"></div></div>
+      <div class="sk sk-sort" style="--ox:540px;--oy:430px;--dw:340px;--dh:380px">
+        <div class="disc a" style="--x:560px;--y:470px;--w:300px;--h:300px;--disc:#F7F3EC"></div>
+        <svg class="star star-pink a" style="--x:540px;--y:440px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:550px;--y:450px;--k:320px"></div>
+      </div>
+    </section>
+
+    <section id="e7" class="sec" data-stop="subs" aria-label="Subscriptions">
+      <div class="col a" style="--x:60px;--y:90px;--w:1320px;--g:26px">
+        <div class="kick rev"><span class="beat-n" aria-hidden="true">3</span><span class="pill">Subscriptions</span></div>
+        <h3 class="h2 h2-xl rev" style="--fs:96px;--lh:100px">Kira keeps track <br>of your subscriptions.</h3>
+      </div>
+      <div class="col a" style="--x:60px;--y:450px;--w:500px;--g:26px">
+        <p class="beat-big rev">It knows the common ones, like Netflix and Spotify.</p>
+        <p class="beat-big rev">For the rest, it notices the same charge showing up every month, then asks you.</p>
+      </div>
+      <div class="fig fig-subs rev a" style="--x:900px;--y:410px;--w:480px"><div class="sx" data-scene="subs"></div></div>
+      <p class="beat-end card rev a" style="--x:60px;--y:750px;--w:500px">Say yes and Kira tracks it for you.</p>
+      <div class="sk sk-subs" style="--ox:560px;--oy:680px;--dw:340px;--dh:380px">
+        <div class="disc a" style="--x:580px;--y:720px;--w:300px;--h:300px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:850px;--y:700px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:570px;--y:700px;--k:320px"></div>
+      </div>
+    </section>
+
+    <section id="e8" class="sec" data-stop="intel" aria-label="Kira Intelligence">
+      <span id="e-intel" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:90px;--w:1200px;--g:22px">
+        <span class="pill rev">Kira Intelligence</span>
+        <h2 class="h2 rev" style="--fs:54px;--lh:60px">Kira is always working to understand <br>your finances for you.</h2>
+      </div>
+      <div class="col a" style="--x:60px;--y:330px;--w:340px;--g:16px">
+        <p class="lead-b rev">All of it on your phone.</p>
+        <p class="p rev">You steer it with rules. Say how you want things filed, and Kira applies it to every row, new and old.</p>
+      </div>
+      <div class="fig rev a" style="--x:440px;--y:320px;--w:940px"><div class="sx" data-scene="rule"></div></div>
+      <p class="fine rev a" style="--x:440px;--y:830px;--w:940px">A rule looks at the text on the row and whether money went out or came in.</p>
+      <div class="sk sk-intel" style="--ox:40px;--oy:570px;--dw:340px;--dh:430px">
+        <div class="disc a" style="--x:60px;--y:660px;--w:280px;--h:280px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:340px;--y:650px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:60px;--y:640px;--k:300px"><svg class="prop prop-hat" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-hat"/></svg></div>
+      </div>
+    </section>
+
+    <section id="e9" class="sec" data-stop="afford" aria-label="Can I afford this?">
+      <span id="e-afford" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:100px;--w:500px;--g:22px">
+        <span class="look-ahead rev">Kira also looks ahead.</span>
+        <span class="pill rev">Before you spend</span>
+        <h2 class="h2 rev" style="--fs:64px;--lh:70px">Can I afford <br>this?</h2>
+        <p class="lead rev">Enter what comes in each month, what's already committed and the price. You get a straight answer.</p>
+      </div>
+      <div class="sk sk-afford" style="--ox:40px;--oy:500px;--dw:540px;--dh:400px">
+        <div class="disc a" style="--x:60px;--y:520px;--w:400px;--h:400px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:470px;--y:500px;--w:34px;--h:34px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:70px;--y:500px;--k:380px"></div>
+        <div class="bubble bubble-ask kb a" style="--x:360px;--y:530px;--w:220px;--h:88px;--tail-x:-7px;--tail-y:60px"><p class="ask-line" data-for="idle">Add your numbers.</p><p class="ask-line" data-for="yes" hidden>That fits.</p><p class="ask-line" data-for="no" hidden>Let's wait on that.</p></div>
+      </div>
+      <div class="calc card rev a af" data-af-root style="--x:640px;--y:80px;--w:740px">
+        <div class="calc-grid">
+          <div class="fld"><label for="e-af-income">Monthly income</label><span class="fld-in"><b>RM</b><input id="e-af-income" data-af="income" type="text" inputmode="decimal" value="3800" autocomplete="off" aria-describedby="e-af-income-h"></span><small id="e-af-income-h">What lands in your account each month</small></div>
+          <div class="fld"><label for="e-af-loans">Loan and bill payments</label><span class="fld-in"><b>RM</b><input id="e-af-loans" data-af="loans" type="text" inputmode="decimal" value="900" autocomplete="off" aria-describedby="e-af-loans-h"></span><small id="e-af-loans-h">Home, car or study loans, and bills you pay every month</small></div>
+          <div class="fld"><label for="e-af-other">Other commitments</label><span class="fld-in"><b>RM</b><input id="e-af-other" data-af="other" type="text" inputmode="decimal" value="400" autocomplete="off" aria-describedby="e-af-other-h"></span><small id="e-af-other-h">Insurance, family support, anything you have promised</small></div>
+          <div class="fld"><label for="e-af-price">Price of the item</label><span class="fld-in"><b>RM</b><input id="e-af-price" data-af="price" type="text" inputmode="decimal" value="650" autocomplete="off" aria-describedby="e-af-price-h"></span><small id="e-af-price-h">What it costs</small></div>
+        </div>
+        <div class="presets"><span>Try a price</span><button type="button" data-af-preset="45" aria-pressed="false">RM 45</button><button type="button" data-af-preset="650" aria-pressed="false">RM 650</button><button type="button" data-af-preset="2400" aria-pressed="false">RM 2,400</button></div>
+        <div class="result" data-af-result data-state="idle">
+          <span class="res-ic res-yes"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-check"/></svg></span>
+          <span class="res-ic res-no"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-minus"/></svg></span>
+          <span class="res-ic res-idle"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-calc"/></svg></span>
+          <strong class="res-title" data-af-title>Add your numbers</strong>
+          <p class="res-reason" data-af-reason></p>
+          <div class="split" aria-hidden="true"><i class="s-com"></i><i class="s-eve"></i><i class="s-fre"></i></div>
+          <dl class="split-key"><div><dt><i class="s-com"></i>Committed</dt><dd data-af-committed></dd></div><div><dt><i class="s-eve"></i>Everyday costs</dt><dd data-af-everyday></dd></div><div><dt><i class="s-fre"></i>Free each month</dt><dd data-af-left></dd></div></dl>
+        </div>
+        <p class="fine calc-foot">I keep 30% of your income aside for everyday costs like food and transport.</p>
+        <p class="calc-note"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-info"/></svg><span>This is a rough guess from what you type in. When Kira reads your statements, Kira knows your real payments and budgets, so the answer is more accurate.</span></p>
+      </div>
+    </section>
+
+    <section id="e10" class="sec" data-stop="today" aria-label="What can I spend today?">
+      <span id="e-today" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:860px;--y:100px;--w:520px;--g:22px">
+        <span class="pill rev">Today</span>
+        <h2 class="h2 rev" style="--fs:64px;--lh:70px">What can I spend <br>today?</h2>
+        <p class="beat-line rev">Set a budget. Kira counts every row against it and shows what's left, and about how much that is a day until it refills.</p>
+        <p class="beat-line rev">Put money into a Maybank tabung and Kira spots it on its own, from the transfer lines on your statement. Add what it finds in one tap.</p>
+      </div>
+      <div class="fig rev a" style="--x:100px;--y:90px;--w:400px"><div class="sx" data-scene="spend"></div></div>
+      <div class="sk sk-today" style="--ox:540px;--oy:460px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:550px;--y:490px;--w:280px;--h:280px;--disc:#DCEBE1"></div>
+        <svg class="star a" style="--x:820px;--y:470px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:550px;--y:470px;--k:300px"></div>
+      </div>
+    </section>
+
+    <section id="e11" class="sec" data-stop="priv0" aria-label="Privacy">
+      <span id="e-privacy" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:110px;--w:900px;--g:26px">
+        <span class="pill rev">Privacy</span>
+        <h2 class="h2 rev" style="--fs:80px;--lh:86px">This is what we <br>mean by privacy.</h2>
+      </div>
+      <div class="sk sk-priv0" style="--ox:1000px;--oy:70px;--dw:400px;--dh:400px">
+        <div class="disc a" style="--x:1030px;--y:100px;--w:340px;--h:340px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:1350px;--y:80px;--w:32px;--h:32px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:1040px;--y:90px;--k:340px"><svg class="prop prop-scarf" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-scarf"/></svg></div>
+      </div>
+    </section>
+
+    <section id="e12" class="sec" data-stop="priv1" aria-label="Privacy, point 1">
+      <div class="pv pv-1 card rev a" style="--x:60px;--y:70px;--w:380px;--h:360px" aria-hidden="true">
+        <div class="mini-phone"><div class="mp-in"><span class="mp-file"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-file"/></svg>November.pdf</span><i style="--w:86%"></i><i style="--w:64%"></i><i style="--w:74%"></i><i style="--w:52%"></i></div></div>
+      </div>
+      <div class="col a" style="--x:500px;--y:96px;--w:600px;--g:20px">
+        <span class="beat-n rev" aria-hidden="true">1</span>
+        <h3 class="h2 wrap rev" style="--fs:52px;--lh:58px">Your statements stay on your phone.</h3>
+        <p class="beat-line rev">Your rows and rules are stored there too, until you delete them.</p>
+      </div>
+      <div class="sk sk-p1" style="--ox:1100px;--oy:70px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:1120px;--y:110px;--w:280px;--h:280px;--disc:#DCEBE1"></div>
+        <svg class="star star-pink a" style="--x:1380px;--y:90px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:1120px;--y:90px;--k:300px"></div>
+      </div>
+    </section>
+
+    <section id="e13" class="sec" data-stop="priv2" aria-label="Privacy, point 2">
+      <div class="sk sk-p2" style="--ox:60px;--oy:70px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:80px;--y:110px;--w:280px;--h:280px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:340px;--y:90px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:80px;--y:90px;--k:300px"></div>
+      </div>
+      <div class="col a" style="--x:420px;--y:96px;--w:600px;--g:20px">
+        <span class="beat-n rev" aria-hidden="true">2</span>
+        <h3 class="h2 wrap rev" style="--fs:52px;--lh:58px">Kira never asks for your bank passwords.</h3>
+        <p class="beat-line rev">It never reads your SMS messages either.</p>
+      </div>
+      <div class="pv pv-2 card rev a" style="--x:1060px;--y:100px;--w:320px;--h:300px" aria-hidden="true">
+        <div class="no-row"><span class="ic-disc"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-bank"/></svg></span><b>Bank passwords</b><span class="no-x"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-x"/></svg></span></div>
+        <div class="no-row"><span class="ic-disc ic-orange"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-msg"/></svg></span><b>SMS messages</b><span class="no-x"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-x"/></svg></span></div>
+      </div>
+    </section>
+
+    <section id="e14" class="sec" data-stop="priv3" aria-label="Privacy, point 3">
+      <div class="pv pv-3 card rev a" style="--x:60px;--y:70px;--w:380px;--h:360px" aria-hidden="true">
+        <span class="shield-big"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-shield"/></svg></span>
+        <span class="coin"><b>RM</b><span class="no-x"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-x"/></svg></span></span>
+      </div>
+      <div class="col a" style="--x:500px;--y:96px;--w:600px;--g:20px">
+        <span class="beat-n rev" aria-hidden="true">3</span>
+        <h3 class="h2 wrap rev" style="--fs:52px;--lh:58px">Kira doesn't sell your data.</h3>
+        <p class="beat-line rev">That is one of the four promises in the privacy policy.</p>
+        <a class="link-down rev" href="/privacy"><span>Read the full privacy policy</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-arrow"/></svg></a>
+      </div>
+      <div class="sk sk-p3" style="--ox:1100px;--oy:70px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:1120px;--y:110px;--w:280px;--h:280px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:1380px;--y:90px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:1120px;--y:90px;--k:300px"></div>
+      </div>
+    </section>
+
+    <section id="e15" class="sec" data-stop="priv4" aria-label="Privacy, point 4">
+      <div class="sk sk-p4" style="--ox:60px;--oy:70px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:80px;--y:110px;--w:280px;--h:280px;--disc:#DCEBE1"></div>
+        <svg class="star star-pink a" style="--x:340px;--y:90px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="open" aria-hidden="true" style="--x:80px;--y:90px;--k:300px"></div>
+      </div>
+      <div class="col a" style="--x:420px;--y:96px;--w:590px;--g:20px">
+        <span class="beat-n rev" aria-hidden="true">4</span>
+        <h3 class="h2 wrap rev" style="--fs:52px;--lh:58px">Kira doesn't send your statement to a language model.</h3>
+        <p class="beat-line rev">The AI that reads your PDF is small, runs on your phone and does one job.</p>
+      </div>
+      <div class="pv pv-4 card rev a" style="--x:1040px;--y:100px;--w:340px;--h:300px" aria-hidden="true">
+        <span class="pv4-file"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-file"/></svg>PDF</span>
+        <svg class="arrow-in" viewBox="0 0 110 40"><path d="M4 20H96" stroke-dasharray="3 10"/><path d="m84 6 14 14-14 14"/></svg>
+        <span class="pv4-cloud"><span class="nocloud"><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-cloud"/></svg><i class="slash"></i></span><span class="pv4-cap">Language model</span></span>
+      </div>
+    </section>
+
+    <section id="e16" class="sec" data-stop="priv5" aria-label="Privacy, point 5">
+      <div class="pv pv-5 card rev a" style="--x:60px;--y:70px;--w:380px;--h:360px" aria-hidden="true">
+        <p class="pv5-h">Check before you send</p>
+        <div class="send-row"><b>Kdai</b><span>Filed under Food</span></div>
+        <div class="send-btns"><span class="send-yes">Send 1 pick</span><span class="send-no">Cancel</span></div>
+      </div>
+      <div class="col a" style="--x:500px;--y:96px;--w:620px;--g:20px">
+        <span class="beat-n rev" aria-hidden="true">5</span>
+        <h3 class="h2 wrap rev" style="--fs:48px;--lh:54px">No financial data leaves your phone unless you send it or turn it on.</h3>
+        <p class="beat-line rev">You see what will be sent first. Android's own phone backup is the one exception.</p>
+      </div>
+      <div class="sk sk-p5" style="--ox:1100px;--oy:70px;--dw:320px;--dh:360px">
+        <div class="disc a" style="--x:1120px;--y:110px;--w:280px;--h:280px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:1380px;--y:90px;--w:28px;--h:28px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:1120px;--y:90px;--k:300px"></div>
+      </div>
+    </section>
+
+    <section id="e17" class="sec" data-stop="faq" aria-label="Questions">
+      <div class="col a" style="--x:60px;--y:90px;--w:480px;--g:22px">
+        <span id="e-faq" class="anchor" aria-hidden="true"></span>
+        <span class="pill rev">FAQ</span>
+        <h2 class="h2 rev" style="--fs:54px;--lh:60px">Questions <br>people ask.</h2>
+      </div>
+      <div class="sk sk-faq" style="--ox:60px;--oy:420px;--dw:420px;--dh:420px">
+        <div class="disc a" style="--x:80px;--y:450px;--w:340px;--h:340px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:410px;--y:440px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:90px;--y:430px;--k:340px"></div>
+      </div>
+      <div class="col faq-col a" style="--x:600px;--y:90px;--w:780px;--g:18px">
+        <div class="faq rev">
+          <div class="qa open"><h3><button type="button" aria-expanded="true" aria-controls="e-qa-1" id="e-qb-1"><span>Does my statement get uploaded anywhere?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-1" role="region" aria-labelledby="e-qb-1"><p>No. Kira reads your PDF on your phone and the file stays there. Nothing is uploaded to read it or sort it.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-2" id="e-qb-2"><span>Is Kira open source?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-2" role="region" aria-labelledby="e-qb-2"><p>No. Kira's code, name and mascot are all rights reserved. You can still check the privacy part yourself: switch on airplane mode, drop in a statement and watch it work.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-3" id="e-qb-3"><span>How does it work offline?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-3" role="region" aria-labelledby="e-qb-3"><p>Everything Kira needs is inside the app: the models that read your PDF, the list of businesses and their logos, your rules and your numbers.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-4" id="e-qb-4"><span>What does the on-device AI do?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-4" role="region" aria-labelledby="e-qb-4"><p>It reads. It scans your PDF and turns each page into rows with a date, a description and an amount. It's a set of small models that each do one job, not a large language model, so it runs on an ordinary phone. Your rules and totals after that are plain code, so the same statement always gives the same result.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-5" id="e-qb-5"><span>How does Kira spot subscriptions?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-5" role="region" aria-labelledby="e-qb-5"><p>It knows common ones like Netflix and Spotify. For other charges, it looks for the same amount from the same business showing up month after month, then asks you before it tracks anything.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-6" id="e-qb-6"><span>Can I back up or export my data?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-6" role="region" aria-labelledby="e-qb-6"><p>Yes. You can back up to an encrypted file with a passphrase only you know, or to your own Nextcloud, and export your statements to CSV or Excel. If you lose the passphrase, the backup can't be opened.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-7" id="e-qb-7"><span>Where does the community business data come from?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-7" role="region" aria-labelledby="e-qb-7"><p>From people who choose to share. When you sort a business, you can offer it to everyone. Only the shop text you edited, the category you picked and an optional note go, never amounts, dates or accounts, and you see exactly what will be sent before you send it. New names reach everyone in a later update of the app.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-8" id="e-qb-8"><span>What leaves my phone?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-8" role="region" aria-labelledby="e-qb-8"><p>Nothing, unless you send it or turn it on. The things you can choose to send are shop names and categories you share, a report when Kira misreads something, and anonymous usage counts that stay off until you turn them on. A report about a statement Kira couldn't read only includes the file if you tick the box. Android's own phone backup is outside Kira's control.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-9" id="e-qb-9"><span>Which banks can Kira read?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-9" role="region" aria-labelledby="e-qb-9"><p>Maybank, HSBC Malaysia, OCBC Malaysia, TNG eWallet, Wise and GrabMerchant, as PDF statements, and Wise and GrabMerchant also as CSV exports. If your bank isn't on the list, you can tell Kira which bank it is and share its layout so it can be added.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-10" id="e-qb-10"><span>What if my PDF has a password?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-10" role="region" aria-labelledby="e-qb-10"><p>Kira asks for the password. It uses it once on your phone to open that file, then clears it.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-11" id="e-qb-11"><span>Is Kira on Android and iPhone?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-11" role="region" aria-labelledby="e-qb-11"><p>Kira is on Android first, as a closed test on Google Play. Add your Google account email below and I'll send you the steps. iPhone isn't available yet.</p></div></div>
+          <div class="qa"><h3><button type="button" aria-expanded="false" aria-controls="e-qa-12" id="e-qb-12"><span>What will it cost?</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-chev"/></svg></button></h3><div class="qa-p" id="e-qa-12" role="region" aria-labelledby="e-qb-12"><p>Pricing will be shared later.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="e18" class="sec" data-stop="join" aria-label="Join the Android closed test">
+      <span id="e-join" class="anchor" aria-hidden="true"></span>
+      <div class="col a" style="--x:60px;--y:100px;--w:700px;--g:22px">
+        <span class="pill pill-white rev">Last page</span>
+        <h2 class="h2 rev" style="--fs:64px;--lh:70px">Join the Android <br>closed test</h2>
+        <p class="lead rev">Add your Google account email and I'll send you the steps.</p>
+        <a class="btn btn-cta rev" href="/#join" data-cta="storybook"><span>Join the Android closed test</span><svg class="ic" viewBox="0 0 24 24"><use href="#e-i-arrow"/></svg></a>
+        <p class="fine rev">Android closed test on Google Play. Pricing will be shared later.</p>
+      </div>
+      <div class="sk sk-join" style="--ox:750px;--oy:80px;--dw:660px;--dh:640px">
+        <div class="disc a" style="--x:780px;--y:110px;--w:580px;--h:580px;--disc:#F7F3EC"></div>
+        <svg class="star a" style="--x:760px;--y:180px;--w:30px;--h:30px" viewBox="0 0 40 40" aria-hidden="true"><use href="#e-star"/></svg>
+        <i class="dot dot-orange a" style="--x:1370px;--y:520px;--w:14px;--h:14px"></i>
+        <div class="kira-still a" data-kira data-eyes="squint" aria-hidden="true" style="--x:830px;--y:190px;--k:480px"><svg class="prop prop-cap" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-cap"/></svg></div>
+        <span class="zzz zzz-1 a" style="--x:1250px;--y:150px">Z</span><span class="zzz zzz-2 a" style="--x:1294px;--y:112px">z</span><span class="zzz zzz-3 a" style="--x:1328px;--y:82px">z</span>
+        <div class="quilt kb a" style="--x:770px;--y:560px;--w:620px;--h:150px;--r:-1deg"></div>
+        <div class="bubble bubble-night kb a" style="--x:1170px;--y:270px;--w:236px;--h:150px;--tail-x:-7px;--tail-y:97px"><p>Everything is<br>tucked in.<br>Good night.</p></div>
+      </div>
+    </section>
+
+    <div id="kira-rig" class="rig" data-kira data-eyes="squint" aria-hidden="true">
+      <svg class="prop prop-q" id="prop-q" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-q"/></svg>
+      <svg class="prop prop-glasses" id="prop-glasses" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-glasses"/></svg>
+      <svg class="prop prop-hat" id="prop-hat" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-hat"/></svg>
+      <svg class="prop prop-scarf" id="prop-scarf" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-scarf"/></svg>
+      <svg class="prop prop-cap" id="prop-cap" viewBox="0 0 640 640" aria-hidden="true"><use href="#e-g-cap"/></svg>
+    </div>
+
+    </div>
+    </div>
+  </main>
+  <script>
+    import '../../scripts/storybook.js';
+  </script>
+</Base>
