@@ -37,7 +37,7 @@ const STEP_TEXT: Record<Lang, { label: string; note: string }[]> = {
   ms: [
     { label: 'Sertai kumpulan penguji Kira Kira', note: 'Gunakan akaun Google yang anda gunakan untuk log masuk ke Google Play.' },
     { label: 'Pilih untuk menyertai ujian', note: 'Akaun yang sama. Play memaparkan terma penguji dan butang untuk menyertai.' },
-    { label: 'Pasang Kira Kira daripada Google Play', note: 'Kekal dalam ujian sekurang-kurangnya 14 hari supaya pemasangan anda dikira.' },
+    { label: 'Pasang Kira Kira dari Google Play', note: 'Kekal dalam ujian sekurang-kurangnya 14 hari supaya pemasangan anda dikira.' },
   ],
 };
 

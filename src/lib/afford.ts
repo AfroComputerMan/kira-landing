@@ -57,15 +57,15 @@ const WORDS: Record<Lang, Words> = {
   },
   ms: {
     idleTitle: 'Masukkan angka anda',
-    idleReason: 'Isi pendapatan bulanan anda dan harganya, dan saya akan beritahu sama ada ia sesuai.',
+    idleReason: 'Isi pendapatan bulanan anda dan harganya, dan saya akan memberitahu anda sama ada anda mampu membelinya.',
     yesTitle: 'Anda mampu membelinya',
-    noTitle: 'Mungkin belum sekarang',
+    noTitle: 'Mungkin bukan sekarang',
     nothingLeft: 'Bayaran dan kos harian anda sudah menggunakan seluruh pendapatan anda, jadi tiada baki untuk ini.',
-    easy: (pct, spare) => `Ia kira-kira ${pct}% daripada ${spare} baki bebas anda setiap bulan selepas bayaran dan kos harian.`,
-    tight: (pct, spare) => `Ia muat, tetapi akan menggunakan ${pct}% daripada ${spare} baki bebas anda setiap bulan. Patut difikirkan semula.`,
-    tooMuch: (spare) => `Ia melebihi ${spare} baki bebas anda setiap bulan selepas bayaran dan kos harian.`,
-    overTwoYears: 'Jika anda mengetepikannya setiap bulan, ia akan mengambil masa lebih dua tahun.',
-    inMonths: (months) => `Jika anda mengetepikannya setiap bulan, anda akan mencapainya dalam kira-kira ${months} bulan.`,
+    easy: (pct, spare) => `Ia kira-kira ${pct}% daripada baki bebas anda sebanyak ${spare} setiap bulan selepas bayaran dan kos harian.`,
+    tight: (pct, spare) => `Masih dalam kemampuan anda, tetapi ia akan menggunakan ${pct}% daripada baki bebas anda sebanyak ${spare} setiap bulan. Patut difikirkan semula.`,
+    tooMuch: (spare) => `Ia melebihi baki bebas anda sebanyak ${spare} setiap bulan selepas bayaran dan kos harian.`,
+    overTwoYears: 'Jika anda mengetepikan baki itu setiap bulan, ia akan mengambil masa lebih daripada dua tahun.',
+    inMonths: (months) => `Jika anda mengetepikan baki itu setiap bulan, anda akan dapat membelinya dalam masa kira-kira ${months} bulan.`,
   },
 };
 
