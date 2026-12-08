@@ -1,6 +1,5 @@
 import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
-import sitemap from '@astrojs/sitemap';
 import { satteri } from '@astrojs/markdown-satteri';
 import { legalMarkdown } from './src/lib/legal-markdown.ts';
 
@@ -9,7 +8,6 @@ export default defineConfig({
   site: 'https://www.jomkiraduit.app',
   trailingSlash: 'never',
   adapter: vercel(),
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/attic/') })],
   markdown: { processor: satteri({ mdastPlugins: [legalMarkdown] }) },
   env: {
     schema: {
