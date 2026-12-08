@@ -1,0 +1,34 @@
+---
+const links = [
+  { href: '/#problem', label: 'The problem' },
+  { href: '/#phone', label: 'On your phone' },
+  { href: '/#sorting', label: 'Sorting' },
+  { href: '/#faq', label: 'FAQ' },
+  { href: '/privacy', label: 'Privacy' },
+  { href: '/notices', label: 'Notices' },
+];
+---
+
+<footer class="site-foot">
+  <div class="foot">
+    <div class="foot-top">
+      <div class="foot-id">
+        <div class="foot-brand"><img src="/kira-logo.png" alt="" width="44" height="44" /><span>Kira Kira</span></div>
+        <p class="foot-tag">A personal finance app that works offline.</p>
+      </div>
+      <a class="foot-cta" href="/#join" data-cta="footer">Join the Android closed test</a>
+    </div>
+    <span class="foot-rule" aria-hidden="true"></span>
+    <div class="foot-bot">
+      <nav aria-label="Footer">
+        <ul class="foot-links">
+          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <p class="foot-note">
+        <span>© 2026 Kira Kira. All rights reserved.</span>
+        <span>Android closed test on Google Play. Amounts on this page are demo data.</span>
+      </p>
+    </div>
+  </div>
+</footer>
