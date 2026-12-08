@@ -9,6 +9,7 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 | `/privacy`, `/notices` | The app's policies, copied verbatim from `kira_app/assets/policies/{privacy,notices}.md` into `src/legal/`. Unfilled placeholders (`[developer name]`, `[privacy email]`, ...) render as orange TODO markers. `/privacy` ends with a separate "This website" section (`src/components/WebsiteDataNotice.astro`) |
 | `/attic/storybook` | The Storybook concept, kept for later. `noindex`, linked from nowhere |
 | `/robots.txt` | `public/robots.txt`: everything crawlable except `/api/`. `/attic/` stays crawlable so bots can read its `noindex` |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts`, built with the site: every `.astro` page under `src/pages/` that isn't `noindex`, as URLs on `site` from `astro.config.mjs`, so it follows pages as they're added or removed. `public/robots.txt` points crawlers at it |
 
 ```bash
 nvm use            # Node from .nvmrc
