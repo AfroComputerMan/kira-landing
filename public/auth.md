@@ -1,6 +1,6 @@
 # Kira Kira auth.md
 
-For AI agents acting for a person. Kira Kira is a personal finance app that runs on the person's phone. It has no sign-in, no Kira account and no API, so there is no agent registration here: no OAuth server, no API keys and no tokens. Every page on https://www.jomkiraduit.app is public and needs no credentials.
+For AI agents acting for a person. Kira Kira is a personal finance app that runs on the person's phone. It has no sign-in and no Kira account, so there is no agent registration here: no OAuth server, no API keys and no tokens. Its one API is the signup below, and it needs no credentials. Every page on https://www.jomkiraduit.app is public.
 
 ## Registration
 
@@ -19,7 +19,7 @@ Content-Type: application/json
 | Status | Body | Next |
 |---|---|---|
 | 200 | `{"ok": true, "emailed": true}` | Tell the person to follow the steps in the email |
-| 200 | `{"ok": true, "emailed": false}` | Saved, but no email went out. The form at https://www.jomkiraduit.app/#join shows the steps once sent |
+| 200 | `{"ok": true, "emailed": false}` | Saved, but no email went out. Send the person to https://www.jomkiraduit.app/#join, where the form shows the steps after they submit it |
 | 400 | `{"error": "Enter a valid email address."}` | Fix the address |
 | 502 | `{"error": "We couldn't sign you up just now. Try again in a minute."}` | Retry once after a minute |
 | 503 | `{"error": "Signups aren't open yet. Check back soon."}` | Stop, signups are closed |
