@@ -1,6 +1,6 @@
 # Kira Kira landing page
 
-The public site for [Kira Kira](https://github.com/OriginalByteMe/kira), and the way Android testers join its Google Play closed test.
+The public site for [Kira Kira](https://github.com/OriginalByteMe/kira) at <https://www.jomkiraduit.app>, and the way Android testers join its Google Play closed test.
 Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI Designs/Kira Landing.fig` on Nextcloud (OpenPencil).
 
 | Route | What |
@@ -27,6 +27,9 @@ npm run dev        # needs the env vars below
 Pushes to `main` deploy to Vercel through `.github/workflows/deploy.yml`, because Vercel's GitHub integration can't deploy a
 private organization repo on the Hobby plan. It needs a Vercel token in the repo secret `VERCEL_TOKEN`.
 After changing env vars on Vercel, run the workflow by hand (Actions → Deploy → Run workflow).
+
+The domain was bought on Cloudflare, so Cloudflare runs its DNS. `jomkiraduit.app` redirects to `www.jomkiraduit.app`, the
+primary domain in Vercel and `site` in `astro.config.mjs`; change both together.
 
 ## Env vars
 
