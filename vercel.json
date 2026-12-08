@@ -9,5 +9,14 @@
         }
       ]
     }
+  ],
+  "routes": [
+    { "src": "^(?!/api/)[^.]*$", "headers": { "Vary": "Accept" }, "continue": true },
+    {
+      "src": "^(?!/api/)([^.]*?)/?$",
+      "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }],
+      "dest": "$1/index.md",
+      "headers": { "Content-Type": "text/markdown; charset=utf-8" }
+    }
   ]
 }
