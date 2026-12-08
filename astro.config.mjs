@@ -2,11 +2,13 @@ import { defineConfig, envField } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import { satteri } from '@astrojs/markdown-satteri';
 import { legalMarkdown } from './src/lib/legal-markdown.ts';
+import { agentMarkdown } from './src/lib/agent-markdown.ts';
 
 export default defineConfig({
   site: 'https://www.jomkiraduit.app',
   trailingSlash: 'never',
   adapter: vercel(),
+  integrations: [agentMarkdown()],
   markdown: { processor: satteri({ mdastPlugins: [legalMarkdown] }) },
   env: {
     schema: {

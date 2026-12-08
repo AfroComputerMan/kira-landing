@@ -15,6 +15,7 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 | `/sitemap.xml` | `src/pages/sitemap.xml.ts`, built with the site: every `.astro` page under `src/pages/` that isn't `noindex`, as URLs on `site` from `astro.config.mjs`, so it follows pages as they're added or removed. `public/robots.txt` points crawlers at it |
 | `/.well-known/api-catalog` | RFC 9727 API catalog, `src/pages/.well-known/api-catalog.ts`: a linkset listing `/api/waitlist` with its OpenAPI description and docs. Server-rendered, the one route besides `/api/waitlist`, because a static file can't carry the `application/linkset+json` type and the `Link` header |
 | `/openapi.json` | `src/pages/openapi.json.ts`: OpenAPI 3.1 description of `POST /api/waitlist`. Change it, and the API section in `/llms.txt`, when the waitlist's request or responses change |
+| Any page with `Accept: text/markdown` | The page as Markdown, for AI agents; browsers still get HTML. `src/lib/agent-markdown.ts` converts every built `index.html` into an `index.md` beside it, leaving out what a reader can't see (`hidden`, `aria-hidden`, images without alt text, scripts, nav and forms). The first route in `vercel.json` adds `Vary: Accept` to pages; the second rewrites a page to its `index.md` when the `Accept` header asks for Markdown. `vercel build` merges these ahead of Vercel's file lookup, which is why they are `routes` rather than `rewrites` |
 
 ## Languages
 
