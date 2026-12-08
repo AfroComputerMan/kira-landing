@@ -1,3 +1,18 @@
+---
+import LangSwitch from '../LangSwitch.astro';
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  alternate: string;
+}
+
+const { lang, alternate } = Astro.props;
+const c = HOME[lang].hero;
+const appLang = lang === 'en' ? undefined : 'en';
+---
+
 <header class="hero" id="top">
   <div class="hero-fit">
     <div class="stage">
@@ -10,14 +25,14 @@
         <ellipse cx="720" cy="895" rx="739" ry="449"/>
       </svg>
 
-      <ul class="chips" aria-label="Examples of what Kira finds">
-        <li class="chip" style="--rot:-5deg;--op:1" data-rx="469" data-ry="329" data-phi="114" data-d="4" data-t="19" data-dir="ccw" data-side="l" data-fly="600">
+      <ul class="chips" aria-label={c.chipsLabel}>
+        <li class="chip" lang={appLang} style="--rot:-5deg;--op:1" data-rx="469" data-ry="329" data-phi="114" data-d="4" data-t="19" data-dir="ccw" data-side="l" data-fly="600">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/zus-coffee.webp" alt="" width="60" height="60"></span><span class="chip-tx">ZUS Coffee · Food</span></div></div></div>
         </li>
-        <li class="chip" style="--rot:5deg;--op:1" data-rx="469" data-ry="329" data-phi="55" data-d="4" data-t="22" data-dir="cw" data-side="r" data-fly="680">
+        <li class="chip" lang={appLang} style="--rot:5deg;--op:1" data-rx="469" data-ry="329" data-phi="55" data-d="4" data-t="22" data-dir="cw" data-side="r" data-fly="680">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/netflix.webp" alt="" width="60" height="60"></span><span class="chip-tx">Netflix due Fri · RM 54.90</span></div></div></div>
         </li>
-        <li class="chip" style="--rot:6deg;--op:1" data-rx="469" data-ry="329" data-phi="16" data-d="4" data-t="20" data-dir="ccw" data-side="r" data-fly="760">
+        <li class="chip" lang={appLang} style="--rot:6deg;--op:1" data-rx="469" data-ry="329" data-phi="16" data-d="4" data-t="20" data-dir="ccw" data-side="r" data-fly="760">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-ic"><svg class="ic" aria-hidden="true"><use href="#i-piggy-bank"/></svg></span><span class="chip-tx">Found your Raya tabung</span></div></div></div>
         </li>
       </ul>
@@ -33,25 +48,28 @@
         </div>
       </div>
 
-      <nav class="nav" id="nav" aria-label="Primary">
+      <nav class="nav" id="nav" aria-label={c.navLabel}>
         <a class="brand" href="#top"><img src="/kira-logo.png" alt="" width="36" height="36"><span>Kira Kira</span></a>
         <ul class="nav-links">
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#phone">On your phone</a></li>
-          <li><a href="#sorting">Sorting</a></li>
-          <li><a href="#afford">Afford it</a></li>
-          <li><a href="#privacy">Privacy</a></li>
-          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#problem">{c.navProblem}</a></li>
+          <li><a href="#phone">{c.navPhone}</a></li>
+          <li><a href="#sorting">{c.navSorting}</a></li>
+          <li><a href="#afford">{c.navAfford}</a></li>
+          <li><a href="#privacy">{c.navPrivacy}</a></li>
+          <li><a href="#faq">{c.navFaq}</a></li>
         </ul>
-        <a class="cta" href="#join" data-cta="nav">Join the Android closed test</a>
+        <div class="nav-end">
+          <LangSwitch lang={lang} alternate={alternate} />
+          <a class="cta" href="#join" data-cta="nav">{c.cta}</a>
+        </div>
       </nav>
 
-      <div class="hero-eyebrow"><span class="eyebrow eyebrow-w">Android closed test</span></div>
-      <h1 class="headline"><span class="hl-line hl-ink">Kira Kira is your personal</span><span class="hl-line hl-two">finance app, <span class="hl-forest">focused on you.</span></span></h1>
-      <p class="sub">Works offline, no internet required. All compute on device, including the AI that reads your PDF statements.</p>
+      <div class="hero-eyebrow"><span class="eyebrow eyebrow-w">{c.eyebrow}</span></div>
+      <h1 class="headline"><span class="hl-line hl-ink">{c.headlineTop}</span><span class="hl-line hl-two">{c.headlineLead} <span class="hl-forest">{c.headlineAccent}</span></span></h1>
+      <p class="sub">{c.sub}</p>
       <div class="hero-cta">
-        <a class="cta cta-lg" href="#join" data-cta="hero">Join the Android closed test</a>
-        <a class="see" href="#problem">See what Kira does<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="cta cta-lg" href="#join" data-cta="hero">{c.cta}</a>
+        <a class="see" href="#problem">{c.see}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
     </div>
   </div>

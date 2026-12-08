@@ -4,18 +4,25 @@ import '@fontsource-variable/inter/opsz.css';
 import '../styles/global.css';
 import '../styles/footer.css';
 import SiteFooter from '../components/SiteFooter.astro';
+import { prefersMalay, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
   description: string;
   noindex?: boolean;
+  lang?: Lang;
+  alternate?: string;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, lang = 'en', alternate } = Astro.props;
+const redirect =
+  lang === 'en' && alternate
+    ? `(function(){var r=document.referrer;if(r){try{if(new URL(r).origin===location.origin)return}catch(e){}}if((${prefersMalay.toString()})(navigator.languages||[]))location.replace(${JSON.stringify(alternate)}+location.search+location.hash)})()`
+    : null;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -26,6 +33,7 @@ const { title, description, noindex = false } = Astro.props;
     <meta property="og:description" content={description} />
     <meta property="og:image" content="/kira-logo.png" />
     <link rel="icon" href="/kira-logo.png" />
+    {redirect && <script is:inline set:html={redirect} />}
     <script is:inline>
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('rm');
     </script>
@@ -33,7 +41,7 @@ const { title, description, noindex = false } = Astro.props;
   </head>
   <body>
     <slot />
-    <SiteFooter />
+    <SiteFooter lang={lang} />
     <script>
       import '../scripts/analytics';
     </script>

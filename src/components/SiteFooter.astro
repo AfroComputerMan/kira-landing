@@ -1,12 +1,44 @@
 ---
-const links = [
-  { href: '/#problem', label: 'The problem' },
-  { href: '/#phone', label: 'On your phone' },
-  { href: '/#sorting', label: 'Sorting' },
-  { href: '/#faq', label: 'FAQ' },
-  { href: '/privacy', label: 'Privacy' },
-  { href: '/notices', label: 'Notices' },
-];
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+const copy = {
+  en: {
+    links: [
+      { href: '/#problem', label: 'The problem' },
+      { href: '/#phone', label: 'On your phone' },
+      { href: '/#sorting', label: 'Sorting' },
+      { href: '/#faq', label: 'FAQ' },
+      { href: '/privacy', label: 'Privacy' },
+      { href: '/notices', label: 'Notices' },
+    ],
+    navLabel: 'Footer',
+    tag: 'A personal finance app that works offline.',
+    cta: { href: '/#join', label: 'Join the Android closed test' },
+    rights: '© 2026 Noah Christophe Rijkaard. All rights reserved.',
+    note: 'Android closed test on Google Play. Amounts on this page are demo data.',
+  },
+  ms: {
+    links: [
+      { href: '/ms/#problem', label: 'Masalahnya' },
+      { href: '/ms/#phone', label: 'Di telefon anda' },
+      { href: '/ms/#sorting', label: 'Penyusunan' },
+      { href: '/ms/#faq', label: 'Soalan lazim' },
+      { href: '/ms/privacy', label: 'Privasi' },
+      { href: '/notices', label: 'Notis' },
+    ],
+    navLabel: 'Pengaki halaman',
+    tag: 'Aplikasi kewangan peribadi yang berfungsi di luar talian.',
+    cta: { href: '/ms/#join', label: 'Sertai ujian tertutup Android' },
+    rights: '© 2026 Noah Christophe Rijkaard. Hak cipta terpelihara.',
+    note: 'Ujian tertutup Android di Google Play. Jumlah pada halaman ini ialah data contoh.',
+  },
+}[lang];
 ---
 
 <footer class="site-foot">
@@ -14,20 +46,20 @@ const links = [
     <div class="foot-top">
       <div class="foot-id">
         <div class="foot-brand"><img src="/kira-logo.png" alt="" width="44" height="44" /><span>Kira Kira</span></div>
-        <p class="foot-tag">A personal finance app that works offline.</p>
+        <p class="foot-tag">{copy.tag}</p>
       </div>
-      <a class="foot-cta" href="/#join" data-cta="footer">Join the Android closed test</a>
+      <a class="foot-cta" href={copy.cta.href} data-cta="footer">{copy.cta.label}</a>
     </div>
     <span class="foot-rule" aria-hidden="true"></span>
     <div class="foot-bot">
-      <nav aria-label="Footer">
+      <nav aria-label={copy.navLabel}>
         <ul class="foot-links">
-          {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          {copy.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
         </ul>
       </nav>
       <p class="foot-note">
-        <span>© 2026 Noah Christophe Rijkaard. All rights reserved.</span>
-        <span>Android closed test on Google Play. Amounts on this page are demo data.</span>
+        <span>{copy.rights}</span>
+        <span>{copy.note}</span>
       </p>
     </div>
   </div>

@@ -1,0 +1,21 @@
+---
+import '../../styles/legal.css';
+import Base from '../../layouts/Base.astro';
+import LangSwitch from '../../components/LangSwitch.astro';
+import WebsiteDataNotice from '../../components/WebsiteDataNotice.astro';
+import { Content } from '../../legal/privacy.ms.md';
+---
+
+<Base lang="ms" alternate="/privacy" title="Dasar privasi | Kira Kira" description="Cara aplikasi Kira Kira mengendalikan data anda, dan apa yang direkodkan oleh laman web ini.">
+  <main class="legal">
+    <div class="legal-head">
+      <a class="legal-brand" href="/ms/"><img src="/kira-logo.png" alt="" width="36" height="36" /><span>Kira Kira</span></a>
+      <LangSwitch lang="ms" alternate="/privacy" />
+    </div>
+    <p class="legal-pointer">Halaman ini mempunyai dua bahagian: dasar aplikasi Kira, dan satu bahagian berasingan tentang laman web ini: <a href="#this-website">Laman web ini</a>.</p>
+    <article class="legal-body">
+      <Content />
+    </article>
+    <WebsiteDataNotice lang="ms" />
+  </main>
+</Base>

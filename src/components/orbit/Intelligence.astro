@@ -1,16 +1,29 @@
+---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = HOME[lang].intelligence;
+const appLang = lang === 'en' ? undefined : 'en';
+---
+
 <section class="sec2" id="intelligence" aria-labelledby="intel-h">
   <div class="glo glo-f" style="--gx:-180px;--gy:220px;--gs:620px" aria-hidden="true"></div>
   <div class="wrap">
     <header class="head head-intel">
-      <span class="eyebrow">Kira Intelligence</span>
-      <h2 id="intel-h">Kira is always working to understand your finances for you.</h2>
-      <p class="sub-lg">All of it on your phone.</p>
-      <p>You steer it with rules. Say how you want things filed, and Kira applies it to every row, new and old.</p>
+      <span class="eyebrow">{c.eyebrow}</span>
+      <h2 id="intel-h">{c.heading}</h2>
+      <p class="sub-lg">{c.sub}</p>
+      <p>{c.body}</p>
     </header>
     <div class="intel-stage">
       <div class="intel-kira" aria-hidden="true"><div class="kira-rule" data-kira data-eyes="open" data-breathe style="--k:210px"></div></div>
-      <div class="intel-scene sr"><div class="sx" data-scene="rule"></div></div>
+      <div class="intel-scene sr"><div class="sx" lang={appLang} data-scene="rule"></div></div>
     </div>
-    <p class="small">A rule looks at the text on the row and whether money went out or came in.</p>
+    <p class="small">{c.small}</p>
   </div>
 </section>
