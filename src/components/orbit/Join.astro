@@ -1,9 +1,14 @@
 ---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
 interface Props {
+  lang: Lang;
   steps: { label: string; note: string; url: string }[];
 }
 
-const { steps } = Astro.props;
+const { lang, steps } = Astro.props;
+const c = HOME[lang].join;
 ---
 
 <section class="sec2 join" id="join" aria-labelledby="join-h">
@@ -11,16 +16,16 @@ const { steps } = Astro.props;
   <div class="wrap join-wrap">
     <div class="join-kira-w"><div class="join-kira" data-kira data-eyes="open" data-breathe aria-hidden="true" style="--k:300px"></div></div>
     <div class="join-card fl" style="--r:0deg;--rs:0%">
-      <h2 id="join-h">Join the Android closed test</h2>
-      <p>Add your Google account email and I'll send you the steps.</p>
+      <h2 id="join-h">{c.heading}</h2>
+      <p>{c.body}</p>
       <form class="join-form" id="signup" method="post" action="/api/waitlist">
-        <label class="join-lbl" for="email">Google account email</label>
+        <label class="join-lbl" for="email">{c.emailLabel}</label>
         <div class="join-row">
           <span class="join-field">
             <svg class="ic" aria-hidden="true"><use href="#i-mail" /></svg>
-            <input id="email" name="email" type="email" required maxlength="254" placeholder="you@gmail.com" autocomplete="email" />
+            <input id="email" name="email" type="email" required maxlength="254" placeholder={c.emailPlaceholder} autocomplete="email" />
           </span>
-          <button class="cta" type="submit">Send me the steps</button>
+          <button class="cta" type="submit">{c.submit}</button>
         </div>
         <div class="hp" aria-hidden="true">
           <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
@@ -28,7 +33,7 @@ const { steps } = Astro.props;
         <p id="status" class="join-status" role="status"></p>
       </form>
       <div id="steps" class="join-steps" hidden>
-        <h3 tabindex="-1">You're in. Here's how to install Kira Kira:</h3>
+        <h3 tabindex="-1">{c.stepsHeading}</h3>
         <ol>
           {
             steps.map((s) => (
@@ -39,10 +44,10 @@ const { steps } = Astro.props;
             ))
           }
         </ol>
-        <p id="emailed" class="join-fine" hidden>We've emailed you these steps too.</p>
+        <p id="emailed" class="join-fine" hidden>{c.emailed}</p>
       </div>
-      <p class="join-fine">We only use your email to send these steps and news about Kira Kira's testing.</p>
-      <p class="join-fine">Android closed test on Google Play. Pricing will be shared later.</p>
+      <p class="join-fine">{c.fineEmail}</p>
+      <p class="join-fine">{c.fineTest}</p>
     </div>
   </div>
 </section>

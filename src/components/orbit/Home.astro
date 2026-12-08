@@ -1,0 +1,56 @@
+---
+import '../../styles/kira.css';
+import '../../styles/scenes.css';
+import '../../styles/orbit.css';
+import { TESTERS_GROUP } from 'astro:env/server';
+import Base from '../../layouts/Base.astro';
+import KiraTemplate from '../KiraTemplate.astro';
+import Sprite from './Sprite.astro';
+import Hero from './Hero.astro';
+import Problem from './Problem.astro';
+import Phone from './Phone.astro';
+import Sorting from './Sorting.astro';
+import Intelligence from './Intelligence.astro';
+import Afford from './Afford.astro';
+import Today from './Today.astro';
+import Privacy from './Privacy.astro';
+import Faq from './Faq.astro';
+import Join from './Join.astro';
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+import { testerSteps } from '../../lib/waitlist';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const alternate = lang === 'en' ? '/ms/' : '/';
+const { title, description } = HOME[lang];
+const steps = testerSteps(TESTERS_GROUP, lang);
+---
+
+<Base title={title} description={description} lang={lang} alternate={alternate}>
+  <KiraTemplate />
+  <div id="orbit">
+    <Sprite />
+    <Hero lang={lang} alternate={alternate} />
+    <main>
+      <Problem lang={lang} />
+      <Phone lang={lang} />
+      <Sorting lang={lang} />
+      <Intelligence lang={lang} />
+      <Afford lang={lang} />
+      <Today lang={lang} />
+      <Privacy lang={lang} />
+      <Faq lang={lang} />
+      <Join lang={lang} steps={steps} />
+    </main>
+  </div>
+  <script>
+    import '../../scripts/orbit.js';
+    import '../../scripts/orbit-events';
+    import '../../scripts/faq';
+    import '../../scripts/signup';
+  </script>
+</Base>

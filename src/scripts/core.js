@@ -230,7 +230,7 @@ function mountAfford(root) {
   if (result && !result.hasAttribute('aria-live')) result.setAttribute('aria-live', 'polite');
   function read() { var v = {}; Object.keys(inputs).forEach(function (k) { v[k] = inputs[k].value; }); return v; }
   function update() {
-    var a = afford(read());
+    var a = afford(read(), document.documentElement.lang);
     root.setAttribute('data-state', a.state);
     if (result) result.setAttribute('data-state', a.state);
     if (title) title.textContent = a.title;
