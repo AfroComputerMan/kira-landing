@@ -11,6 +11,7 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 | `/ms/privacy` | The Bahasa Melayu privacy policy, copied from `kira_app/assets/policies/privacy.ms.md` into `src/legal/privacy.ms.md` with the same placeholders filled, plus the BM "Laman web ini" section |
 | `/attic/storybook` | The Storybook concept, kept for later. `noindex`, linked from nowhere |
 | `/robots.txt` | `public/robots.txt`: everything crawlable except `/api/`. `/attic/` stays crawlable so bots can read its `noindex` |
+| `/sitemap.xml` | `src/pages/sitemap.xml.ts`, built with the site: every `.astro` page under `src/pages/` that isn't `noindex`, as URLs on `site` from `astro.config.mjs`, so it follows pages as they're added or removed. `public/robots.txt` points crawlers at it |
 
 ## Languages
 
