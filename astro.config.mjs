@@ -5,6 +5,7 @@ import { legalMarkdown } from './src/lib/legal-markdown.ts';
 
 // Pages are static; only /api/waitlist runs as a Vercel function (it opts out of prerendering).
 export default defineConfig({
+  site: 'https://www.jomkiraduit.app',
   adapter: vercel(),
   markdown: { processor: satteri({ mdastPlugins: [legalMarkdown] }) },
   env: {
