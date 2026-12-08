@@ -10,6 +10,6 @@ test('pages map to the paths the site links to, and noindex pages are left out',
       './ms/index.astro': '<Home lang="ms" />',
       './attic/storybook.astro': '<Base\n  title="Storybook"\n  noindex\n>',
     }),
-    ['/', '/ms/', '/privacy'],
+    ['/', '/ms', '/privacy'],
   );
 });

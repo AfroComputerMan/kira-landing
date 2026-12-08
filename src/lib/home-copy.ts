@@ -1,8 +1,9 @@
 import type { Lang } from './i18n';
 
 const en = {
-  title: 'Kira Kira: drop in your bank statement, Kira Kira sorts every ringgit',
-  description: 'Kira Kira is a local-first finance app for Malaysian bank statements. Join the Android closed test on Google Play.',
+  title: 'Kira Kira: offline personal finance app for Malaysia',
+  description:
+    'Kira Kira reads Maybank, HSBC, OCBC, TNG eWallet and Wise PDF statements on your phone and sorts your spending. Works offline. Android closed test.',
   policyLink: 'Read the full privacy policy',
   policyHref: '/privacy',
   hero: {

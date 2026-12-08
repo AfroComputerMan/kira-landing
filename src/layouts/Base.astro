@@ -19,6 +19,9 @@ const redirect =
   lang === 'en' && alternate
     ? `(function(){var r=document.referrer;if(r){try{if(new URL(r).origin===location.origin)return}catch(e){}}if((${prefersMalay.toString()})(navigator.languages||[]))location.replace(${JSON.stringify(alternate)}+location.search+location.hash)})()`
     : null;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const counterpart = alternate && new URL(alternate, Astro.site).href;
+const english = lang === 'en' ? canonical : counterpart;
 ---
 
 <!doctype html>
@@ -29,9 +32,22 @@ const redirect =
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {!noindex && counterpart && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {!noindex && counterpart && <link rel="alternate" hreflang={lang === 'en' ? 'ms' : 'en'} href={counterpart} />}
+    {!noindex && counterpart && <link rel="alternate" hreflang="x-default" href={english} />}
+    <meta name="theme-color" content="#F7F3EC" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kira Kira" />
+    <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/kira-logo.png" />
+    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kira Kira, a personal finance app that reads your bank statements on your phone" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/kira-logo.png" />
     {redirect && <script is:inline set:html={redirect} />}
     <script is:inline>

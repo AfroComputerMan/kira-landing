@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /api/
 Allow: /
 
-Sitemap: https://jomkiraduit.app/sitemap.xml
+Sitemap: https://www.jomkiraduit.app/sitemap.xml

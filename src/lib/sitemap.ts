@@ -2,5 +2,5 @@
 export const sitemapPaths = (pages: Record<string, string>) =>
   Object.entries(pages)
     .filter(([, source]) => !/\bnoindex\b/.test(source))
-    .map(([file]) => file.slice(1).replace(/\.astro$/, '').replace(/(^|\/)index$/, '$1'))
+    .map(([file]) => file.slice(1).replace(/\.astro$/, '').replace(/\/index$/, '') || '/')
     .sort();
