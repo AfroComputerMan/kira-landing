@@ -3,7 +3,6 @@ import vercel from '@astrojs/vercel';
 import { satteri } from '@astrojs/markdown-satteri';
 import { legalMarkdown } from './src/lib/legal-markdown.ts';
 
-// Pages are static; only /api/waitlist runs as a Vercel function (it opts out of prerendering).
 export default defineConfig({
   site: 'https://www.jomkiraduit.app',
   trailingSlash: 'never',
