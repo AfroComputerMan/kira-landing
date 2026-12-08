@@ -14,7 +14,7 @@ const PAGES: Record<string, string | null> = {
   'privacy.md': '/privacy',
   'terms.md': null,
   'security.md': null,
-  'privacy.ms.md': null,
+  'privacy.ms.md': '/ms/privacy',
 };
 
 const COMMENT = /^<!--[\s\S]*-->\s*$/;

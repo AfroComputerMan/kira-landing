@@ -1,8 +1,22 @@
+---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = HOME[lang];
+const c = copy.privacy;
+const [stay, passwords, sell, model, leaves] = c.items;
+---
+
 <section class="sec2 w pvs" id="privacy" aria-labelledby="privacy-h">
   <div class="glo glo-f" style="--gx:calc(50% - 700px);--gy:200px;--gs:800px" aria-hidden="true"></div>
   <div class="wrap">
     <header class="head">
-      <h2 id="privacy-h">This is what we mean by privacy.</h2>
+      <h2 id="privacy-h">{c.heading}</h2>
     </header>
     <div class="pv">
       <div class="pv-ring" data-i="0" aria-hidden="true">
@@ -16,13 +30,13 @@
         <span class="pv-node" style="--a:288deg"><span class="pv-dot"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span></span>
       </div>
       <ol class="pv-list">
-        <li class="pv-i"><span class="pv-ic ic-f"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><h3>Your statements stay on your phone.</h3><p>Your rows and rules are stored there too, until you delete them.</p></li>
-        <li class="pv-i"><span class="pv-ic ic-b"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>Kira never asks for your bank passwords.</h3><p>It never reads your SMS messages either.</p></li>
-        <li class="pv-i"><span class="pv-ic ic-o"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Kira doesn't sell your data.</h3><p>That is one of the four promises in the privacy policy.</p></li>
-        <li class="pv-i"><span class="pv-ic ic-f"><svg class="ic" aria-hidden="true"><use href="#i-cloud-off"/></svg></span><h3>Kira doesn't send your statement to a language model.</h3><p>The AI that reads your PDF is small, runs on your phone and does one job.</p></li>
-        <li class="pv-i"><span class="pv-ic ic-b"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h3>No financial data leaves your phone unless you send it or turn it on.</h3><p>You see what will be sent first. Android's own phone backup is the one exception.</p></li>
+        <li class="pv-i"><span class="pv-ic ic-f"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg></span><h3>{stay.title}</h3><p>{stay.body}</p></li>
+        <li class="pv-i"><span class="pv-ic ic-b"><svg class="ic" aria-hidden="true"><use href="#i-shield-check"/></svg></span><h3>{passwords.title}</h3><p>{passwords.body}</p></li>
+        <li class="pv-i"><span class="pv-ic ic-o"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>{sell.title}</h3><p>{sell.body}</p></li>
+        <li class="pv-i"><span class="pv-ic ic-f"><svg class="ic" aria-hidden="true"><use href="#i-cloud-off"/></svg></span><h3>{model.title}</h3><p>{model.body}</p></li>
+        <li class="pv-i"><span class="pv-ic ic-b"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span><h3>{leaves.title}</h3><p>{leaves.body}</p></li>
       </ol>
     </div>
-    <p class="pv-more"><a class="policy-link" href="/privacy">Read the full privacy policy</a></p>
+    <p class="pv-more"><a class="policy-link" href={copy.policyHref}>{copy.policyLink}</a></p>
   </div>
 </section>

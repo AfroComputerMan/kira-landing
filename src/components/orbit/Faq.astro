@@ -1,17 +1,27 @@
 ---
-import { FAQ } from '../../lib/faq';
+import { FAQ, FAQ_MS } from '../../lib/faq';
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = HOME[lang];
+const items = lang === 'ms' ? FAQ_MS : FAQ;
 ---
 
 <section class="sec2" id="faq" aria-labelledby="faq-h">
   <div class="glo glo-p" style="--gx:calc(100% - 420px);--gy:60px;--gs:640px" aria-hidden="true"></div>
   <div class="wrap faq">
     <header class="head faq-head">
-      <span class="eyebrow">FAQ</span>
-      <h2 id="faq-h">Questions, answered.</h2>
+      <span class="eyebrow">{copy.faq.eyebrow}</span>
+      <h2 id="faq-h">{copy.faq.heading}</h2>
     </header>
     <ul class="qas">
       {
-        FAQ.map((item, i) => (
+        items.map((item, i) => (
           <li class:list={['qa', 'fl', { open: i === 0 }]} style={`--r:0deg;--rs:${i * 2}%`}>
             <h3>
               <button class="q" type="button" id={`faq-${item.id}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-${item.id}-a`} data-faq={item.id}>
@@ -26,7 +36,7 @@ import { FAQ } from '../../lib/faq';
                   {item.policyLink && (
                     <>
                       {' '}
-                      <a class="policy-link" href="/privacy">Read the full privacy policy</a>
+                      <a class="policy-link" href={copy.policyHref}>{copy.policyLink}</a>
                     </>
                   )}
                 </p>
