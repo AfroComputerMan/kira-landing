@@ -1,0 +1,40 @@
+---
+import { FAQ } from '../../lib/faq';
+---
+
+<section class="sec2" id="faq" aria-labelledby="faq-h">
+  <div class="glo glo-p" style="--gx:calc(100% - 420px);--gy:60px;--gs:640px" aria-hidden="true"></div>
+  <div class="wrap faq">
+    <header class="head faq-head">
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-h">Questions, answered.</h2>
+    </header>
+    <ul class="qas">
+      {
+        FAQ.map((item, i) => (
+          <li class:list={['qa', 'fl', { open: i === 0 }]} style={`--r:0deg;--rs:${i * 2}%`}>
+            <h3>
+              <button class="q" type="button" id={`faq-${item.id}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-${item.id}-a`} data-faq={item.id}>
+                <span>{item.question}</span>
+                <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down" /></svg>
+              </button>
+            </h3>
+            <div class="qa-a" id={`faq-${item.id}-a`} role="region" aria-labelledby={`faq-${item.id}`}>
+              <div>
+                <p>
+                  {item.answer}
+                  {item.policyLink && (
+                    <>
+                      {' '}
+                      <a class="policy-link" href="/privacy">Read the full privacy policy</a>
+                    </>
+                  )}
+                </p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

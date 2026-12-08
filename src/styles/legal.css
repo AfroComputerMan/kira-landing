@@ -1,0 +1,52 @@
+.legal { width: min(720px, calc(100% - 40px)); margin: 0 auto; padding: 32px 0 24px; font: 400 17px/28px var(--font-body); color: var(--ink); overflow-wrap: break-word; }
+.legal-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 32px; color: var(--ink); text-decoration: none; font: 800 22px/28px var(--font-display); font-variation-settings: "opsz" 14; letter-spacing: -.3px; }
+.legal-brand img { width: 36px; height: 36px; border-radius: 10px; }
+.legal-pointer { margin: 0 0 32px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); font-size: 15px; line-height: 24px; color: var(--ink-2); }
+
+.legal h1, .legal h2, .legal h3, .legal h4 { margin: 0; font-family: var(--font-display); font-variation-settings: "opsz" 14; color: var(--ink); text-wrap: balance; }
+.legal h1 { font-weight: 800; font-size: 40px; line-height: 46px; letter-spacing: -1px; margin-bottom: 8px; }
+.legal h2 { font-weight: 800; font-size: 28px; line-height: 34px; letter-spacing: -.5px; margin-top: 48px; margin-bottom: 12px; }
+.legal h3 { font-weight: 700; font-size: 21px; line-height: 28px; letter-spacing: -.2px; margin-top: 32px; margin-bottom: 8px; }
+.legal h4 { font-weight: 700; font-size: 17px; line-height: 24px; margin-top: 24px; margin-bottom: 6px; }
+.legal p, .legal ul, .legal ol, .legal table, .legal blockquote, .legal pre { margin: 0 0 16px; }
+.legal ul, .legal ol { padding-left: 24px; }
+.legal li { margin-bottom: 8px; }
+.legal li > ul, .legal li > ol { margin-top: 8px; margin-bottom: 0; }
+.legal strong { font-weight: 600; }
+.legal hr { margin: 32px 0; border: 0; border-top: 1px solid var(--border); }
+.legal blockquote { padding: 4px 0 4px 16px; border-left: 3px solid var(--border); color: var(--ink-2); }
+
+.legal a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.legal a:focus-visible, .legal-brand:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+.legal .legal-brand { text-decoration: none; color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .legal a:hover { color: var(--forest-d); text-decoration-thickness: 2px; }
+  .legal .legal-brand:hover { color: var(--ink); text-decoration: none; }
+}
+
+.legal code { padding: 2px 6px; border-radius: 6px; background: var(--sand); font: 500 .88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.legal pre { padding: 14px 16px; border-radius: 12px; background: var(--sand); overflow-x: auto; }
+.legal pre code { padding: 0; background: none; }
+
+.legal table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; line-height: 22px; -webkit-overflow-scrolling: touch; }
+.legal th, .legal td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.legal th { background: var(--sand); font-weight: 600; }
+.legal td { background: var(--surface); }
+.legal td:first-child { font-weight: 600; min-width: 140px; }
+
+.legal mark.todo { padding: 1px 6px; border-radius: 6px; background: var(--orange-l); color: var(--orange-d); font-weight: 600; outline: 2px dashed var(--orange-d); outline-offset: 1px; }
+
+.site-data { margin-top: 72px; padding-top: 40px; border-top: 4px solid var(--forest); }
+.legal .site-data h2 { margin-top: 0; font-size: 34px; line-height: 40px; }
+.site-data-lead { margin-bottom: 24px; font-size: 19px; line-height: 30px; color: var(--ink-2); }
+.site-data-panel { padding: 28px 28px 12px; border: 1px solid var(--border); border-radius: 20px; background: var(--sand); }
+.site-data-panel mark.todo { background: var(--surface); }
+
+@media (max-width: 720px) {
+  .legal { font-size: 16px; line-height: 26px; padding-top: 20px; }
+  .legal h1 { font-size: 32px; line-height: 38px; }
+  .legal h2 { font-size: 24px; line-height: 30px; margin-top: 40px; }
+  .site-data { margin-top: 56px; padding-top: 32px; }
+  .legal .site-data h2 { font-size: 28px; line-height: 34px; }
+  .site-data-panel { padding: 20px 18px 6px; border-radius: 16px; }
+}

@@ -3,10 +3,16 @@
 The public site for [Kira Kira](https://github.com/OriginalByteMe/kira), and the way Android testers join its Google Play closed test.
 Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI Designs/Kira Landing.fig` on Nextcloud (OpenPencil).
 
+| Route | What |
+|---|---|
+| `/` | The Orbit landing page: `src/pages/index.astro` composes `src/components/orbit/*`; motion in `src/scripts/orbit.js`, scenes in `src/scripts/scenes/` |
+| `/privacy`, `/notices` | The app's policies, copied verbatim from `kira_app/assets/policies/{privacy,notices}.md` into `src/legal/`. Unfilled placeholders (`[developer name]`, `[privacy email]`, ...) render as orange TODO markers. `/privacy` ends with a separate "This website" section (`src/components/WebsiteDataNotice.astro`) |
+| `/attic/storybook` | The Storybook concept, kept for later. `noindex`, linked from nowhere |
+
 ```bash
 nvm use            # Node from .nvmrc
 npm install
-npm test           # signup rules
+npm test           # signup rules, calculator, analytics config
 npm run dev        # needs the env vars below
 ```
 
@@ -35,5 +41,16 @@ One-time setup in Google:
 
 1. Create the group at groups.google.com: "Who can join" set to anyone on the web.
 2. Play Console → Kira Kira (`com.afrocomputerman.kira_app`) → Test and release → Testing → Closed testing → Manage track → Testers → Google Groups → add the group address → Save.
-3. In PostHog, Settings → Project → Web analytics → turn on cookieless tracking (the site runs `cookieless_mode: 'always'`).
-   The site shares the app's project: the app never sends `$pageview`, so Web analytics shows only the site.
+
+## Analytics
+
+PostHog, configured in `src/lib/analytics.ts` so it sets no cookies and uses no local or session storage (`persistence: 'memory'`, so every page load is a new anonymous visitor). No autocapture, no session recording, no surveys, no feature-flag requests, inputs and text masked, and nothing is initialised when the browser sends Do Not Track or Global Privacy Control. There is no cookie banner because there is nothing to consent to; keep it that way when adding events. The site shares the app's PostHog project: the app never sends `$pageview`, so Web analytics shows only the site.
+
+| Event | Properties |
+|---|---|
+| `$pageview` | PostHog's own |
+| `cta_clicked` | `placement`: `nav`, `hero`, `footer` (any element with `data-cta`) |
+| `calculator_used` | none: once per page load, on the first change; the amounts are never sent |
+| `section_reached` | `section`: `problem`, `phone`, `sorting`, `intelligence`, `afford`, `today`, `privacy`, `faq`, `join` |
+| `faq_opened` | `question`: the id in `src/lib/faq.ts` |
+| `waitlist_submitted` | none |

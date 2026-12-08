@@ -1,46 +1,30 @@
-/* Colour and layout tokens mirror the Colors and Layout variables in AI Designs/Kira Landing.fig
-   (themselves taken from KiraColors, KiraRadii and KiraSpace in the app). Change both together. */
-:root {
-  --primary: #f7f3ec;
-  --surface: #ffffff;
-  --border: #e4dccd;
-  --control-border: #8c8576; /* input and control outlines: 3.3:1 on cream, 3.7:1 on white */
-  --secondary: #1f5e45;
-  --secondary-strong: #16463a;
-  --on-secondary: #ffffff;
-  --tertiary: #e2703a;
-  --ink: #1b2420;
-  --ink-secondary: #5b655f;
-  --ink-muted: #646a65;
-  --danger: #b33c36;
+:root{
+  --cream:#F7F3EC;--surface:#FFFFFF;--sand:#EFE8DC;--border:#E4DCCD;
+  --ink:#1B2420;--ink-2:#5B655F;--ink-muted:#646A65;
+  --forest:#1F5E45;--forest-d:#16463A;--forest-l:#DCEBE1;
+  --orange:#E2703A;--orange-d:#A9481C;--orange-l:#FBE2D3;
+  --blue:#4A78A8;--blue-ink:#2F5A85;--blue-l:#DCE7F2;
+  --danger:#B33C36;--danger-l:#F8DEDA;
+  --fur:#E06A34;--face:#FFF1DB;--nose:#F3925D;--line:#1E5D45;
 
-  --radius-sm: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-6: 24px;
-  --space-9: 48px;
+  --fast:120ms;--standard:200ms;--emphasized:320ms;
+  --ease-std:cubic-bezier(0.215,0.61,0.355,1);
+  --ease-emph:cubic-bezier(0.23,1,0.32,1);
+  --ease-sine:cubic-bezier(0.37,0,0.63,1);
+  --ease-fall:cubic-bezier(0.55,0.055,0.675,0.19);
+  --ease-travel:cubic-bezier(0.45,0.05,0.25,1);
 
-  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
-  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display:"Bricolage Grotesque Variable","Inter Variable",system-ui,sans-serif;
+  --font-body:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bar-h:0px;
 }
 
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--primary);
-  color: var(--ink);
-  font: 400 16px/1.55 var(--font-body);
-}
-
-h1, h2, h3 { font-family: var(--font-heading); line-height: 1.1; margin: 0 0 var(--space-4); }
-h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 800; }
-h2 { font-size: 1.75rem; font-weight: 800; }
-h3 { font-size: 1.25rem; font-weight: 700; }
-p { margin: 0 0 var(--space-4); }
-a { color: var(--secondary); font-weight: 600; }
-
-:focus-visible { outline: 3px solid var(--tertiary); outline-offset: 2px; }
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4,p{margin:0}
+.display{font-family:var(--font-display);font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[id]{scroll-margin-top:12px}

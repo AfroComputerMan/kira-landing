@@ -1,8 +1,21 @@
 ---
-import '@fontsource-variable/inter';
-import '@fontsource-variable/bricolage-grotesque';
-import '../styles/global.css';
+import '../styles/kira.css';
+import '../styles/scenes.css';
+import '../styles/orbit.css';
 import { TESTERS_GROUP } from 'astro:env/server';
+import Base from '../layouts/Base.astro';
+import KiraTemplate from '../components/KiraTemplate.astro';
+import Sprite from '../components/orbit/Sprite.astro';
+import Hero from '../components/orbit/Hero.astro';
+import Problem from '../components/orbit/Problem.astro';
+import Phone from '../components/orbit/Phone.astro';
+import Sorting from '../components/orbit/Sorting.astro';
+import Intelligence from '../components/orbit/Intelligence.astro';
+import Afford from '../components/orbit/Afford.astro';
+import Today from '../components/orbit/Today.astro';
+import Privacy from '../components/orbit/Privacy.astro';
+import Faq from '../components/orbit/Faq.astro';
+import Join from '../components/orbit/Join.astro';
 import { testerSteps } from '../lib/waitlist';
 
 const steps = testerSteps(TESTERS_GROUP);
@@ -10,139 +23,27 @@ const description =
   'Kira Kira is a local-first finance app for Malaysian bank statements. Join the Android closed test on Google Play.';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Kira Kira: drop in your bank statement, Kira Kira sorts every ringgit</title>
-    <meta name="description" content={description} />
-    <meta property="og:title" content="Kira Kira sorts every ringgit" />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content="/kira-logo.png" />
-    <link rel="icon" href="/kira-logo.png" />
-  </head>
-  <body>
-    <header class="top">
-      <img src="/kira-logo.png" alt="" width="40" height="40" />
-      <span>Kira Kira</span>
-    </header>
-
+<Base title="Kira Kira: drop in your bank statement, Kira Kira sorts every ringgit" description={description}>
+  <KiraTemplate />
+  <div id="orbit">
+    <Sprite />
+    <Hero />
     <main>
-      <section class="hero">
-        <div>
-          <h1>Drop in your bank statement. Kira Kira sorts every ringgit.</h1>
-          <p class="lede">
-            A personal finance app for Malaysian bank statements. It reads your PDFs and CSVs on your own device,
-            checks every row against the balances your bank printed, and files your spending into categories you can
-            trust.
-          </p>
-        </div>
-        <img class="mascot" src="/kira-mascot.png" alt="Kira the proboscis monkey" width="240" height="240" />
-      </section>
-
-      <section class="card" aria-labelledby="test-title">
-        <h2 id="test-title">Test Kira Kira on Android</h2>
-        <p>
-          Kira Kira is in closed testing on Google Play. Leave the Google account you use on Play to get the three steps
-          to install it.
-        </p>
-
-        <form id="signup" method="post" action="/api/waitlist">
-          <label for="email">Google account email</label>
-          <div class="row">
-            <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@gmail.com" />
-            <button type="submit">Send me the steps</button>
-          </div>
-          <div class="hp" aria-hidden="true">
-            <label>Company <input name="company" tabindex="-1" autocomplete="off" /></label>
-          </div>
-          <p id="status" class="status" role="status"></p>
-          <p class="fine">We only use your email to send these steps and news about Kira Kira's testing.</p>
-        </form>
-
-        <div id="steps" hidden>
-          <h3 tabindex="-1">You're in. Here's how to install Kira Kira:</h3>
-          <ol>
-            {steps.map((s) => (
-              <li>
-                <a href={s.url} target="_blank" rel="noopener">{s.label}</a>
-                <span>{s.note}</span>
-              </li>
-            ))}
-          </ol>
-          <p id="emailed" class="fine" hidden>We've emailed you these steps too.</p>
-        </div>
-      </section>
+      <Problem />
+      <Phone />
+      <Sorting />
+      <Intelligence />
+      <Afford />
+      <Today />
+      <Privacy />
+      <Faq />
+      <Join steps={steps} />
     </main>
-
-    <script>
-      import posthog from 'posthog-js';
-      import { PUBLIC_POSTHOG_HOST, PUBLIC_POSTHOG_KEY } from 'astro:env/client';
-
-      // Cookieless: nothing stored in the browser, so no consent banner; PostHog counts visitors with a daily-salted hash.
-      if (PUBLIC_POSTHOG_KEY) {
-        posthog.init(PUBLIC_POSTHOG_KEY, { api_host: PUBLIC_POSTHOG_HOST, cookieless_mode: 'always', person_profiles: 'never' });
-      }
-
-      const form = document.querySelector<HTMLFormElement>('#signup')!;
-      const status = document.querySelector<HTMLElement>('#status')!;
-      const steps = document.querySelector<HTMLElement>('#steps')!;
-      const button = form.querySelector('button')!;
-
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        button.disabled = true;
-        status.classList.remove('error');
-        status.textContent = 'Sending…';
-        try {
-          const res = await fetch(form.action, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.fromEntries(new FormData(form))),
-          });
-          const body = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(body.error ?? 'Something went wrong. Try again.');
-          form.hidden = true;
-          steps.hidden = false;
-          document.querySelector<HTMLElement>('#emailed')!.hidden = body.emailed !== true;
-          steps.querySelector('h3')!.focus();
-          if (PUBLIC_POSTHOG_KEY) posthog.capture('waitlist_submitted');
-        } catch (err) {
-          status.classList.add('error');
-          status.textContent = err instanceof Error ? err.message : 'Something went wrong. Try again.';
-          button.disabled = false;
-        }
-      });
-    </script>
-
-    <style>
-      .top { display: flex; align-items: center; gap: var(--space-3); max-width: 1040px; margin: 0 auto; padding: var(--space-6); font: 800 1.25rem var(--font-heading); }
-      .top img { border-radius: var(--radius-sm); }
-      main { max-width: 1040px; margin: 0 auto; padding: 0 var(--space-6) var(--space-9); }
-      .hero { display: grid; grid-template-columns: 1fr auto; gap: var(--space-6); align-items: center; padding: var(--space-6) 0 var(--space-9); }
-      .lede { font-size: 1.125rem; color: var(--ink-secondary); max-width: 38rem; }
-      .mascot { width: clamp(120px, 22vw, 240px); height: auto; }
-      .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-9) var(--space-6); max-width: 640px; }
-      label { display: block; font-weight: 600; margin-bottom: var(--space-2); }
-      .row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-      input { flex: 1 1 16rem; min-width: 0; font: inherit; padding: var(--space-3) var(--space-4); border: 1px solid var(--control-border); border-radius: var(--radius-pill); background: var(--primary); color: var(--ink); }
-      input::placeholder { color: var(--ink-secondary); }
-      button { font: 600 1rem var(--font-body); padding: var(--space-3) var(--space-6); border: 0; border-radius: var(--radius-pill); background: var(--secondary); color: var(--on-secondary); cursor: pointer; }
-      button:hover { background: var(--secondary-strong); }
-      button:disabled { opacity: 0.6; cursor: progress; }
-      .hp { position: absolute; left: -9999px; }
-      .status:not(:empty) { margin-top: var(--space-3); color: var(--ink-secondary); }
-      .status.error { color: var(--danger); }
-      .fine { font-size: 0.875rem; color: var(--ink-muted); margin-top: var(--space-3); }
-      ol { padding-left: 1.25rem; margin: 0 0 var(--space-4); }
-      li { margin-bottom: var(--space-4); }
-      li span { display: block; color: var(--ink-secondary); }
-      h3:focus { outline: none; }
-      @media (max-width: 640px) {
-        .hero { grid-template-columns: 1fr; }
-        .mascot { order: -1; }
-        .card { padding: var(--space-6) var(--space-4); }
-      }
-    </style>
-  </body>
-</html>
+  </div>
+  <script>
+    import '../scripts/orbit.js';
+    import '../scripts/orbit-events';
+    import '../scripts/faq';
+    import '../scripts/signup';
+  </script>
+</Base>
