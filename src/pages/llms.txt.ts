@@ -39,6 +39,12 @@ export const GET: APIRoute = ({ site }) => {
     `- [Privacy policy](${url('/privacy')}): What Kira does and does not do with your data`,
     `- [Notices](${url('/notices')}): Third-party material bundled in the app, and the licences it comes with`,
     '',
+    '## API',
+    '',
+    `- [Join the Android closed test](${url('/api/waitlist')}): \`POST\` JSON \`{"email": "you@example.com"}\` (or the same field form-encoded), with the Google account signed in to Google Play. 200 \`{"ok": true, "emailed": true}\` means the steps were emailed; \`"emailed": false\` means saved but not emailed, so follow the steps at ${url('/#join')}. 400: the email isn't valid. 502: try again in a minute. 503: signups aren't open yet.`,
+    `- [OpenAPI description](${url('/openapi.json')}): The same API, machine-readable`,
+    `- [API catalog](${url('/.well-known/api-catalog')}): RFC 9727 linkset listing the APIs above`,
+    '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 };
