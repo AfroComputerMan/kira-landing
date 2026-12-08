@@ -8,7 +8,7 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 | `/` | The Orbit landing page: `src/pages/index.astro` composes `src/components/orbit/*`; motion in `src/scripts/orbit.js`, scenes in `src/scripts/scenes/` |
 | `/privacy`, `/notices` | The app's policies, copied verbatim from `kira_app/assets/policies/{privacy,notices}.md` into `src/legal/`. Unfilled placeholders (`[developer name]`, `[privacy email]`, ...) render as orange TODO markers. `/privacy` ends with a separate "This website" section (`src/components/WebsiteDataNotice.astro`) |
 | `/attic/storybook` | The Storybook concept, kept for later. `noindex`, linked from nowhere |
-| `/robots.txt` | `public/robots.txt`: everything crawlable except `/api/`. `/attic/` stays crawlable so bots can read its `noindex`. Cloudflare prepends its managed content-signals comments on `www` |
+| `/robots.txt` | `public/robots.txt`: everything crawlable except `/api/`. `/attic/` stays crawlable so bots can read its `noindex` |
 
 ```bash
 nvm use            # Node from .nvmrc
