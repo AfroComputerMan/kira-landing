@@ -122,9 +122,9 @@ const en = {
 export type HomeCopy = typeof en;
 
 const ms: HomeCopy = {
-  title: 'Kira Kira: masukkan penyata bank anda, Kira Kira menyusun setiap ringgit',
+  title: 'Kira Kira: aplikasi kewangan luar talian untuk Malaysia',
   description:
-    'Kira Kira ialah aplikasi kewangan untuk penyata bank Malaysia yang menyimpan data anda pada peranti anda. Sertai ujian tertutup Android di Google Play.',
+    'Kira Kira membaca penyata PDF Maybank, HSBC, OCBC, TNG eWallet dan Wise di telefon anda serta menyusun perbelanjaan. Luar talian. Ujian tertutup Android.',
   policyLink: 'Baca dasar privasi penuh',
   policyHref: '/ms/privacy',
   hero: {
