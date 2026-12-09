@@ -4,7 +4,7 @@ import '@fontsource-variable/inter/opsz.css';
 import '../styles/global.css';
 import '../styles/footer.css';
 import SiteFooter from '../components/SiteFooter.astro';
-import { prefersMalay, type Lang } from '../lib/i18n';
+import { OG, prefersMalay, type Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -22,6 +22,8 @@ const redirect =
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const counterpart = alternate && new URL(alternate, Astro.site).href;
 const english = lang === 'en' ? canonical : counterpart;
+const other: Lang = lang === 'en' ? 'ms' : 'en';
+const og = OG[lang];
 ---
 
 <!doctype html>
@@ -34,19 +36,21 @@ const english = lang === 'en' ? canonical : counterpart;
     {noindex && <meta name="robots" content="noindex,nofollow" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {!noindex && counterpart && <link rel="alternate" hreflang={lang} href={canonical} />}
-    {!noindex && counterpart && <link rel="alternate" hreflang={lang === 'en' ? 'ms' : 'en'} href={counterpart} />}
+    {!noindex && counterpart && <link rel="alternate" hreflang={other} href={counterpart} />}
     {!noindex && counterpart && <link rel="alternate" hreflang="x-default" href={english} />}
     <meta name="theme-color" content="#F7F3EC" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kira Kira" />
-    <meta property="og:locale" content={lang === 'ms' ? 'ms_MY' : 'en_MY'} />
+    <meta property="og:locale" content={og.locale} />
+    {!noindex && counterpart && <meta property="og:locale:alternate" content={OG[other].locale} />}
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site).href} />
+    <meta property="og:image" content={new URL(og.image, Astro.site).href} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kira Kira, a personal finance app that reads your bank statements on your phone" />
+    <meta property="og:image:alt" content={og.alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/kira-logo.png" />
     {redirect && <script is:inline set:html={redirect} />}
