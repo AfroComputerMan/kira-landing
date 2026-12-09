@@ -1,4 +1,5 @@
 :root{
+  color-scheme:light;color-scheme:only light;
   --cream:#F7F3EC;--surface:#FFFFFF;--sand:#EFE8DC;--border:#E4DCCD;
   --ink:#1B2420;--ink-2:#5B655F;--ink-muted:#646A65;
   --forest:#1F5E45;--forest-d:#16463A;--forest-l:#DCEBE1;
@@ -20,7 +21,7 @@
 }
 
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+html{color:var(--ink);background:var(--cream);-webkit-text-size-adjust:100%;scroll-behavior:auto}
 body{margin:0;font-family:var(--font-body);color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
 img,svg{display:block;max-width:100%}
 button{font:inherit;color:inherit}
