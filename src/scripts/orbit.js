@@ -96,11 +96,13 @@ function onceAt(s, el, at, fn) {
   });
 }
 
+const probSec = $('#problem');
 const msgKira = $('.kira-sq');
 const askRows = $$('.hs-row[data-q]');
 function resetMsg() {
   Kira.tilt(msgKira, 0, 0);
   Kira.eyes(msgKira, Proto.rm ? 'squint' : 'open', 0);
+  if (probSec) probSec.style.removeProperty('--pp');
 }
 function startMsg(s) {
   let seen = 0;
@@ -113,6 +115,14 @@ function startMsg(s) {
     Kira.tilt(msgKira, n ? (n % 2 ? -8 : 5) : 0, 320);
     if (grew) s.anim(Kira.nod(msgKira, { px: 6 }));
   });
+  if (probSec) {
+    s.onScroll(() => {
+      const r = probSec.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (r.height + vh)));
+      probSec.style.setProperty('--pp', p.toFixed(4));
+    });
+  }
 }
 
 const idSx = $('.sx[data-scene="identify"]');
@@ -290,9 +300,9 @@ function startFallbackReveals(s) {
 }
 
 const dock = $('#dock');
-const topNav = $('#nav');
+const dockGate = $('.hero-cta') || $('#nav');
 function startDock(s) {
-  if (!dock || !topNav) return;
+  if (!dock || !dockGate) return;
   const links = $$('[data-dock-link]', dock);
   const map = { privacy: 'privacy', problem: 'problem', phone: 'phone', sorting: 'sorting', intelligence: 'sorting', afford: 'afford', today: 'afford', faq: 'faq' };
   const secs = Object.keys(map).map((id) => [document.getElementById(id), map[id]]).filter((p) => p[0]);
@@ -307,7 +317,7 @@ function startDock(s) {
     dock.inert = !on;
   };
   s.onScroll(() => {
-    setShow(topNav.getBoundingClientRect().bottom < 0);
+    setShow(dockGate.getBoundingClientRect().bottom < 0);
     const mark = window.innerHeight * 0.42;
     let next = '';
     for (let i = 0; i < secs.length; i++) {

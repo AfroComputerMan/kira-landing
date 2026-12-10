@@ -199,7 +199,7 @@ function start(root, S) {
 function asks(root, S, line) {
   var rows = list(root, '.hs-row[data-q]');
   if (RM) { rows.forEach(function (r) { r.classList.add('is-asked'); }); return; }
-  var at = line == null ? 0.64 : line;
+  var at = line == null ? 0.78 : line;
   S.add(function () { rows.forEach(function (r) { r.classList.remove('is-asked'); }); });
   S.onScroll(function () {
     var vh = window.innerHeight;
