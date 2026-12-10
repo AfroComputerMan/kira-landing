@@ -92,7 +92,7 @@ D.UPDATE.scan = function (el, p) {
   var k = el.__kira || (el.__kira = el.querySelector('[data-kira]'));
   if (!k || !Kira) return;
   var b2 = clamp((p - E1) / (E2 - E1), 0, 1), b3 = clamp((p - E2) / (1 - E2), 0, 1);
-  var kl = clamp((b2 - 0.1) / 0.8, 0, 1), fx = 0.5 - 0.28 * Math.cos(kl * 6 * Math.PI);
+  var kl = clamp((b2 - 0.1) / 0.8, 0, 1), fx = 0.35 - 0.19 * Math.cos(kl * 6 * Math.PI);
   var w = clamp(b2 / 0.1, 0, 1) * (1 - clamp((b2 - 0.9) / 0.1, 0, 1));
   Kira.look(k, w * clamp((fx - 0.85) * 34, -14, 2) + 5 * clamp(b3 * 6, 0, 1), w * (4 + 10 * kl) + 3 * clamp(b3 * 6, 0, 1), 0);
   Kira.tilt(k, w * (fx - 0.5) * 7, 0);
