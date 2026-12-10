@@ -10,7 +10,7 @@ export const EVENTS = {
 
 export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 
-export const SECTIONS = ['problem', 'phone', 'sorting', 'intelligence', 'afford', 'today', 'privacy', 'faq', 'join'] as const;
+export const SECTIONS = ['privacy', 'problem', 'phone', 'sorting', 'intelligence', 'afford', 'today', 'faq', 'join'] as const;
 
 export function posthogOptions(apiHost: string): Partial<PostHogConfig> {
   return {

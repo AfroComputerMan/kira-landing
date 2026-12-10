@@ -10,36 +10,7 @@ Kira.mountAll(document);
 
 const hero = $('.hero');
 const main = $('.kira-main');
-const HERO_C = [720, 895];
 const supportsST = CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-timeline: view()');
-
-const f1 = (n) => n.toFixed(1);
-function ellipsePoint(c, rx, ry, phi) {
-  const a = (phi * Math.PI) / 180;
-  return [c[0] + rx * Math.cos(a), c[1] - ry * Math.sin(a)];
-}
-function orbitPath(c, rx, ry, phi, delta, dir) {
-  const a = ellipsePoint(c, rx, ry, phi - delta);
-  const b = ellipsePoint(c, rx, ry, phi + delta);
-  return dir === 'cw'
-    ? `M ${f1(b[0])} ${f1(b[1])} A ${rx} ${ry} 0 0 1 ${f1(a[0])} ${f1(a[1])}`
-    : `M ${f1(a[0])} ${f1(a[1])} A ${rx} ${ry} 0 0 0 ${f1(b[0])} ${f1(b[1])}`;
-}
-function flightPath(rx, ry, phi, side) {
-  const rest = ellipsePoint(HERO_C, rx, ry, phi);
-  const from = ellipsePoint(HERO_C, rx, ry, phi + (side === 'r' ? 16 : -16));
-  return `M ${f1(from[0] - rest[0])} ${f1(from[1] - rest[1])} A ${rx} ${ry} 0 0 ${side === 'r' ? 1 : 0} 0 0`;
-}
-$$('.chip').forEach((el, i) => {
-  const d = el.dataset;
-  const rx = +d.rx, ry = +d.ry, phi = +d.phi;
-  el.style.setProperty('--orbit', `path("${orbitPath(HERO_C, rx, ry, phi, +d.d, d.dir)}")`);
-  el.style.setProperty('--T', `${d.t}s`);
-  el.style.setProperty('--i', i);
-  const fly = $('.chip-fly', el);
-  fly.style.setProperty('--fly', `path("${flightPath(rx, ry, phi, d.side)}")`);
-  fly.style.setProperty('--fd', `${d.fly}ms`);
-});
 root.classList.toggle('no-st', !supportsST);
 
 function watch(s, el, onChange) {
@@ -73,7 +44,7 @@ function resetHero() {
   k.hop.getAnimations().forEach((a) => a.cancel());
   if (k.burst) k.burst.replaceChildren();
   hero.classList.remove('live');
-  hero.style.removeProperty('--p');
+  hero.style.removeProperty('--hp');
 }
 
 function startHero(s) {
@@ -100,14 +71,15 @@ function startHero(s) {
 
   s.timeout(() => {
     lookAround(s);
-    s.interval(() => { if (!hero.classList.contains('is-offscreen')) lookAround(s); }, 10000);
+    s.interval(() => { if (!hero.classList.contains('is-offscreen') && !hero.dataset.hover) lookAround(s); }, 10000);
   }, 5000);
 
   watch(s, hero, (off) => { if (off) tilt.pause(); else tilt.play(); });
 
-  if (!supportsST) {
-    s.onScroll((y) => hero.style.setProperty('--p', Math.min(1, Math.max(0, y / 900))));
-  }
+  s.onScroll((y) => {
+    const span = Math.max(420, hero.offsetHeight * 0.85);
+    hero.style.setProperty('--hp', Math.min(1, Math.max(0, y / span)).toFixed(4));
+  });
 }
 
 function onAttr(s, els, attrs, fn) {
@@ -141,6 +113,25 @@ function startMsg(s) {
     Kira.tilt(msgKira, n ? (n % 2 ? -8 : 5) : 0, 320);
     if (grew) s.anim(Kira.nod(msgKira, { px: 6 }));
   });
+}
+
+const idSx = $('.sx[data-scene="identify"]');
+const idKira = $('.kira-id');
+const sortSx = $('.sx[data-scene="sort"]');
+const sortKira = $('.kira-sort');
+function startSort(s) {
+  if (idSx && idKira) {
+    onceAt(s, idSx, 0.72, () => {
+      s.anim(Kira.hop(idKira, { height: 22 }));
+      Kira.burst(idKira, { scale: 1.2, cy: 'calc(33.1% - 16px)' });
+    });
+  }
+  if (sortSx && sortKira) {
+    onceAt(s, sortSx, 0.82, () => {
+      s.anim(Kira.hop(sortKira, { height: 22 }));
+      Kira.burst(sortKira, { scale: 1.2, cy: 'calc(33.1% - 16px)' });
+    });
+  }
 }
 
 const ruleSx = $('.sx[data-scene="rule"]');
@@ -177,29 +168,66 @@ function startSubs(s) {
   });
 }
 
-const pv = $('.pv');
-const pvItems = $$('.pv-i');
-const pvRing = $('.pv-ring');
+const pvTrack = $('[data-pv-pin]');
+const pvPin = $('.pv-pin', pvTrack);
+const pv = $('.pv', pvTrack);
+const pvStage = $('.pv-stage-col', pvTrack);
+const pvRing = $('.pv-ring', pvTrack);
+const pvItems = $$('.pv-i', pvTrack);
+const pvDots = $$('.pv-dot-pip', pvTrack);
 function resetPv() {
-  pv.classList.remove('live');
+  pv.classList.remove('is-done');
+  pvRing.classList.remove('is-pick');
   pvItems.forEach((el) => el.classList.remove('on'));
-  pvRing.removeAttribute('data-i');
+  pvStage.setAttribute('data-i', '0');
+  pvRing.setAttribute('data-i', '0');
   pvRing.style.setProperty('--i', 0);
+  pvTrack.style.removeProperty('--p');
 }
 function startPv(s) {
-  pv.classList.add('live');
-  const update = () => {
-    const mid = window.innerHeight * 0.5;
-    let best = 0, bd = Infinity;
-    pvItems.forEach((el, i) => {
-      const r = el.getBoundingClientRect();
-      const d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < bd) { bd = d; best = i; }
-    });
-    pvItems.forEach((el, i) => el.classList.toggle('on', i === best));
-    pvRing.setAttribute('data-i', String(best));
-    pvRing.style.setProperty('--i', best);
+  let picked = -1;
+  let done = false;
+  const setActive = (idx, pick) => {
+    pvStage.setAttribute('data-i', String(idx));
+    pvRing.setAttribute('data-i', String(idx));
+    pvRing.style.setProperty('--i', idx);
+    pvRing.classList.toggle('is-pick', Boolean(pick));
+    pvItems.forEach((el, i) => el.classList.toggle('on', i === idx));
   };
+  const metrics = () => {
+    const r = pvTrack.getBoundingClientRect();
+    const top = parseFloat(getComputedStyle(pvPin).top) || 0;
+    return { r, top, run: r.height - pvPin.offsetHeight };
+  };
+  const scrollToIdx = (i) => {
+    const { r, top, run } = metrics();
+    if (run <= 0) return;
+    const targetP = 0.06 + (i / 4) * 0.68;
+    window.scrollTo({ top: window.scrollY + r.top - top + targetP * run, behavior: 'smooth' });
+  };
+  const update = () => {
+    const { r, top, run } = metrics();
+    const p = Math.min(1, Math.max(0, run > 0 ? (top - r.top) / run : 0));
+    pvTrack.style.setProperty('--p', p.toFixed(4));
+    done = p >= 0.84;
+    pv.classList.toggle('is-done', done);
+    if (!done) picked = -1;
+    if (picked < 0) {
+      const pr = Math.min(1, Math.max(0, (p - 0.06) / 0.68));
+      setActive(Math.min(4, Math.round(pr * 4)), false);
+    }
+  };
+  pvItems.forEach((el, i) => {
+    s.on(el, 'pointerenter', (e) => { if (done && e.pointerType === 'mouse') { picked = i; setActive(i, true); } });
+    s.on(el, 'pointerleave', (e) => { if (done && e.pointerType === 'mouse') { picked = -1; setActive(4, false); } });
+    s.on(el, 'click', () => { if (done) { picked = i; setActive(i, true); } });
+  });
+  $$('.pv-node', pvRing).forEach((n, i) => {
+    s.on(n, 'click', () => { if (done) { picked = i; setActive(i, true); } else scrollToIdx(i); });
+  });
+  pvDots.forEach((d, i) => {
+    s.on(d, 'click', () => scrollToIdx(i));
+  });
   s.onScroll(update);
   update();
 }
@@ -261,6 +289,120 @@ function startFallbackReveals(s) {
   s.io(reveals, (e) => { e.classList.remove('pre'); e.classList.add('in'); }, { threshold: 0.3 });
 }
 
+const dock = $('#dock');
+const topNav = $('#nav');
+function startDock(s) {
+  if (!dock || !topNav) return;
+  const links = $$('[data-dock-link]', dock);
+  const map = { privacy: 'privacy', problem: 'problem', phone: 'phone', sorting: 'sorting', intelligence: 'sorting', afford: 'afford', today: 'afford', faq: 'faq' };
+  const secs = Object.keys(map).map((id) => [document.getElementById(id), map[id]]).filter((p) => p[0]);
+  let active = '', shown = false;
+  dock.inert = true;
+
+  const setShow = (on) => {
+    if (on === shown) return;
+    shown = on;
+    dock.classList.toggle('is-on', on);
+    dock.setAttribute('aria-hidden', on ? 'false' : 'true');
+    dock.inert = !on;
+  };
+  s.onScroll(() => {
+    setShow(topNav.getBoundingClientRect().bottom < 0);
+    const mark = window.innerHeight * 0.42;
+    let next = '';
+    for (let i = 0; i < secs.length; i++) {
+      if (secs[i][0].getBoundingClientRect().top <= mark) next = secs[i][1];
+    }
+    if (next === active) return;
+    active = next;
+    links.forEach((a) => {
+      const on = a.dataset.dockLink === active;
+      a.classList.toggle('is-active', on);
+      if (on) {
+        a.setAttribute('aria-current', 'location');
+        const rail = a.closest('.dock-links');
+        if (rail && rail.scrollWidth > rail.clientWidth) {
+          rail.scrollTo({ left: Math.max(0, a.offsetLeft - (rail.clientWidth - a.offsetWidth) / 2), behavior: Proto.rm ? 'auto' : 'smooth' });
+        }
+      } else {
+        a.removeAttribute('aria-current');
+      }
+    });
+  });
+  s.add(() => { setShow(false); });
+}
+
+function startDepth(s) {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const items = [
+    [hero, main],
+    [$('.msg'), msgKira],
+    [$('.p3-scene'), null],
+    [$('.intel-stage'), ruleKira],
+    [$('.calc-stage'), askKira],
+    [pvRing, null],
+    [$('.join-wrap'), joinKira],
+  ]
+    .concat($$('.orb').map((el) => [el, $('.kira-subs, .kira-id, .kira-sort', el)]))
+    .filter((p) => p[0])
+    .map(([el, kira]) => ({ el, kira, tx: 0, ty: 0, x: 0, y: 0 }));
+
+  const apply = (it, x, y, ms) => {
+    it.el.style.setProperty('--mx', x.toFixed(4));
+    it.el.style.setProperty('--my', y.toFixed(4));
+    it.el.style.setProperty('--mag', Math.min(1, Math.hypot(x, y)).toFixed(4));
+    if (it.kira) Kira.look(it.kira, x * 10, y * 7, ms);
+  };
+  let rafId = 0;
+  const step = () => {
+    rafId = 0;
+    let more = false;
+    items.forEach((it) => {
+      const dx = it.tx - it.x, dy = it.ty - it.y;
+      if (Math.abs(dx) < 0.002 && Math.abs(dy) < 0.002) {
+        if (it.x !== it.tx || it.y !== it.ty) {
+          it.x = it.tx; it.y = it.ty;
+          apply(it, it.x, it.y, it.tx === 0 && it.ty === 0 ? 180 : 0);
+        }
+        return;
+      }
+      it.x += dx * 0.14;
+      it.y += dy * 0.14;
+      apply(it, it.x, it.y, 0);
+      more = true;
+    });
+    if (more) rafId = requestAnimationFrame(step);
+  };
+  const wake = () => { if (!rafId) rafId = requestAnimationFrame(step); };
+
+  items.forEach((it) => {
+    s.on(it.el, 'pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = it.el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      it.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
+      it.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
+      if (it.el === hero) hero.dataset.hover = '1';
+      wake();
+    }, { passive: true });
+    s.on(it.el, 'pointerleave', () => {
+      it.tx = 0; it.ty = 0;
+      if (it.el === hero) delete hero.dataset.hover;
+      wake();
+    });
+  });
+
+  s.add(() => {
+    if (rafId) cancelAnimationFrame(rafId);
+    items.forEach((it) => {
+      it.el.style.removeProperty('--mx');
+      it.el.style.removeProperty('--my');
+      it.el.style.removeProperty('--mag');
+    });
+    delete hero.dataset.hover;
+  });
+}
+
 resetHero();
 resetMsg();
 resetSubs();
@@ -273,13 +415,16 @@ Proto.ready.then(() => {
   const s = Proto.scope();
   scenes.start(root, s);
   asks(root, s);
+  startDock(s);
   if (Proto.rm) return;
   startHero(s);
   startMsg(s);
+  startSort(s);
   startRule(s);
   startSubs(s);
   startPv(s);
   startJoin(s);
+  startDepth(s);
   s.pauseWhenOffscreen($$('.nf, .hl, [data-breathe]'));
   if (!supportsST) startFallbackReveals(s);
 });

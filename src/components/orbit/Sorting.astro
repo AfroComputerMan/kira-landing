@@ -20,34 +20,33 @@ const appLang = lang === 'en' ? undefined : 'en';
 
     <article class="beat" aria-labelledby="b1-h">
       <div class="beat-t">
-        <span class="eyebrow"><b aria-hidden="true">1</b>{c.paidEyebrow}</span>
         <h3 id="b1-h">{c.paidHeading}</h3>
         <p>{c.paidBody}</p>
         <p class="beat-s">{c.paidShare}</p>
       </div>
       <div class="orb sr">
+        <div class="sort-kira" aria-hidden="true"><div class="kira-id" data-kira data-eyes="open" data-breathe style="--k:172px"></div></div>
         <ul class="tiles" aria-hidden="true">
           <li class="tile nf" style="--a:158deg;--lr:-5deg;--ft:6s"><img src="/img/merchants/zus-coffee.webp" alt="" width="84" height="84" loading="lazy"></li>
           <li class="tile nf" style="--a:-24deg;--lr:-4deg;--ft:9s"><img src="/img/merchants/grab-rides.webp" alt="" width="84" height="84" loading="lazy"></li>
         </ul>
-        <div class="sx" lang={appLang} data-scene="identify"></div>
+        <div class="sx" lang={appLang} data-scene="identify" data-drive="scrub" data-a="0.92" data-b="0.58"></div>
       </div>
     </article>
 
     <article class="beat beat-r" aria-labelledby="b2-h">
       <div class="beat-t">
-        <span class="eyebrow"><b aria-hidden="true">2</b>{c.goesEyebrow}</span>
         <h3 id="b2-h">{c.goesHeading}</h3>
         <p>{c.goesBody}</p>
       </div>
       <div class="orb orb-bare sr">
-        <div class="sx" lang={appLang} data-scene="sort"></div>
+        <div class="sort-kira sort-kira-l" aria-hidden="true"><div class="kira-sort" data-kira data-eyes="open" data-breathe style="--k:172px"></div></div>
+        <div class="sx" lang={appLang} data-scene="sort" data-drive="scrub" data-a="0.92" data-b="0.58"></div>
       </div>
     </article>
 
     <article class="beat-big" aria-labelledby="b3-h">
       <div class="bb-kira" aria-hidden="true"><div class="kira-subs" data-kira data-eyes="open" data-breathe style="--k:230px"></div></div>
-      <span class="eyebrow eyebrow-w"><b aria-hidden="true">3</b>{c.subsEyebrow}</span>
       <h3 id="b3-h">{c.subsHeading}</h3>
       <div class="bb-lines">
         <p>{c.subsCommon}</p>
@@ -58,7 +57,7 @@ const appLang = lang === 'en' ? undefined : 'en';
           <li class="tile nf" style="--a:162deg;--lr:-5deg;--ft:7s"><img src="/img/merchants/netflix.webp" alt="" width="84" height="84" loading="lazy"></li>
           <li class="tile nf" style="--a:20deg;--lr:4deg;--ft:8s"><img src="/img/merchants/spotify.webp" alt="" width="84" height="84" loading="lazy"></li>
         </ul>
-        <div class="sx" lang={appLang} data-scene="subs"></div>
+        <div class="sx" lang={appLang} data-scene="subs" data-drive="scrub" data-a="0.92" data-b="0.62"></div>
       </div>
       <p class="beat-end">{c.subsEnd}</p>
     </article>

@@ -21,19 +21,29 @@ const appLang = lang === 'en' ? undefined : 'en';
       <div class="glow glow-peach" aria-hidden="true"></div>
       <div class="floor" aria-hidden="true"></div>
       <svg class="rings" aria-hidden="true" focusable="false" width="1440" height="1120" viewBox="0 0 1440 1120">
-        <ellipse cx="720" cy="895" rx="469" ry="329"/>
-        <ellipse cx="720" cy="895" rx="739" ry="449"/>
+        <ellipse cx="720" cy="855" rx="465" ry="255"/>
+        <ellipse cx="720" cy="855" rx="585" ry="285"/>
+        <ellipse cx="720" cy="855" rx="730" ry="375"/>
       </svg>
 
       <ul class="chips" aria-label={c.chipsLabel}>
-        <li class="chip" lang={appLang} style="--rot:-5deg;--op:1" data-rx="469" data-ry="329" data-phi="114" data-d="4" data-t="19" data-dir="ccw" data-side="l" data-fly="600">
+        <li class="chip" lang={appLang} style="--a0:148deg;--sweep:118deg;--grx:465px;--gry:250px;--mrx:142px;--mry:92px;--rot:-5deg;--fd:520ms;--ft:6.2s">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/zus-coffee.webp" alt="" width="60" height="60"></span><span class="chip-tx">ZUS Coffee · Food</span></div></div></div>
         </li>
-        <li class="chip" lang={appLang} style="--rot:5deg;--op:1" data-rx="469" data-ry="329" data-phi="55" data-d="4" data-t="22" data-dir="cw" data-side="r" data-fly="680">
+        <li class="chip" lang={appLang} style="--a0:42deg;--sweep:118deg;--grx:465px;--gry:255px;--mrx:144px;--mry:96px;--rot:5deg;--fd:600ms;--ft:7s">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/netflix.webp" alt="" width="60" height="60"></span><span class="chip-tx">Netflix due Fri · RM 54.90</span></div></div></div>
         </li>
-        <li class="chip" lang={appLang} style="--rot:6deg;--op:1" data-rx="469" data-ry="329" data-phi="16" data-d="4" data-t="20" data-dir="ccw" data-side="r" data-fly="760">
+        <li class="chip" lang={appLang} style="--a0:-16deg;--sweep:118deg;--grx:475px;--gry:240px;--mrx:142px;--mry:90px;--rot:6deg;--fd:680ms;--ft:6.6s">
           <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-ic"><svg class="ic" aria-hidden="true"><use href="#i-piggy-bank"/></svg></span><span class="chip-tx">Found your Raya tabung</span></div></div></div>
+        </li>
+        <li class="chip chip-outer" lang={appLang} style="--a0:174deg;--sweep:-94deg;--grx:585px;--gry:285px;--mrx:168px;--mry:118px;--rot:-6deg;--fd:740ms;--ft:7.8s">
+          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/grab-rides.webp" alt="" width="60" height="60"></span><span class="chip-tx">Grab Rides · RM 14.00</span></div></div></div>
+        </li>
+        <li class="chip chip-outer" lang={appLang} style="--a0:12deg;--sweep:-94deg;--grx:575px;--gry:275px;--mrx:166px;--mry:114px;--rot:4deg;--fd:800ms;--ft:8.2s">
+          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/shopee.webp" alt="" width="60" height="60"></span><span class="chip-tx">Shopee · RM 64.00</span></div></div></div>
+        </li>
+        <li class="chip chip-outer" lang={appLang} style="--a0:202deg;--sweep:-94deg;--grx:535px;--gry:235px;--mrx:158px;--mry:108px;--rot:-4deg;--fd:860ms;--ft:7.4s">
+          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/99-speedmart.webp" alt="" width="60" height="60"></span><span class="chip-tx">99 Speedmart · Groceries</span></div></div></div>
         </li>
       </ul>
 
@@ -41,7 +51,7 @@ const appLang = lang === 'en' ? undefined : 'en';
         <div class="device">
           <div class="kira-lift"><div class="kira-main" data-kira data-eyes="open" aria-hidden="true" style="--k:400px"></div></div>
           <div class="dev-phone">
-            <div class="dev-screen"><img src="/img/app-home.webp" alt="" width="380" height="1700" decoding="async"></div>
+            <div class="dev-screen"><img src="/img/app-home.webp" alt="" width="380" height="1700" decoding="async"><span class="dev-glare"></span></div>
             <span class="dev-island"></span>
           </div>
           <div class="phone-fade"></div>
@@ -51,11 +61,11 @@ const appLang = lang === 'en' ? undefined : 'en';
       <nav class="nav" id="nav" aria-label={c.navLabel}>
         <a class="brand" href="#top"><img src="/kira-logo.png" alt="" width="36" height="36"><span>Kira Kira</span></a>
         <ul class="nav-links">
+          <li><a href="#privacy">{c.navPrivacy}</a></li>
           <li><a href="#problem">{c.navProblem}</a></li>
           <li><a href="#phone">{c.navPhone}</a></li>
           <li><a href="#sorting">{c.navSorting}</a></li>
           <li><a href="#afford">{c.navAfford}</a></li>
-          <li><a href="#privacy">{c.navPrivacy}</a></li>
           <li><a href="#faq">{c.navFaq}</a></li>
         </ul>
         <div class="nav-end">
@@ -64,12 +74,11 @@ const appLang = lang === 'en' ? undefined : 'en';
         </div>
       </nav>
 
-      <div class="hero-eyebrow"><span class="eyebrow eyebrow-w">{c.eyebrow}</span></div>
       <h1 class="headline"><span class="hl-line hl-ink">{c.headlineTop}</span><span class="hl-line hl-two">{c.headlineLead} <span class="hl-forest">{c.headlineAccent}</span></span></h1>
       <p class="sub">{c.sub}</p>
       <div class="hero-cta">
         <a class="cta cta-lg" href="#join" data-cta="hero">{c.cta}</a>
-        <a class="see" href="#problem">{c.see}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="see" href="#privacy">{c.see}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
       </div>
     </div>
   </div>

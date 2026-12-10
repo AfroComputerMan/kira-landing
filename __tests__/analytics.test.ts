@@ -36,7 +36,14 @@ test('every tracked story section exists on the landing page', () => {
 
 test('the calculator and the CTAs the events listen for exist', () => {
   assert.ok(markup.includes('id="calc"'));
-  assert.ok(markup.includes('data-cta="hero"') && markup.includes('data-cta="nav"'));
+  assert.ok(markup.includes('data-cta="hero"') && markup.includes('data-cta="nav"') && markup.includes('data-cta="dock"'));
+});
+
+test('every sticky dock link points to a section on the landing page', () => {
+  const dock = readFileSync(new URL('Dock.astro', orbit), 'utf8');
+  const ids = [...dock.matchAll(/\['([a-z]+)',/g)].map((match) => match[1]);
+  assert.ok(ids.length > 0);
+  for (const id of ids) assert.match(markup, new RegExp(`<section[^>]* id="${id}"`), id);
 });
 
 test('FAQ ids are unique and the privacy-related answers link to the policy', () => {

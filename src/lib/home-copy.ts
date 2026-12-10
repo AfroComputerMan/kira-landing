@@ -16,11 +16,10 @@ const en = {
     navPrivacy: 'Privacy',
     navFaq: 'FAQ',
     cta: 'Join the Android closed test',
-    eyebrow: 'Android closed test',
     headlineTop: 'Kira Kira is your personal',
     headlineLead: 'finance app,',
-    headlineAccent: 'focused on you.',
-    sub: 'Works offline, no internet required. All compute on device, including the AI that reads your PDF statements.',
+    headlineAccent: 'privacy first.',
+    sub: 'Focused on you and completely private. Everything runs on your device, including the machine learning that reads your PDF statements. We never sell or use your data.',
     see: 'See what Kira does',
   },
   problem: {
@@ -29,7 +28,6 @@ const en = {
     bigAccent: 'trying to add up the month.',
   },
   phone: {
-    eyebrow: 'On your phone',
     heading: 'Let Kira handle this.',
     ocrHeading: 'Kira reads your statement with on-device models.',
     ocrSub: 'On-device OCR makes the results more accurate.',
@@ -41,22 +39,18 @@ const en = {
   },
   sorting: {
     heading: 'After the scan, Kira takes on the headache of working out which transaction was what.',
-    paidEyebrow: 'Who you paid',
     paidHeading: 'Kira finds the business.',
     paidBody: 'Each row gets the business name and, where Kira has one, its logo. More than 900 businesses are built in.',
     paidShare:
       "Doesn't know one? Sort it once and every row like it follows. Share it with the community if you like, or keep it on your phone. Sharing sends the shop text, the category you picked and an optional note, never amounts or dates.",
-    goesEyebrow: 'Where it goes',
     goesHeading: 'Kira sorts every row.',
     goesBody: 'Food, groceries, transport and the rest. Each row lands in a category on its own, so you can see where the month went.',
-    subsEyebrow: 'Subscriptions',
     subsHeading: 'Kira keeps track of your subscriptions.',
     subsCommon: 'It knows the common ones, like Netflix and Spotify.',
     subsRest: 'For the rest, it notices the same charge showing up every month, then asks you.',
     subsEnd: 'Say yes and Kira tracks it for you.',
   },
   intelligence: {
-    eyebrow: 'Kira Intelligence',
     heading: 'Kira is always working to understand your finances for you.',
     sub: 'All of it on your phone.',
     body: 'You steer it with rules. Say how you want things filed, and Kira applies it to every row, new and old.',
@@ -64,7 +58,6 @@ const en = {
   },
   afford: {
     ahead: 'Kira also looks ahead.',
-    eyebrow: 'Before you spend',
     heading: 'Can I afford this?',
     body: "Enter what comes in each month, what's already committed and the price. You get a straight answer.",
     income: 'Monthly income',
@@ -95,7 +88,7 @@ const en = {
       { title: 'Your statements stay on your phone.', body: 'Your rows and rules are stored there too, until you delete them.' },
       { title: 'Kira never asks for your bank passwords.', body: 'It never reads your SMS messages either.' },
       { title: "Kira doesn't sell your data.", body: 'That is one of the four promises in the privacy policy.' },
-      { title: "Kira doesn't send your statement to a language model.", body: 'The AI that reads your PDF is small, runs on your phone and does one job.' },
+      { title: "Kira doesn't send your statement to a language model.", body: 'The machine learning that reads your PDF is small, runs on your phone and does one job.' },
       {
         title: 'No financial data leaves your phone unless you send it or turn it on.',
         body: "You see what will be sent first. Android's own phone backup is the one exception.",
@@ -103,7 +96,6 @@ const en = {
     ],
   },
   faq: {
-    eyebrow: 'FAQ',
     heading: 'Questions, answered.',
   },
   join: {
@@ -137,11 +129,10 @@ const ms: HomeCopy = {
     navPrivacy: 'Privasi',
     navFaq: 'Soalan lazim',
     cta: 'Sertai ujian tertutup Android',
-    eyebrow: 'Ujian tertutup Android',
     headlineTop: 'Kira Kira ialah aplikasi kewangan',
-    headlineLead: 'peribadi anda,',
-    headlineAccent: 'berfokus pada anda.',
-    sub: 'Berfungsi di luar talian, tidak memerlukan internet. Semua pemprosesan berlaku pada peranti, termasuk AI yang membaca penyata PDF anda.',
+    headlineLead: 'peribadi,',
+    headlineAccent: 'privasi dahulu.',
+    sub: 'Berfokus pada anda dan sepenuhnya peribadi. Semuanya berjalan pada peranti anda, termasuk pembelajaran mesin yang membaca penyata PDF anda. Kami tidak pernah menjual atau menggunakan data anda.',
     see: 'Lihat apa yang dilakukan oleh Kira',
   },
   problem: {
@@ -150,7 +141,6 @@ const ms: HomeCopy = {
     bigAccent: 'cuba mengira jumlah untuk bulan itu.',
   },
   phone: {
-    eyebrow: 'Di telefon anda',
     heading: 'Biar Kira uruskan ini.',
     ocrHeading: 'Kira membaca penyata anda dengan model pada peranti.',
     ocrSub: 'OCR pada peranti menjadikan hasilnya lebih tepat.',
@@ -162,22 +152,18 @@ const ms: HomeCopy = {
   },
   sorting: {
     heading: 'Selepas imbasan, Kira mengambil alih kerja yang memeningkan untuk mengenal pasti apa sebenarnya setiap transaksi itu.',
-    paidEyebrow: 'Siapa yang anda bayar',
     paidHeading: 'Kira mengenal pasti perniagaannya.',
     paidBody: 'Setiap baris mendapat nama perniagaan, serta logonya jika Kira mempunyainya. Lebih daripada 900 perniagaan sudah terbina dalam aplikasi.',
     paidShare:
       'Kira tidak kenal perniagaan itu? Susun sekali sahaja dan setiap baris yang serupa akan disusun dengan cara yang sama. Kongsikannya dengan komuniti jika anda mahu, atau simpan dalam telefon anda. Apabila anda berkongsi, Kira menghantar teks kedai, kategori yang anda pilih dan nota tambahan (pilihan), dan tidak pernah menghantar jumlah atau tarikh.',
-    goesEyebrow: 'Ke mana perginya',
     goesHeading: 'Kira menyusun setiap baris.',
     goesBody: 'Makanan, barangan runcit, pengangkutan dan lain-lain. Setiap baris masuk ke dalam kategori dengan sendirinya, supaya anda dapat melihat ke mana wang anda pergi sepanjang bulan.',
-    subsEyebrow: 'Langganan',
     subsHeading: 'Kira menjejaki langganan anda.',
     subsCommon: 'Ia mengenali langganan yang biasa, seperti Netflix dan Spotify.',
     subsRest: 'Bagi yang lain, ia mengesan caj yang sama yang muncul setiap bulan, lalu bertanya kepada anda.',
     subsEnd: 'Jawab ya dan Kira akan menjejakinya untuk anda.',
   },
   intelligence: {
-    eyebrow: 'Kira Intelligence',
     heading: 'Kira sentiasa berusaha memahami kewangan anda untuk anda.',
     sub: 'Semuanya di dalam telefon anda.',
     body: 'Anda mengemudinya dengan peraturan. Nyatakan bagaimana anda mahu sesuatu disusun, dan Kira akan menggunakannya pada setiap baris, baharu dan lama.',
@@ -185,7 +171,6 @@ const ms: HomeCopy = {
   },
   afford: {
     ahead: 'Kira juga memandang ke hadapan.',
-    eyebrow: 'Sebelum anda berbelanja',
     heading: 'Mampukah saya membeli ini?',
     body: 'Masukkan jumlah yang masuk setiap bulan, komitmen anda yang sedia ada dan harganya. Anda akan mendapat jawapan yang terus terang.',
     income: 'Pendapatan bulanan',
@@ -216,7 +201,7 @@ const ms: HomeCopy = {
       { title: 'Penyata anda kekal dalam telefon anda.', body: 'Baris dan peraturan anda juga disimpan di situ, sehingga anda memadamkannya.' },
       { title: 'Kira tidak pernah meminta kata laluan bank anda.', body: 'Ia juga tidak pernah membaca mesej SMS anda.' },
       { title: 'Kira tidak menjual data anda.', body: 'Itu salah satu daripada empat janji dalam dasar privasi.' },
-      { title: 'Kira tidak menghantar penyata anda kepada model bahasa.', body: 'AI yang membaca PDF anda bersaiz kecil, berjalan pada telefon anda dan melakukan satu tugas.' },
+      { title: 'Kira tidak menghantar penyata anda kepada model bahasa.', body: 'Pembelajaran mesin yang membaca PDF anda bersaiz kecil, berjalan pada telefon anda dan melakukan satu tugas.' },
       {
         title: 'Tiada data kewangan keluar dari telefon anda melainkan anda menghantarnya atau menghidupkannya.',
         body: 'Anda melihat apa yang akan dihantar terlebih dahulu. Sandaran telefon Android sendiri ialah satu-satunya pengecualian.',
@@ -224,7 +209,6 @@ const ms: HomeCopy = {
     ],
   },
   faq: {
-    eyebrow: 'Soalan lazim',
     heading: 'Soalan dijawab.',
   },
   join: {

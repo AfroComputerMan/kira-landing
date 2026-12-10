@@ -12,7 +12,7 @@ function svg(d) { return '<svg class="sx-ic" viewBox="0 0 24 24" aria-hidden="tr
 var IC = { file: svg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>') };
 
 var HS = {
-  bank: 'HSBC Bank Malaysia Berhad', date: '30NOV2026', acct: '025-538204-117', ccy: 'MYR',
+  bank: 'HSBC Bank Malaysia Berhad', reg: '198401015221 (127776-V)', date: '30 NOV 2026', acct: '025-538204-117', type: 'Everyday Global Account', ccy: 'MYR',
   name: 'AINA BINTI RAZAK', addr: ['12 JALAN CONTOH 3/7', 'TAMAN SAMPLE', '47400 PETALING JAYA', 'SELANGOR'],
   open: 2418.65, file: 'hsbc-november-2026.pdf'
 };
@@ -50,10 +50,10 @@ function hsbcHtml(o) {
   if (!mini) body += '<div class="hs-row hs-sum" data-i="c"><span class="hs-d"></span><span class="hs-t"><i>CLOSING BALANCE</i></span><span class="hs-dep"></span><span class="hs-wd"></span><span class="hs-bal">' + money(bal) + '</span></div>';
   return '<div class="hs' + (mini ? ' hs-mini' : '') + '"><div class="hs-page">' +
     '<span class="hs-tag">' + IC.file + HS.file + '</span>' +
-    '<div class="hs-top"><div class="hs-bank"><img src="' + IMG + 'hsbc-malaysia.webp" alt="" width="34" height="34"><b>' + HS.bank + '</b></div>' +
-    '<dl class="hs-meta"><dt>Statement Date</dt><dd>' + HS.date + '</dd><dt>Account Number</dt><dd>' + HS.acct + '</dd><dt>Currency</dt><dd>' + HS.ccy + '</dd></dl></div>' +
+    '<div class="hs-top"><div class="hs-bank"><img src="' + IMG + 'hsbc-malaysia.webp" alt="" width="38" height="38"><div><b>' + HS.bank + '</b><small>' + HS.reg + '</small></div></div>' +
+    '<dl class="hs-meta"><dt>Statement Date</dt><dd>' + HS.date + '</dd><dt>Account No.</dt><dd>' + HS.acct + '</dd><dt>Account Type</dt><dd>' + HS.type + '</dd><dt>Currency</dt><dd>' + HS.ccy + ' · Page 1 of 1</dd></dl></div>' +
     '<address class="hs-addr">' + HS.name + '<br>' + HS.addr.join('<br>') + '</address>' +
-    '<p class="hs-title">Statement of Account</p>' +
+    '<p class="hs-title"><span>Statement of Account</span><small>Protected by PIDM up to RM250,000</small></p>' +
     '<div class="hs-cols" aria-hidden="true"><span>Date</span><span>Transaction Details</span><span>Deposits</span><span>Withdrawals</span><span>Balance (DR=Debit)</span></div>' +
     body + (mini ? '' : '<p class="hs-foot">Demo statement. Every name, number and balance on it is made up.</p>') +
     '</div></div>';
