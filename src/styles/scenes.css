@@ -13,7 +13,7 @@
 
 .sx-phone{position:relative;z-index:2;flex:none;width:var(--sx-pw);max-width:100%;padding:9px;border-radius:42px;background:#121815;box-shadow:0 0 0 1px #ffffff24 inset,0 40px 70px rgb(27 36 32 / .24),0 10px 24px rgb(27 36 32 / .12);transform-style:preserve-3d}
 .sx-screen{position:relative;overflow:hidden;min-height:var(--sx-ph,540px);border-radius:33px;background:#F7F3EC;container-type:inline-size}
-.sx-screen::before{content:"";position:absolute;top:9px;left:50%;z-index:6;width:80px;height:22px;margin-left:-40px;border-radius:12px;background:#0b0f0d}
+.sx-screen::before{content:"";position:absolute;top:2.7cqw;left:50%;z-index:6;width:24cqw;height:6.6cqw;margin-left:-12cqw;border-radius:3.6cqw;background:#0b0f0d}
 .sx-screen::after{content:"";position:absolute;inset:0;z-index:6;border-radius:33px;pointer-events:none;background:radial-gradient(circle at calc(50% + var(--mx,0) * 38%) calc(26% + var(--my,0) * 30%),rgb(255 255 255 / .34),rgb(255 255 255 / 0) 58%);opacity:calc(.14 + var(--mag,0) * .5)}
 html.rm .sx-screen::after{display:none}
 
@@ -294,8 +294,8 @@ html.rm .sx-sort [data-so].is-bump{animation:none}
   --ru-kp:calc(clamp(0,calc((var(--ru-pl) - .4) / .02),1) * (1 - clamp(0,calc((var(--ru-pl) - .45) / .03),1)));
   --ru-kn:clamp(0,calc((var(--ru-pr) - .46) / .04),1);
 }
-@container (min-width:780px){.sx-ru-in{grid-template-columns:repeat(2,minmax(0,var(--sx-pw)))}}
-@container (max-width:779px){.sx-ru-in{--ru-pl:clamp(0,calc((var(--p) - .22) * 1.85),.5);--ru-pr:clamp(.46,calc(.46 + (var(--p) - .62) * 1.27),1)}}
+@container (min-width:500px){.sx-ru-in{grid-template-columns:repeat(2,minmax(0,var(--sx-pw)))}}
+@container (max-width:499px){.sx-ru-in{--ru-pl:clamp(0,calc((var(--p) - .22) * 1.85),.5);--ru-pr:clamp(.46,calc(.46 + (var(--p) - .62) * 1.27),1)}}
 .sx-ru-ph{min-width:0;justify-self:center;width:100%;max-width:var(--sx-pw)}
 .sx-ru-ph .sx-phone{width:100%}
 .sx-ru-ph .sx-screen{min-height:0;aspect-ratio:390 / 844}
