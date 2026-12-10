@@ -15,14 +15,13 @@ const appLang = lang === 'en' ? undefined : 'en';
   <div class="glo glo-f" style="--gx:-180px;--gy:220px;--gs:620px" aria-hidden="true"></div>
   <div class="wrap">
     <header class="head head-intel">
-      <span class="eyebrow">{c.eyebrow}</span>
       <h2 id="intel-h">{c.heading}</h2>
       <p class="sub-lg">{c.sub}</p>
       <p>{c.body}</p>
     </header>
     <div class="intel-stage">
       <div class="intel-kira" aria-hidden="true"><div class="kira-rule" data-kira data-eyes="open" data-breathe style="--k:210px"></div></div>
-      <div class="intel-scene sr"><div class="sx" lang={appLang} data-scene="rule"></div></div>
+      <div class="intel-scene sr"><div class="sx" lang={appLang} data-scene="rule" data-drive="scrub" data-a="0.92" data-b="0.58"></div></div>
     </div>
     <p class="small">{c.small}</p>
   </div>

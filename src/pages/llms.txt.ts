@@ -6,7 +6,7 @@ export const GET: APIRoute = ({ site }) => {
   const lines = [
     '# Kira Kira',
     '',
-    "> Kira Kira is a personal finance app, focused on you. It works offline with no internet required, and all compute happens on your phone, including the AI that reads your PDF bank statements. It is on Android first, as a closed test on Google Play.",
+    "> Kira Kira is a personal finance app, privacy first and focused on you. Everything runs on your device, including the machine learning that reads your PDF bank statements. We never sell or use your data. It is on Android first, as a closed test on Google Play.",
     '',
     '## What Kira does',
     '',

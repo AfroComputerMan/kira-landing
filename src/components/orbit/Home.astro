@@ -16,6 +16,7 @@ import Today from './Today.astro';
 import Privacy from './Privacy.astro';
 import Faq from './Faq.astro';
 import Join from './Join.astro';
+import Dock from './Dock.astro';
 import { FAQ, FAQ_MS } from '../../lib/faq';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
@@ -66,16 +67,17 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <Sprite />
     <Hero lang={lang} alternate={alternate} />
     <main>
+      <Privacy lang={lang} />
       <Problem lang={lang} />
       <Phone lang={lang} />
       <Sorting lang={lang} />
       <Intelligence lang={lang} />
       <Afford lang={lang} />
       <Today lang={lang} />
-      <Privacy lang={lang} />
       <Faq lang={lang} />
       <Join lang={lang} steps={steps} />
     </main>
+    <Dock lang={lang} />
   </div>
   <script>
     import '../../scripts/orbit.js';

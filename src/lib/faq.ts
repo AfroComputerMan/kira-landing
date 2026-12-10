@@ -19,7 +19,7 @@ export const FAQ: Faq[] = [
   },
   {
     id: 'on-device-ai',
-    question: 'What does the on-device AI do?',
+    question: 'What does the on-device machine learning do?',
     answer: "It reads. It scans your PDF and turns each page into rows with a date, a description and an amount. It's a set of small models that each do one job, not a large language model, so it runs on an ordinary phone. Your rules and totals after that are plain code, so the same statement always gives the same result.",
   },
   {
@@ -85,7 +85,7 @@ export const FAQ_MS: Faq[] = [
   },
   {
     id: 'on-device-ai',
-    question: 'Apakah yang dilakukan oleh AI pada peranti?',
+    question: 'Apakah yang dilakukan oleh pembelajaran mesin pada peranti?',
     answer: 'Ia membaca. Ia mengimbas PDF anda dan menukar setiap halaman menjadi baris dengan tarikh, keterangan dan jumlah. Ia ialah satu set model kecil yang masing-masing melakukan satu tugas, bukan model bahasa besar, jadi ia berjalan pada telefon biasa. Peraturan dan jumlah anda selepas itu hanyalah kod biasa, jadi penyata yang sama sentiasa memberikan hasil yang sama.',
   },
   {
