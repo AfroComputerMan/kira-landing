@@ -40,6 +40,11 @@ const stages = [
   {
     id: 'next', label: ms ? 'Seterusnya' : 'Next', items: [
       {
+        icon: 'file-text', status: 'planned',
+        title: ms ? 'Cukai pendapatan dan pelepasan' : 'Income tax and reliefs',
+        body: ms ? 'Jejaki perbelanjaan yang layak untuk pelepasan cukai. Bandingkan anggaran cukai pendapatan Malaysia dengan jumlah yang sudah dibayar untuk melihat baki cukai atau anggaran bayaran balik.' : 'Track expenses that qualify for tax relief. Compare your estimated Malaysian income tax with what you’ve already paid to see how much you may owe or get back as a refund.',
+      },
+      {
         icon: 'receipt-text', status: 'building',
         title: ms ? 'Imbas resit panjang' : 'Multi-photo receipts',
         body: ms ? 'Kami sedang membina cara untuk menggabungkan beberapa foto menjadi satu resit. Kami juga merancang kategori berasingan untuk setiap barang.' : 'We’re working on scanning a long receipt across several photos. Separate categories for each item are also planned.',
@@ -50,6 +55,11 @@ const stages = [
         body: ms ? 'Kami sedang membina penjejak bayaran bulanan sehingga ansuran terakhir. Bacaan tarikh akhir dan bayaran minimum daripada penyata masih dalam perancangan.' : 'We’re working on tracking monthly payments through the last instalment. Reading due dates and minimum payments from statements is planned separately.',
       },
       {
+        icon: 'chart-column', status: 'exploring',
+        title: ms ? 'Bayaran balik dan penyatuan hutang' : 'Debt repayment and consolidation',
+        body: ms ? 'Bandingkan bayaran setiap hutang dengan satu pinjaman gabungan. Lihat kesan kadar faedah, fi dan tempoh pinjaman pada bayaran bulanan, jumlah faedah dan tarikh hutang selesai.' : 'Compare paying off debts separately with consolidating them into one loan. See how interest rates, fees and loan terms affect monthly payments, total interest and your payoff date.',
+      },
+      {
         icon: 'landmark', status: 'planned',
         title: ms ? 'Penyata bank lain' : 'More bank statements',
         body: ms ? 'Kami merancang import fail penyata CIMB, Hong Leong Bank dan RHB tanpa perlu menyambungkan akaun.' : 'We plan to support statement files from CIMB, Hong Leong Bank and RHB. You won’t need to connect a bank account.',
@@ -58,6 +68,11 @@ const stages = [
   },
   {
     id: 'later', label: ms ? 'Kemudian' : 'Later', items: [
+      {
+        icon: 'trending-up', status: 'exploring',
+        title: ms ? 'Pelaburan dan nilai bersih' : 'Investments and net worth',
+        body: ms ? 'Kami sedang meneliti import automatik daripada Interactive Brokers (IBKR), StashAway dan platform lain. Pantau pulangan pelaburan, simpanan dan hutang untuk melihat perubahan nilai bersih anda dari semasa ke semasa.' : 'We’re exploring automatic imports from Interactive Brokers (IBKR), StashAway and other platforms. Track investment returns alongside savings and debt to see how your net worth changes over time.',
+      },
       {
         icon: 'house', status: 'planned',
         title: ms ? 'Bajet isi rumah' : 'Household budgets',
