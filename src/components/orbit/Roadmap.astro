@@ -1,4 +1,5 @@
 ---
+import { icons } from '../../scripts/scenes/icons.js';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
@@ -6,51 +7,81 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const label = HOME[lang].hero.roadmap;
 const ms = lang === 'ms';
-const stages = ms ? [
+const status = {
+  available: ['circle-check', ms ? 'Dalam beta Android' : 'In Android beta'],
+  building: ['activity', ms ? 'Sedang dibangunkan' : 'In development'],
+  planned: ['calendar', ms ? 'Dirancang' : 'Planned'],
+  exploring: ['lightbulb', ms ? 'Dalam pertimbangan' : 'Exploring'],
+  waiting: ['hourglass', ms ? 'Menunggu akses API' : 'Awaiting API access'],
+} as const;
+const stages = [
   {
-    id: 'now', label: 'Sekarang', items: [
-      ['Ujian tertutup Android', 'Import penyata PDF dan CSV. Kira menyemak baki dan menyusun transaksi pada telefon anda.'],
-      ['Belanja bulanan', 'Tetapkan bajet, kesan langganan dan semak caj yang mungkin berganda.'],
-      ['Data anda', 'Eksport penyata ke CSV atau Excel dan simpan sandaran yang disulitkan.'],
+    id: 'now', label: ms ? 'Sekarang' : 'Now', items: [
+      {
+        icon: 'scan-text', status: 'available',
+        title: ms ? 'Import penyata' : 'Statement imports',
+        body: ms ? 'Import PDF atau CSV. Kira menyusun transaksi pada telefon anda dan menyemak baki awal dan akhir.' : 'Import a PDF or CSV. Kira sorts transactions on your phone and checks them against the opening and closing balances.',
+        link: ['#problem', ms ? 'Imbas contoh penyata' : 'Scan a sample statement'],
+      },
+      {
+        icon: 'chart-pie', status: 'available',
+        title: ms ? 'Belanja bulanan' : 'Monthly spending',
+        body: ms ? 'Tetapkan bajet, kesan langganan dan semak caj yang mungkin berganda.' : 'Set budgets, spot subscriptions and check for duplicate charges.',
+        link: ['#sorting', ms ? 'Cuba demo perbelanjaan' : 'Try the spending demo'],
+      },
+      {
+        icon: 'shield', status: 'available',
+        title: ms ? 'Eksport dan sandaran' : 'Exports and backups',
+        body: ms ? 'Eksport penyata ke CSV atau Excel. Lindungi sandaran anda dengan frasa laluan yang hanya anda tahu.' : 'Export statements to CSV or Excel. Encrypt your backup with a passphrase only you know.',
+        link: ['#privacy', ms ? 'Cara kami melindungi data' : 'See how Kira protects your data'],
+      },
     ],
   },
   {
-    id: 'next', label: 'Seterusnya', items: [
-      ['Imbas resit', 'Gabungkan beberapa foto menjadi satu resit dan tetapkan kategori bagi setiap barang.'],
-      ['Lebih banyak bank', 'Kami merancang sokongan penyata CIMB, Hong Leong Bank dan RHB.'],
-      ['Ansuran kad', 'Kenal pasti pelan ansuran, tarikh akhir dan bayaran minimum pada penyata kad.'],
+    id: 'next', label: ms ? 'Seterusnya' : 'Next', items: [
+      {
+        icon: 'receipt-text', status: 'building',
+        title: ms ? 'Imbas resit panjang' : 'Multi-photo receipts',
+        body: ms ? 'Kami sedang membina cara untuk menggabungkan beberapa foto menjadi satu resit. Kami juga merancang kategori berasingan untuk setiap barang.' : 'We’re working on scanning a long receipt across several photos. Separate categories for each item are also planned.',
+      },
+      {
+        icon: 'credit-card', status: 'building',
+        title: ms ? 'Ansuran kad' : 'Card instalments',
+        body: ms ? 'Kami sedang membina penjejak bayaran bulanan sehingga ansuran terakhir. Bacaan tarikh akhir dan bayaran minimum daripada penyata masih dalam perancangan.' : 'We’re working on tracking monthly payments through the last instalment. Reading due dates and minimum payments from statements is planned separately.',
+      },
+      {
+        icon: 'landmark', status: 'planned',
+        title: ms ? 'Penyata bank lain' : 'More bank statements',
+        body: ms ? 'Kami merancang import fail penyata CIMB, Hong Leong Bank dan RHB tanpa perlu menyambungkan akaun.' : 'We plan to support statement files from CIMB, Hong Leong Bank and RHB. You won’t need to connect a bank account.',
+      },
     ],
   },
   {
-    id: 'later', label: 'Kemudian', items: [
-      ['Bajet isi rumah', 'Bahagikan bil, semak siapa perlu membayar siapa dan rancang perbelanjaan bersama.'],
-      ['Aplikasi desktop', 'Perluas akses kepada aplikasi desktop dan segerakkan data dengan telefon melalui rangkaian tempatan anda.'],
-      ['Sambungan pilihan', 'Kami merancang untuk memperluas penyegerakan Wise dan menambah Splitwise. Anda boleh memilih bank untuk disambungkan apabila API Kewangan Terbuka tersedia di Malaysia.'],
+    id: 'later', label: ms ? 'Kemudian' : 'Later', items: [
+      {
+        icon: 'house', status: 'planned',
+        title: ms ? 'Bajet isi rumah' : 'Household budgets',
+        body: ms ? 'Bahagikan bil, semak siapa perlu membayar siapa dan rancang perbelanjaan bersama.' : 'Split bills, see who owes whom and plan spending together across your household.',
+      },
+      {
+        icon: 'laptop', status: 'planned',
+        title: ms ? 'Aplikasi desktop' : 'Desktop app',
+        body: ms ? 'Kami merancang untuk memperluas akses desktop dan menyegerakkan data dengan telefon melalui rangkaian tempatan anda.' : 'We plan to expand desktop access and let you sync with your phone over your home network.',
+      },
+      {
+        icon: 'repeat', status: 'exploring',
+        title: ms ? 'Wise dan Splitwise' : 'Wise and Splitwise',
+        body: ms ? 'Kami sedang meneliti cara memperluas penyegerakan Wise dan membawa masuk perbelanjaan bersama daripada Splitwise. Anda pilih aplikasi yang disambungkan.' : 'We’re exploring broader Wise sync and importing shared expenses from Splitwise. You’d choose which apps to connect.',
+      },
+      {
+        icon: 'arrow-up-down', status: 'waiting',
+        title: ms ? 'Sambungan bank' : 'Bank connections',
+        body: ms ? 'Sambungan terus dengan izin anda bergantung pada akses kepada API Kewangan Terbuka setiap bank di Malaysia.' : 'We’ll need access to each bank’s Open Finance API in Malaysia. You’ll decide which accounts to connect.',
+        link: ['https://www.bnm.gov.my/en/news/policy-document-on-open-finance/', ms ? 'Dasar Kewangan Terbuka BNM' : 'BNM’s Open Finance policy'],
+      },
     ],
   },
-] : [
-  {
-    id: 'now', label: 'Now', items: [
-      ['Android closed test', 'Import PDF and CSV statements. Kira checks the balances and sorts transactions on your phone.'],
-      ['Monthly spending', 'Set budgets, spot subscriptions and check for duplicate charges.'],
-      ['Your data', 'Export statements to CSV or Excel and keep an encrypted backup.'],
-    ],
-  },
-  {
-    id: 'next', label: 'Next', items: [
-      ['Receipt scanning', 'Combine several photos into one receipt and give each item its own category.'],
-      ['More bank statements', 'We’re planning support for CIMB, Hong Leong Bank and RHB statements.'],
-      ['Card instalments', 'Spot instalment plans, due dates and minimum payments on card statements.'],
-    ],
-  },
-  {
-    id: 'later', label: 'Later', items: [
-      ['Household budgets', 'Split bills, see who owes whom and plan spending together.'],
-      ['Desktop app', 'Expand desktop access and sync with your phone over your home network.'],
-      ['Optional connections', 'We plan to expand Wise sync and add Splitwise. You’ll be able to connect banks you choose as Malaysia’s Open Finance APIs become available.'],
-    ],
-  },
-];
+] as const;
 ---
 <section id="roadmap" aria-labelledby="roadmap-h">
   <div class="wrap split">
@@ -86,12 +117,28 @@ const stages = ms ? [
       <div aria-live="polite">
         {stages.map(({ id, items }, i) => (
           <div id={`plan-${id}`} data-stage={id} hidden={i !== 0}>
-            {items.map(([title, body]) => <div><h3>{title}</h3><p>{body}</p></div>)}
-            {id === 'later' && <a href="https://www.bnm.gov.my/en/news/policy-document-on-open-finance/">{ms ? 'Dasar Kewangan Terbuka Bank Negara Malaysia' : 'Bank Negara Malaysia’s Open Finance policy'}</a>}
+            {items.map((item, index) => (
+              <details name={`roadmap-${id}`} open={index === 0} data-status={item.status}>
+                <summary>
+                  <svg class="ic feature-icon" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[item.icon]} />
+                  <span>{item.title}
+                    <span class="milestone">
+                      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[status[item.status][0]]} />
+                      {status[item.status][1]}
+                    </span>
+                  </span>
+                  <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                </summary>
+                <p>
+                  {item.body}
+                  {'link' in item && <a href={item.link[0]}>{item.link[1]} <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>}
+                </p>
+              </details>
+            ))}
           </div>
         ))}
       </div>
-      <small>{ms ? 'Rancangan ini boleh berubah. Tarikh pelancaran belum ditetapkan.' : 'Plans can change. We haven’t set release dates yet.'}</small>
+      <small>{ms ? 'Disemak Dis 2026 · Tarikh belum ditetapkan' : 'Reviewed Dec 2026 · No release dates set'}</small>
     </div>
   </div>
 </section>

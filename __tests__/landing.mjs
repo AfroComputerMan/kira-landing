@@ -80,10 +80,16 @@ try {
     await page.locator('.pv-i').last().click();
     await page.waitForSelector('.pv-i[aria-expanded=true] + p');
     await page.click(width < 800 ? '#dock a[href="#roadmap"]' : '#links a[href="#roadmap"]');
-    await page.waitForSelector('#roadmap [data-stage=now]:visible');
+    assert.equal(await page.locator('#plan-now [data-status=available] .milestone svg:visible').count(), 3);
+    assert.equal(await page.locator('#roadmap [data-stage]:not(#plan-now) [data-status=available]').count(), 0);
+    await page.locator('#plan-now summary').nth(1).press('Enter');
+    await page.waitForSelector('#plan-now a[href="#sorting"]:visible');
+    assert.equal(await page.locator('#plan-now a[href="#problem"]').isVisible(), false);
     await page.click('[data-phase=next]');
-    await page.waitForSelector('[data-stage=next]:visible');
+    await page.waitForSelector('#plan-next [data-status=building]:visible');
+    await page.waitForSelector('#plan-next [data-status=planned]:visible');
     await page.click('[data-phase=later]');
+    await page.click('#plan-later [data-status=waiting] summary');
     await page.waitForSelector('[data-stage=later] a[href*="bnm.gov.my"]');
     await page.fill('#faq-search', 'MCP');
     await page.click('[data-faq=ai-export]');
