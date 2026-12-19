@@ -9,8 +9,20 @@ export const FAQ: Faq[] = [
   },
   {
     id: 'open-source',
-    question: 'Is Kira open source?',
-    answer: "No. Kira's code, name and mascot are all rights reserved. You can still check the privacy part yourself: switch on airplane mode, drop in a statement and watch it work.",
+    question: 'Is Kira Kira open source?',
+    answer: "Kira Kira is closed source for now. I want to keep making changes quickly while I work out what people need. I may open the code later for transparency, once I can commit to reviewing contributions and maintaining a public project over the long term.",
+  },
+  {
+    id: 'ai-stance',
+    question: 'What’s Kira Kira’s stance on AI?',
+    answer: "Kira reads and sorts statements on your device. We don’t use cloud AI agents or send your financial data to Anthropic, OpenAI or any other provider for processing. Any future assistant built into Kira will run locally too. We never sell your data. If you choose to send a support report, Noah and the agents working under his account can read what you submit.",
+    policyLink: true,
+  },
+  {
+    id: 'ai-export',
+    question: 'Can I use my own AI tools with Kira Kira?',
+    answer: "You can already export reconciled statements to CSV or Excel and choose what to share. An optional Model Context Protocol (MCP) server for Claude Code or a model you host yourself is something we may explore later. If you connect a cloud tool, it may send data to its provider.",
+    policyLink: true,
   },
   {
     id: 'offline',
@@ -75,8 +87,20 @@ export const FAQ_MS: Faq[] = [
   },
   {
     id: 'open-source',
-    question: 'Adakah Kira sumber terbuka?',
-    answer: 'Tidak. Semua hak terpelihara bagi kod, nama dan maskot Kira. Anda masih boleh menyemak bahagian privasi sendiri: hidupkan mod pesawat, masukkan penyata dan lihat bagaimana ia berfungsi.',
+    question: 'Adakah Kira Kira aplikasi sumber terbuka?',
+    answer: 'Buat masa ini, kod sumber Kira Kira masih tertutup. Saya mahu membuat perubahan dengan cepat sambil memahami keperluan pengguna. Demi ketelusan, saya mungkin membuka kod sumber apabila saya mampu menyemak sumbangan dan menyelenggara projek awam untuk jangka panjang.',
+  },
+  {
+    id: 'ai-stance',
+    question: 'Apakah pendirian Kira Kira tentang AI?',
+    answer: 'Kira membaca dan menyusun penyata pada peranti anda. Kami tidak menggunakan ejen AI awan atau menghantar data kewangan anda kepada Anthropic, OpenAI atau penyedia lain untuk diproses. Sebarang pembantu AI yang kami bina dalam Kira akan berjalan pada peranti anda. Kami tidak pernah menjual data anda. Jika anda memilih untuk menghantar laporan sokongan, Noah dan ejen yang menggunakan akaunnya boleh membaca apa yang anda hantar.',
+    policyLink: true,
+  },
+  {
+    id: 'ai-export',
+    question: 'Bolehkah saya menggunakan alat AI sendiri dengan Kira Kira?',
+    answer: 'Anda sudah boleh mengeksport penyata yang telah disemak ke CSV atau Excel dan memilih data untuk dikongsi. Dalam jangka panjang, kami mungkin menawarkan pelayan Model Context Protocol (MCP) sebagai pilihan untuk Claude Code atau model yang anda hos sendiri. Jika anda menggunakan alat awan, alat itu mungkin menghantar data kepada penyedianya.',
+    policyLink: true,
   },
   {
     id: 'offline',

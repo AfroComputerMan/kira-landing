@@ -1,14 +1,8 @@
 ---
-import '../styles/legal.css';
-import Base from '../layouts/Base.astro';
-import { Content } from '../legal/notices.md';
+import Reader from '../layouts/Reader.astro';
+import { Content, getHeadings } from '../legal/notices.md';
 ---
 
-<Base title="Third-party notices | Kira Kira" description="The material from other people that the Kira Kira app bundles, where it comes from, and the licence it comes with.">
-  <main class="legal">
-    <a class="legal-brand" href="/"><img src="/kira-logo.png" alt="" width="36" height="36" /><span>Kira Kira</span></a>
-    <article class="legal-body">
-      <Content />
-    </article>
-  </main>
-</Base>
+<Reader title="Third-party notices | Kira Kira" description="The material from other people that the Kira Kira app bundles, where it comes from, and the licence it comes with." headings={getHeadings()}>
+  <Content />
+</Reader>

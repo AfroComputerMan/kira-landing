@@ -12,44 +12,42 @@ const c = HOME[lang].afford;
 const idleTitle = afford({}, lang).title;
 ---
 
-<section class="sec2 w ask" id="afford" aria-labelledby="ask-h">
-  <div class="glo glo-p" style="--gx:calc(50% - 560px);--gy:60px;--gs:1120px" aria-hidden="true"></div>
+<section id="afford" aria-labelledby="ask-h">
   <div class="wrap">
-    <p class="ahead">{c.ahead}</p>
-    <header class="head">
-      <h2 id="ask-h">{c.heading}</h2>
-      <p>{c.body}</p>
-    </header>
-    <div class="calc-stage">
-      <div class="kira-peek"><div class="kira-ask" data-kira data-eyes="open" data-breathe aria-hidden="true" style="--k:230px"></div></div>
-      <div class="calc fl ph-no-capture" style="--r:0deg;--rs:0%" data-af-root data-state="idle" id="calc" role="group" aria-label={c.heading}>
-        <div class="calc-form">
-          <div class="cf"><label for="af-income">{c.income}</label><span class="inp"><span class="rmx">RM</span><input id="af-income" data-af="income" type="text" inputmode="decimal" autocomplete="off" value="3800" aria-describedby="af-income-h"></span><span class="help" id="af-income-h">{c.incomeHelp}</span></div>
-          <div class="cf"><label for="af-loans">{c.loans}</label><span class="inp"><span class="rmx">RM</span><input id="af-loans" data-af="loans" type="text" inputmode="decimal" autocomplete="off" value="900" aria-describedby="af-loans-h"></span><span class="help" id="af-loans-h">{c.loansHelp}</span></div>
-          <div class="cf"><label for="af-other">{c.other}</label><span class="inp"><span class="rmx">RM</span><input id="af-other" data-af="other" type="text" inputmode="decimal" autocomplete="off" value="400" aria-describedby="af-other-h"></span><span class="help" id="af-other-h">{c.otherHelp}</span></div>
-          <div class="cf"><label for="af-price">{c.price}</label><span class="inp"><span class="rmx">RM</span><input id="af-price" data-af="price" type="text" inputmode="decimal" autocomplete="off" value="650" aria-describedby="af-price-h"></span><span class="help" id="af-price-h">{c.priceHelp}</span></div>
-          <div class="presets" role="group" aria-label={c.presets}>
-            <button type="button" class="pill pill-sand" data-af-preset="45" aria-pressed="false">RM 45</button>
-            <button type="button" class="pill pill-sand" data-af-preset="650" aria-pressed="false">RM 650</button>
-            <button type="button" class="pill pill-sand" data-af-preset="2400" aria-pressed="false">RM 2,400</button>
+    <p class="chapter">03 / {HOME[lang].hero.navAfford}</p>
+    <h2 id="ask-h">{c.heading}</h2>
+    <p class="lead">{c.body}</p>
+    <div class="calc ph-no-capture" data-af-root data-state="idle" id="calc" role="group" aria-label={c.heading}>
+      <div class="calc-form">
+        {([['income', '3800'], ['loans', '900'], ['other', '400'], ['price', '650']] as const).map(([key, value]) => (
+          <div class="cf">
+            <label for={`af-${key}`}>{c[key]}</label>
+            <span class="inp">RM<input id={`af-${key}`} data-af={key} type="text" inputmode="decimal" autocomplete="off" value={value} aria-describedby={`af-${key}-h`}/></span>
+            <small id={`af-${key}-h`}>{c[`${key}Help`]}</small>
           </div>
+        ))}
+        <div class="presets" role="group" aria-label={c.presets}>
+          <button type="button" data-af-preset="45" aria-pressed="false">RM 45</button>
+          <button type="button" data-af-preset="650" aria-pressed="false">RM 650</button>
+          <button type="button" data-af-preset="2400" aria-pressed="false">RM 2,400</button>
         </div>
-        <div class="calc-ans">
-          <p class="ans-who">{c.answerBy}</p>
-          <div class="ans" data-af-result data-state="idle">
-            <strong class="ans-t" data-af-title>{idleTitle}</strong>
-            <p class="ans-r" data-af-reason></p>
-            <div class="abar" aria-hidden="true"><i class="b-com"></i><i class="b-eve"></i><i class="b-sp"><i class="b-price"></i></i></div>
-            <dl class="legend">
-              <div><dt><i class="k-com"></i>{c.committed}</dt><dd data-af-committed></dd></div>
-              <div><dt><i class="k-eve"></i>{c.everyday}</dt><dd data-af-everyday></dd></div>
-              <div><dt><i class="k-sp"></i>{c.free}</dt><dd data-af-left></dd></div>
-              <div><dt><i class="k-price"></i>{c.purchase}</dt><dd data-price-out></dd></div>
-            </dl>
-          </div>
-          <p class="ans-foot">{c.foot}</p>
-          <p class="ans-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>{c.note}</span></p>
+      </div>
+      <div class="calc-ans">
+        <div class="kira-ask" data-kira data-breathe aria-hidden="true"></div>
+        <p class="chapter">{c.answerBy}</p>
+        <div class="ans" aria-live="polite" data-af-result data-state="idle">
+          <strong class="ans-t" data-af-title>{idleTitle}</strong>
+          <p class="ans-r" data-af-reason></p>
+          <div class="abar" aria-hidden="true"><i class="b-com"></i><i class="b-eve"></i><i class="b-sp"><i class="b-price"></i></i></div>
+          <dl class="legend">
+            <div><dt><i class="k-com"></i>{c.committed}</dt><dd data-af-committed></dd></div>
+            <div><dt><i class="k-eve"></i>{c.everyday}</dt><dd data-af-everyday></dd></div>
+            <div><dt><i class="k-sp"></i>{c.free}</dt><dd data-af-left></dd></div>
+            <div><dt><i class="k-price"></i>{c.purchase}</dt><dd data-price-out></dd></div>
+          </dl>
         </div>
+        <p class="ans-foot">{c.foot}</p>
+        <p class="ans-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>{c.note}</span></p>
       </div>
     </div>
   </div>

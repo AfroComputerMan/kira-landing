@@ -1,4 +1,5 @@
 ---
+import mascot from './kira.svg?url';
 import type { Lang } from '../lib/i18n';
 
 interface Props {
@@ -10,9 +11,10 @@ const { lang } = Astro.props;
 const copy = {
   en: {
     links: [
-      { href: '/#problem', label: 'The problem' },
-      { href: '/#phone', label: 'On your phone' },
-      { href: '/#sorting', label: 'Sorting' },
+      { href: '/#problem', label: 'How it works' },
+      { href: '/#afford', label: 'Calculator' },
+      { href: '/#sorting', label: 'Features' },
+      { href: '/#roadmap', label: 'Roadmap' },
       { href: '/#faq', label: 'FAQ' },
       { href: '/privacy', label: 'Privacy' },
       { href: '/notices', label: 'Notices' },
@@ -25,9 +27,10 @@ const copy = {
   },
   ms: {
     links: [
-      { href: '/ms#problem', label: 'Masalahnya' },
-      { href: '/ms#phone', label: 'Di telefon anda' },
-      { href: '/ms#sorting', label: 'Penyusunan' },
+      { href: '/ms#problem', label: 'Cara ia berfungsi' },
+      { href: '/ms#afford', label: 'Kalkulator' },
+      { href: '/ms#sorting', label: 'Ciri' },
+      { href: '/ms#roadmap', label: 'Pelan pembangunan' },
       { href: '/ms#faq', label: 'Soalan lazim' },
       { href: '/ms/privacy', label: 'Privasi' },
       { href: '/notices', label: 'Notis' },
@@ -45,7 +48,7 @@ const copy = {
   <div class="foot">
     <div class="foot-top">
       <div class="foot-id">
-        <div class="foot-brand"><img src="/kira-logo.png" alt="" width="44" height="44" /><span>Kira Kira</span></div>
+        <a class="foot-brand" href={lang === 'ms' ? '/ms' : '/'}><img src={mascot} alt="" width="44" height="44" /><span>Kira Kira</span></a>
         <p class="foot-tag">{copy.tag}</p>
       </div>
       <a class="foot-cta" href={copy.cta.href} data-cta="footer">{copy.cta.label}</a>

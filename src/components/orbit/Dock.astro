@@ -1,61 +1,57 @@
 ---
+import mascot from '../kira.svg?url';
+import LangSwitch from '../LangSwitch.astro';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
   lang: Lang;
+  alternate: string;
 }
 
-const { lang } = Astro.props;
+const { lang, alternate } = Astro.props;
 const c = HOME[lang].hero;
-const leftLinks = [
-  ['privacy', c.navPrivacy, 'shield-check'],
-  ['problem', c.navProblem, 'file-text'],
-  ['phone', c.navPhone, 'smartphone'],
-] as const;
-const rightLinks = [
-  ['sorting', c.navSorting, 'layers'],
-  ['afford', c.navAfford, 'piggy-bank'],
-  ['faq', c.navFaq, 'help-circle'],
-] as const;
+const links = [
+  ['problem', c.navProblem, 'file-text', c.scan],
+  ['sorting', c.navSorting, 'layers', c.navSorting],
+  ['afford', c.navAfford, 'calculator', c.calc],
+  ['privacy', c.navPrivacy, 'shield-check', c.navPrivacy],
+  ['roadmap', c.roadmap, 'map', c.plan],
+  ['faq', c.navFaq, 'help-circle', 'FAQ'],
+];
 ---
 
-<nav class="dock" id="dock" aria-label={c.navLabel} aria-hidden="true">
-  <div class="dock-pill">
-    <a class="dock-crest" href="#top" aria-label="Kira Kira" title="Kira Kira">
-      <svg class="dock-crest-bg" viewBox="0 0 88 26" aria-hidden="true" focusable="false">
-        <path d="M0 26 C18 26 22 2 44 2 C66 2 70 26 88 26 Z" />
-        <path class="dock-crest-line" d="M0 26 C18 26 22 2 44 2 C66 2 70 26 88 26" />
-      </svg>
-      <img src="/kira-logo.png" alt="" width="28" height="28" />
-    </a>
-    <ul class="dock-links dock-left">
-      {
-        leftLinks.map(([id, label, icon]) => (
-          <li>
-            <a href={`#${id}`} data-dock-link={id} aria-label={label} title={label} data-label={label}>
-              <svg class="ic dock-ic" aria-hidden="true"><use href={`#i-${icon}`} /></svg>
-              <span class="dock-lbl">{label}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <a class="dock-cta" href="#join" data-cta="dock" aria-label={c.cta} title={c.cta}>
-      <svg class="ic" aria-hidden="true"><use href="#i-download" /></svg>
-      <span>{c.cta}</span>
-    </a>
-    <ul class="dock-links dock-right">
-      {
-        rightLinks.map(([id, label, icon]) => (
-          <li>
-            <a href={`#${id}`} data-dock-link={id} aria-label={label} title={label} data-label={label}>
-              <svg class="ic dock-ic" aria-hidden="true"><use href={`#i-${icon}`} /></svg>
-              <span class="dock-lbl">{label}</span>
-            </a>
-          </li>
-        ))
-      }
-    </ul>
+<nav class="nav" id="nav" aria-label={c.navLabel}>
+  <a class="brand" href="#top"><img src={mascot} alt="" width="52" height="52">Kira Kira</a>
+  <div class="nav-links" id="links">
+    {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
   </div>
+  <div class="nav-end">
+    <button id="sound" class="round" type="button" aria-pressed="false" aria-label={c.sound} title={c.sound}>
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
+        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+        <path class="audible" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
+      </svg>
+    </button>
+    <LangSwitch lang={lang} alternate={alternate} />
+    <a class="cta" href="#join" data-cta="dock" aria-label={c.cta}>{c.join}</a>
+    <a class="cta" href="#join" data-cta="nav">{c.cta}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  </div>
+  <span class="progress" aria-hidden="true"></span>
+</nav>
+
+<nav id="dock" aria-label={c.navLabel} inert>
+  {links.map(([id, label, icon, short], i) => (
+    <>
+      {i === 3 && (
+        <a class="dock-home" href="#top" aria-label={c.home}>
+          <img src={mascot} width="44" height="44" alt=""/>{c.home}
+        </a>
+      )}
+      <a href={`#${id}`} aria-label={label}>
+        <svg class="ic" aria-hidden="true"><use href={`#i-${icon}`}/></svg>{short}
+      </a>
+    </>
+  ))}
 </nav>

@@ -12,6 +12,7 @@ class Refused extends Error {}
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
+  form.setAttribute('aria-busy', 'true');
   button.disabled = true;
   status.classList.remove('error');
   status.textContent = text.sending;
@@ -32,5 +33,7 @@ form.addEventListener('submit', async (event) => {
     status.classList.add('error');
     status.textContent = err instanceof Refused ? err.message : text.failed;
     button.disabled = false;
+  } finally {
+    form.removeAttribute('aria-busy');
   }
 });

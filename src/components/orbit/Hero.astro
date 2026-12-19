@@ -1,85 +1,71 @@
 ---
-import LangSwitch from '../LangSwitch.astro';
+import Landscape from './Landscape.astro';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
   lang: Lang;
-  alternate: string;
 }
 
-const { lang, alternate } = Astro.props;
+const { lang } = Astro.props;
 const c = HOME[lang].hero;
-const appLang = lang === 'en' ? undefined : 'en';
 ---
-
 <header class="hero" id="top">
-  <div class="hero-fit">
-    <div class="stage">
-      <div class="glow glow-orange" aria-hidden="true"></div>
-      <div class="glow glow-forest" aria-hidden="true"></div>
-      <div class="glow glow-peach" aria-hidden="true"></div>
-      <div class="floor" aria-hidden="true"></div>
-      <svg class="rings" aria-hidden="true" focusable="false" width="1440" height="1120" viewBox="0 0 1440 1120">
-        <ellipse cx="720" cy="855" rx="465" ry="255"/>
-        <ellipse cx="720" cy="855" rx="585" ry="285"/>
-        <ellipse cx="720" cy="855" rx="730" ry="375"/>
-      </svg>
-
-      <ul class="chips" aria-label={c.chipsLabel}>
-        <li class="chip" lang={appLang} style="--a0:114deg;--ma0:212deg;--sweep:118deg;--grx:445px;--gry:270px;--mrx:132px;--mry:96px;--rot:-5deg;--fd:520ms;--ft:6.2s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/zus-coffee.webp" alt="" width="60" height="60"></span><span class="chip-tx">ZUS Coffee · Food</span></div></div></div>
-        </li>
-        <li class="chip" lang={appLang} style="--a0:46deg;--ma0:36deg;--sweep:118deg;--grx:455px;--gry:250px;--mrx:136px;--mry:102px;--rot:5deg;--fd:600ms;--ft:7s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/netflix.webp" alt="" width="60" height="60"></span><span class="chip-tx">Netflix due Fri · RM 54.90</span></div></div></div>
-        </li>
-        <li class="chip" lang={appLang} style="--a0:-14deg;--ma0:-26deg;--sweep:118deg;--grx:465px;--gry:235px;--mrx:132px;--mry:96px;--rot:6deg;--fd:680ms;--ft:6.6s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-ic"><svg class="ic" aria-hidden="true"><use href="#i-piggy-bank"/></svg></span><span class="chip-tx">Found your Raya tabung</span></div></div></div>
-        </li>
-        <li class="chip chip-outer" lang={appLang} style="--a0:166deg;--ma0:172deg;--sweep:-94deg;--grx:525px;--gry:265px;--mrx:156px;--mry:116px;--rot:-6deg;--fd:740ms;--ft:7.8s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/grab-rides.webp" alt="" width="60" height="60"></span><span class="chip-tx">Grab Rides · RM 14.00</span></div></div></div>
-        </li>
-        <li class="chip chip-outer" lang={appLang} style="--a0:14deg;--ma0:6deg;--sweep:-94deg;--grx:525px;--gry:260px;--mrx:156px;--mry:116px;--rot:4deg;--fd:800ms;--ft:8.2s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/shopee.webp" alt="" width="60" height="60"></span><span class="chip-tx">Shopee · RM 64.00</span></div></div></div>
-        </li>
-        <li class="chip chip-outer" lang={appLang} style="--a0:202deg;--ma0:236deg;--sweep:-94deg;--grx:495px;--gry:225px;--mrx:148px;--mry:110px;--rot:-4deg;--fd:860ms;--ft:7.4s">
-          <div class="chip-par"><div class="chip-fly"><div class="chip-card"><span class="chip-mk"><img src="/img/merchants/99-speedmart.webp" alt="" width="60" height="60"></span><span class="chip-tx">99 Speedmart · Groceries</span></div></div></div>
-        </li>
-      </ul>
-
-      <div class="device-fit" aria-hidden="true">
-        <div class="device">
-          <div class="kira-lift"><div class="kira-main" data-kira data-eyes="open" aria-hidden="true" style="--k:400px"></div></div>
-          <div class="dev-phone">
-            <div class="dev-screen"><img src="/img/app-home.webp" alt="" width="380" height="1700" decoding="async"><span class="dev-glare"></span></div>
-            <span class="dev-island"></span>
-          </div>
-          <div class="phone-fade"></div>
-        </div>
-      </div>
-
-      <nav class="nav" id="nav" aria-label={c.navLabel}>
-        <a class="brand" href="#top"><img src="/kira-logo.png" alt="" width="36" height="36"><span>Kira Kira</span></a>
-        <ul class="nav-links">
-          <li><a href="#privacy">{c.navPrivacy}</a></li>
-          <li><a href="#problem">{c.navProblem}</a></li>
-          <li><a href="#phone">{c.navPhone}</a></li>
-          <li><a href="#sorting">{c.navSorting}</a></li>
-          <li><a href="#afford">{c.navAfford}</a></li>
-          <li><a href="#faq">{c.navFaq}</a></li>
-        </ul>
-        <div class="nav-end">
-          <LangSwitch lang={lang} alternate={alternate} />
-          <a class="cta" href="#join" data-cta="nav">{c.cta}</a>
-        </div>
-      </nav>
-
-      <h1 class="headline"><span class="hl-line hl-ink">{c.headlineTop}</span><span class="hl-line hl-two">{c.headlineLead} <span class="hl-forest">{c.headlineAccent}</span></span></h1>
+  <Landscape />
+  <div class="intro">
+    <div class="pitch">
+      <p class="badge">
+        <svg viewBox="0 0 28 16" width="25" height="15" aria-hidden="true">
+          <path fill="white" d="M0 0h28v16H0z"/>
+          <path stroke="#e22d30" stroke-width="1.15" d="M0 .57h28M0 2.86h28M0 5.14h28M0 7.43h28M0 9.71h28M0 12h28M0 14.29h28"/>
+          <path fill="#123584" d="M0 0h14v9.14H0z"/>
+          <path fill="#ffd44a" d="M7.5 1.7a3.32 3.32 0 1 0 0 5.7 3 3 0 1 1 0-5.7M9 1.5l.6 2 1.6-1-.9 1.6 1.9.5-1.9.5.9 1.6-1.6-1-.6 2-.5-2-1.7 1 .9-1.6-1.8-.5 1.8-.5-.9-1.6 1.7 1Z"/>
+        </svg>
+        {c.badge}
+      </p>
+      <h1>{c.headlineTop} <span>{c.headlineAccent}<svg viewBox="0 0 300 22" aria-hidden="true"><path fill="currentColor" d="M3 18Q115 -12 292 11Q306 15 292 16Q130 6 6 22Q-2 22 3 18"/></svg></span></h1>
       <p class="sub">{c.sub}</p>
       <div class="hero-cta">
-        <a class="cta cta-lg" href="#join" data-cta="hero">{c.cta}</a>
-        <a class="see" href="#privacy">{c.see}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="cta" href="#join" data-cta="hero">
+          <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm5-4a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Z"/><path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          {c.android}
+        </a>
+        <a class="see" href="#problem"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>{c.navProblem}</a>
       </div>
     </div>
+    <div class="stage" data-depth>
+      <div class="sun"></div>
+      <svg class="trail" viewBox="0 0 600 580" fill="none" aria-hidden="true">
+        <path d="M5 350C-14 264 165 182 312 200S503 221 549 108C573 46 505 52 523 89S623 112 635 51" stroke="#b27035" stroke-width="2" stroke-dasharray="6 7" />
+        <path d="M65 143Q68 164 82 164Q68 166 65 185Q62 166 48 164Q62 164 65 143M529 254Q532 282 553 282Q532 286 529 311Q525 285 505 282Q526 282 529 254" fill="#f38b37"/>
+        <path d="M496 322l13-19m-2 28 25-8" stroke="#165840" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <button id="preview" type="button" aria-haspopup="dialog" aria-label={c.preview}>
+        <img src="/img/app-home.webp" alt="" width="1020" height="4563" fetchpriority="high"/>
+        <span class="zoom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
+      </button>
+      <div class="purchase" aria-hidden="true">
+        <img src="/img/merchants/zus-coffee.webp" width="42" height="42" alt="" />
+        <span>ZUS Coffee<small>{HOME[lang].tour.food}</small></span><b>−RM 12.90</b>
+      </div>
+      <div class="budget" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#dfede4" stroke-width="8"/><circle cx="24" cy="24" r="19" fill="none" stroke="#288b63" stroke-width="8" stroke-dasharray="82 120" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg>
+        <span>{HOME[lang].tour.monthly}<b>RM 680 {HOME[lang].tour.left}</b></span>
+      </div>
+      <div class="hero-kira" data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
+      {['high','low'].map(place => (
+        <span class={`coin ${place}`} aria-hidden="true">
+          <span class="metal">
+            {Array.from({ length: 24 }, (_, i) => <i style={`--angle:${i * 15}deg`}></i>)}
+            <b>RM</b><b>RM</b>
+          </span>
+        </span>
+      ))}
+    </div>
   </div>
+  <a class="explore" href="#problem">{c.scroll}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <dialog aria-label={c.preview}>
+    <button class="round" type="button" aria-label={c.back}>×</button>
+    <img src="/img/app-home.webp" alt={c.preview} width="1020" height="4563"/>
+  </dialog>
 </header>

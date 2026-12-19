@@ -49,7 +49,7 @@ test('every sticky dock link points to a section on the landing page', () => {
 test('FAQ ids are unique and the privacy-related answers link to the policy', () => {
   const ids = FAQ.map((item) => item.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual(FAQ.filter((item) => item.policyLink).map((item) => item.id), ['upload', 'community-data', 'what-leaves']);
+  assert.deepEqual(FAQ.filter((item) => item.policyLink).map((item) => item.id), ['upload', 'ai-stance', 'ai-export', 'community-data', 'what-leaves']);
 });
 
 test('Do Not Track and Global Privacy Control both refuse tracking', () => {

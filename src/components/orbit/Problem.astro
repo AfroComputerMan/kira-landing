@@ -1,29 +1,84 @@
 ---
+import { HS, ROWS } from '../../lib/statement.js';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
-const c = HOME[lang].problem;
-const appLang = lang === 'en' ? undefined : 'en';
+const { hero, problem, phone, tour } = HOME[lang];
+const purchases = ROWS.filter(row => row.logo);
+const money = new Intl.NumberFormat('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format;
+let balance = HS.open;
+const rows = ROWS.filter(row => row.dep || row.logo).map(row => {
+  balance += (row.dep ?? 0) - (row.wd ?? 0);
+  return { ...row, balance };
+});
+const spent = purchases.reduce((sum, row) => sum + row.wd!, 0);
 ---
-
-<section class="sec2" id="problem" aria-labelledby="problem-h">
-  <div class="glo glo-p" style="--gx:-200px;--gy:40px;--gs:640px" aria-hidden="true"></div>
-  <div class="glo glo-f" style="--gx:calc(100% - 380px);--gy:640px;--gs:640px" aria-hidden="true"></div>
-  <div class="wrap">
-    <header class="head head-prob">
-      <h2 id="problem-h">{c.heading}</h2>
-      <p class="big">{c.bigLead} <span class="hl-u">{c.bigAccent}</span></p>
-    </header>
-    <div class="msg">
-      <div class="msg-paper" lang={appLang}><div data-hsbc></div></div>
-      <div class="msg-kira" aria-hidden="true">
-        <div class="kira-sq" data-kira data-eyes="squint" style="--k:230px"></div>
-      </div>
+<section id="problem" aria-labelledby="problem-h">
+  <div class="wrap split">
+    <div>
+      <p class="chapter">01 / {tour.how}</p>
+      <h2 id="problem-h">{problem.heading}</h2>
+      <p class="lead">{phone.scan}</p>
+      <button class="cta" id="scan" aria-controls="phone" type="button" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>
+        <span>{hero.navPhone}</span><span>{tour.original}</span>
+      </button>
+      <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>{phone.storage}</p>
     </div>
+    <section id="phone" data-depth aria-label={tour.sample} aria-live="polite">
+      <div class="paper">
+        <div class="statement" lang="en">
+          <div class="bank-head">
+            <strong><img src="/img/merchants/hsbc-malaysia.webp" width="48" height="48" alt="" />HSBC</strong>
+            <span lang={lang}>{tour.sample}</span>
+          </div>
+          <div class="account">
+            <address><b>{HS.name}</b>{HS.addr.map(line => <div>{line}</div>)}</address>
+            <dl>
+              <dt>Statement date</dt><dd>{HS.date}</dd>
+              <dt>Account number</dt><dd>••• •••••• 117</dd>
+              <dt>Account type</dt><dd>{HS.type}</dd>
+              <dt>Currency</dt><dd>{HS.ccy}</dd>
+            </dl>
+          </div>
+          <table>
+            <caption>Statement of Account</caption>
+            <thead>
+              <tr><th>Date</th><th>Transaction details</th><th>Deposits</th><th>Withdrawals</th><th>Balance</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>01 Nov</td><td colspan="3">BALANCE BROUGHT FORWARD</td><td>{money(HS.open)}</td></tr>
+              {rows.map(row => (
+                <tr>
+                  <td>{row.dd}</td>
+                  <td>{row.dep ? row.t[0] : row.sh}<small>{row.t.at(-1)}</small></td>
+                  <td>{row.dep && money(row.dep)}</td>
+                  <td>{row.wd && money(row.wd)}</td>
+                  <td>{money(row.balance)}</td>
+                </tr>
+              ))}
+            </tbody>
+            <tfoot><tr><td>30 Nov</td><td colspan="3">CLOSING BALANCE</td><td>{money(balance)}</td></tr></tfoot>
+          </table>
+          <div class="bank-foot"><b>{HS.bank}</b><span>1 / 1</span></div>
+          <p lang={lang}>{tour.example}</p>
+        </div>
+        <div class="results" aria-hidden="true">
+          <div class="summary">
+            <span>{tour.spent}<strong>RM {money(spent)}</strong></span>
+            <small>HSBC ••117<br/>Nov 2026</small>
+          </div>
+          {purchases.map((row, i) => (
+            <div class="transaction" style={`--row:${i}`}>
+              <img width="42" height="42" src={`/img/merchants/${row.logo}.webp`} alt="" />
+              <span>{row.nm}<small>{row.dd} · {tour[row.cat as keyof typeof tour]}</small></span>
+              <strong>RM {money(row.wd!)}</strong>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   </div>
 </section>

@@ -223,6 +223,7 @@ function mountAfford(root) {
   var result = root.querySelector('[data-af-result]');
   var title = root.querySelector('[data-af-title]');
   var reason = root.querySelector('[data-af-reason]');
+  var price = root.querySelector('[data-price-out]');
   var left = root.querySelector('[data-af-left]');
   var everyday = root.querySelector('[data-af-everyday]');
   var committed = root.querySelector('[data-af-committed]');
@@ -235,6 +236,7 @@ function mountAfford(root) {
     if (result) result.setAttribute('data-state', a.state);
     if (title) title.textContent = a.title;
     if (reason) reason.textContent = a.reason;
+    if (price) price.textContent = a.state === 'idle' ? '' : rm(a.price);
     if (left) left.textContent = a.state === 'idle' ? '' : rm(Math.max(0, a.spare));
     if (everyday) everyday.textContent = a.state === 'idle' ? '' : rm(a.everyday);
     if (committed) committed.textContent = a.state === 'idle' ? '' : rm(a.committed);
