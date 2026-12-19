@@ -20,7 +20,7 @@
   .nav { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding-inline: max(5%, (100% - 1380px)/2); z-index: 10; height: var(--nav); background: #fff8e9f5; backdrop-filter: blur(14px); }
   .progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--orange); scale: var(--progress,0) 1; transform-origin: left; }
   .nav-links [aria-current] { color: #af4216; }
-  .mobile-join { display: none; }
+  #dock, .nav [data-cta=dock] { display: none; }
   .brand, .nav-links a, .see, .explore { color: inherit; text-decoration: none; }
   .brand { display: inline-flex; flex: none; gap: 8px; align-items: center; font: 800 clamp(24px, 2.2vw, 34px)/1 var(--font-display); letter-spacing: -.023em; }
   .brand img { width: 1.65em; height: auto; }
@@ -29,7 +29,7 @@
   .nav-links a { padding-block: 12px; transition: color var(--standard); }
   .nav-end { gap: clamp(12px, 1.3vw, 24px); }
   .round { display: grid; place-items: center; padding: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #183d322e; background: #ffffff42; cursor: pointer; }
-  .round[hidden], #menu, [aria-pressed="false"] .audible, [aria-pressed="true"] .muted { display: none; }
+  .round[hidden], [aria-pressed="false"] .audible, [aria-pressed="true"] .muted { display: none; }
   #sound[aria-pressed="true"] { color: white; background: var(--forest); }
   .nav .lang-switch { padding: 0; gap: 0; border: 0; background: none; }
   .nav .lang-opt { padding: 0 6px; min-width: 0; color: #657268; font-size: 14px; background: none; }
@@ -109,16 +109,32 @@
     .nav-links a:hover, .see:hover, .nav a.lang-opt:hover { color: var(--orange-d); }
     .round:hover { background: white; }
   }
-  @media (max-width: 1120px) {
+  @media (max-width: 1350px) {
     .intro { width: 92%; }
-    .nav-links, .nav-end { gap: 12px; }
+    .nav-links, .nav-end { gap: 16px; }
     .nav .cta { padding-inline: 15px; }
     .hero-cta .cta { padding-inline: 18px; }
   }
-  @media (max-width: 1050px) {
-    #menu { display: grid; }
-    .nav-links { display: none; position: absolute; right: 4%; top: 90%; background: #fffdf7; padding: 12px 28px; border-radius: 22px; box-shadow: 0 12px 40px #563b1d22; }
-    .nav:has(#menu[aria-expanded=true]) .nav-links { display: grid; gap: 0; }
+  @media (max-width: 1120px) {
+    .nav-links { display: none; }
+    #dock {
+      position: fixed; z-index: 11; bottom: max(12px, env(safe-area-inset-bottom)); inset-inline: 0; margin: auto;
+      display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); align-items: end;
+      width: min(490px, 96%); border-radius: 32px; padding: 5px 6px;
+      background: #fffcf3fa; border: 1px solid #153d3226; box-shadow: 0 5px 22px #09271f36;
+      transition: translate .35s var(--ease-emph), opacity .24s;
+    }
+    #dock[inert] { visibility: hidden; opacity: 0; translate: 0 18px; }
+    #dock a {
+      color: var(--ink); text-decoration: none; border-radius: 25px; display: flex; flex-direction: column;
+      align-items: center; gap: 4px; height: 50px; justify-content: end; padding-bottom: 6px;
+      font: 620 clamp(9px,2.55vw,12px)/1 var(--font-body); transition: color .2s, background .2s;
+    }
+    #dock .ic { stroke-width: 1.85; }
+    #dock .dock-home[aria-current] { color: var(--ink); background: transparent; }
+    #dock [aria-current] { background: var(--forest); color: white; }
+    #dock .dock-home img { width: 50px; max-width: none; height: 50px; border-radius: 50%; background: #ffda7a; border: 3px solid #fffcf3; flex: none; }
+    #dock a:active { scale: .95; }
     .hero-cta { gap: 16px; }
     .hero-cta a { font-size: 14px; }
     .hero-cta .cta { height: 48px; }
@@ -137,8 +153,8 @@
     .explore { display: none; }
   }
   @media (max-width: 585px) {
-    .nav .cta { display: none; }
-    .mobile-join { display: block; }
+    .nav [data-cta=nav] { display: none; }
+    .nav [data-cta=dock] { display: flex; height: 36px; padding: 0 14px; font-size: 13px; }
     .nav, .nav-end { gap: 6px; }
     .nav .lang-opt { font-size: 12px; padding: 0 5px; }
     .brand { font-size: 22px; gap: 4px; }
@@ -150,5 +166,12 @@
   }
   @media (max-width: 360px) {
     .see .ic { display: none; }
+    .brand { font-size: 19px; }
+    .nav [data-cta=dock] { padding-inline: 10px; }
   }
+}
+
+@media (max-width: 1120px) {
+  html:has(#dock) { scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom)); }
+  #orbit ~ .site-foot { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }

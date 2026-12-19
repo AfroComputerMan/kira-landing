@@ -31,18 +31,30 @@ try {
     await page.waitForSelector('dialog[open] img');
     assert.ok(await page.evaluate(() => window.notes) > beforePreview);
     await page.keyboard.press('Escape');
-    await sound.click();
-    const whenMuted = await page.evaluate(() => window.notes);
-    if (width < 800) {
-      await page.click('#menu');
-      await page.waitForSelector('#links a');
-      await page.keyboard.press('Escape');
-      assert.equal(await page.locator('#menu').getAttribute('aria-expanded'), 'false');
-    }
+    const afterPreview = await page.evaluate(() => window.notes);
+    const dock = page.locator('#dock');
+    assert.equal(await dock.isVisible(), false);
     await page.click('.hero-cta a[href="#problem"]');
     await page.waitForURL('**/#problem');
+    assert.equal(await page.evaluate(() => window.notes), afterPreview);
+    assert.equal(await page.getByRole('columnheader', { name: 'Balance' }).count(), 1);
+    assert.equal(await page.locator('#phone tfoot td:last-child').textContent(), '6,040.40');
     await page.click('#scan');
     await page.waitForSelector('#phone .transaction img');
+    assert.ok(await page.evaluate(() => window.notes) > afterPreview);
+    assert.match(await page.locator('#phone .summary').innerText(), /178\.25/);
+    await page.click('#scan');
+    await page.waitForSelector('#phone table');
+    if (width < 800) {
+      await dock.locator('a[href="#privacy"]').click();
+      await page.waitForSelector('#dock a[href="#privacy"][aria-current]');
+      await dock.locator('a[href="#top"]').click();
+      await page.waitForURL('**/#top');
+      await dock.waitFor({ state: 'hidden' });
+    }
+    await sound.click();
+    const whenMuted = await page.evaluate(() => window.notes);
+    await page.click('#scan');
     assert.equal(await page.evaluate(() => window.notes), whenMuted);
     for (const demo of ['identify', 'subs', 'rule', 'spend', 'sort']) {
       await page.click('[data-demo=' + demo + ']');
@@ -67,6 +79,15 @@ try {
     await page.waitForSelector('#calc[data-state=yes] .kira-ask[data-eyes=squint]');
     await page.locator('.pv-i').last().click();
     await page.waitForSelector('.pv-i[aria-expanded=true] + p');
+    await page.click(width < 800 ? '#dock a[href="#roadmap"]' : '#links a[href="#roadmap"]');
+    await page.waitForSelector('#roadmap [data-stage=now]:visible');
+    await page.click('[data-phase=next]');
+    await page.waitForSelector('[data-stage=next]:visible');
+    await page.click('[data-phase=later]');
+    await page.waitForSelector('[data-stage=later] a[href*="bnm.gov.my"]');
+    await page.fill('#faq-search', 'MCP');
+    await page.click('[data-faq=ai-export]');
+    assert.equal(await page.locator('.qa.open:visible .policy-link').getAttribute('href'), base + '/privacy');
     await page.fill('#faq-search', 'xyzxyz');
     await page.waitForSelector('#empty');
     await page.fill('#faq-search', '');

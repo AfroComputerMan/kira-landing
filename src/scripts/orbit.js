@@ -11,10 +11,10 @@ Kira.mountAll(document);
 const hero = $('.hero');
 const preview = $('#preview');
 const dialog = $('dialog');
-const menu = $('#menu');
 const mascot = $('.hero-kira');
 preview.addEventListener('click', () => {
   dialog.showModal();
+  pluck(240, 0, .13);
   dialog.scrollTop = 0;
 });
 dialog.addEventListener('click', (e) => {
@@ -23,57 +23,68 @@ dialog.addEventListener('click', (e) => {
 dialog.addEventListener('close', () => Kira.nod(mascot));
 preview.addEventListener('pointerenter', () => Kira.eyes(mascot, 'wink-right'));
 preview.addEventListener('pointerleave', () => Kira.eyes(mascot, 'open'));
-document.addEventListener('click', (event) => {
-  const open = menu.contains(event.target) && menu.getAttribute('aria-expanded') !== 'true';
-  menu.setAttribute('aria-expanded', String(open));
-  if (open) $('#links a').focus();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    menu.setAttribute('aria-expanded', 'false');
-    menu.focus();
-  }
-});
 
 const sound = $('#sound');
 let audio;
-function chime(frequency, delay = 0) {
+function pluck(hz, delay = 0, duration = .24) {
+  if (!audio) return;
+  const start = audio.currentTime + delay;
   const tone = audio.createOscillator();
   const gain = audio.createGain();
-  const start = audio.currentTime + delay;
-  tone.frequency.value = frequency;
+  tone.type = 'triangle';
+  tone.frequency.setValueAtTime(hz * 1.3, start);
+  tone.frequency.exponentialRampToValueAtTime(hz, start + .024);
   gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(.065, start + .012);
-  gain.gain.exponentialRampToValueAtTime(.0001, start + .32);
+  gain.gain.linearRampToValueAtTime(.055, start + .005);
+  gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
   tone.connect(gain).connect(audio.destination);
   tone.start(start);
-  tone.stop(start + .34);
+  tone.stop(start + duration);
+}
+function confirmSave(delay = 0) {
+  pluck(523, delay);
+  pluck(784, delay + .085, .4);
 }
 sound.hidden = !window.AudioContext;
-root.addEventListener('click', (event) => {
-  const control = event.target.closest('button, a');
-  if (!control) return;
-  if (control === sound) {
-    audio ??= new AudioContext();
-    const enabled = sound.getAttribute('aria-pressed') !== 'true';
-    sound.setAttribute('aria-pressed', String(enabled));
-    if (enabled) audio.resume();
-  }
-  if (sound.getAttribute('aria-pressed') !== 'true') return;
-  if (control.matches('[data-demo], #prev, #next, #replay')) {
-    chime([392, 440, 523, 587, 659, 784][choices.findIndex(b => b.dataset.demo === tour.dataset.show)]);
-  } else if (control === preview || control === sound || control.matches('#scan, .sx-yes, .sx-add')) {
-    chime(659);
-    chime(988, .08);
+sound.onclick = () => {
+  if (audio) {
+    audio.close();
+    audio = null;
   } else {
-    chime(control.matches('[aria-expanded=true], [data-af-preset], .pv-i') ? 784 : 523);
+    audio = new AudioContext();
+    audio.resume();
+    pluck(392);
   }
+  sound.setAttribute('aria-pressed', String(!!audio));
+};
+$('.sx-yes').addEventListener('click', () => confirmSave());
+$('.sx-add').addEventListener('click', e => {
+  if (e.currentTarget.classList.contains('is-added')) confirmSave();
 });
 
 const scan = $('#scan');
 scan.addEventListener('click', () => {
   const scanned = $('#phone').classList.toggle('scanned');
   scan.setAttribute('aria-pressed', String(scanned));
+  $('.statement').setAttribute('aria-hidden', String(scanned));
+  $('.results').setAttribute('aria-hidden', String(!scanned));
+  if (!audio) return;
+  if (!scanned || Proto.rm) {
+    pluck(scanned ? 523 : 196);
+    return;
+  }
+  const start = audio.currentTime;
+  const paper = audio.createBufferSource();
+  paper.buffer = audio.createBuffer(1, audio.sampleRate * .7, audio.sampleRate);
+  const data = paper.buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = (Math.random() - .5) * .16 * Math.sin(Math.PI * i / data.length);
+  const filter = audio.createBiquadFilter();
+  filter.type = 'bandpass';
+  filter.frequency.setValueAtTime(400, start);
+  filter.frequency.exponentialRampToValueAtTime(2200, start + .65);
+  paper.connect(filter).connect(audio.destination);
+  paper.start(start);
+  confirmSave(.7);
 });
 
 const scope = Proto.scope();
@@ -154,6 +165,13 @@ promises.forEach((button, i) => button.addEventListener('click', () => {
   Kira.nod(guard);
 }));
 
+const phases = $$('[data-phase]');
+phases.forEach(button => button.addEventListener('click', () => {
+  phases.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  $$('[data-stage]').forEach(el => el.hidden = el.dataset.stage !== button.dataset.phase);
+  Kira.eyes($('.balloon .kira'), { now: 'open', next: 'wink-right', later: 'squint' }[button.dataset.phase]);
+}));
+
 const calc = $('#calc');
 const ask = $('.kira-ask');
 Proto.mountAfford(calc);
@@ -176,26 +194,34 @@ new MutationObserver(() => {
   if (sent) {
     Kira.hop(post, { height: 24 });
     Kira.burst(post);
-    if (sound.getAttribute('aria-pressed') === 'true') [523, 659, 784].forEach((n, i) => chime(n, i * .09));
+    confirmSave();
   }
 }).observe($('#signup'), { attributes: true, attributeFilter: ['aria-busy'] });
 
 const nav = $('#nav');
-const links = $$('#links a').map(link => [link, $(link.hash)]);
+const dock = $('#dock');
+const gate = $('.hero-cta');
+const links = $$('#links a, #dock a');
+const sections = $$('#links a').map(link => $(link.hash)).concat($('#join'));
+let active;
 scope.onScroll(y => {
   nav.style.setProperty('--progress', y / Math.max(1, document.documentElement.scrollHeight - innerHeight));
-  const current = links.findLast(([, section]) => section.getBoundingClientRect().top < innerHeight * .4);
-  for (const [link] of links) {
-    if (current?.[0] === link) link.setAttribute('aria-current', 'location');
+  const hideDock = gate.getBoundingClientRect().bottom > nav.offsetHeight;
+  if (dock.inert !== hideDock) dock.inert = hideDock;
+  if (!Proto.rm) hero.style.setProperty('--hp', Math.min(1, y / hero.offsetHeight));
+  const current = sections.findLast(section => section.getBoundingClientRect().top < innerHeight * .4) ?? hero;
+  if (current === active) return;
+  active = current;
+  for (const link of links) {
+    if ('#' + current.id === link.hash) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   }
-  if (!Proto.rm) hero.style.setProperty('--hp', Math.min(1, y / hero.offsetHeight));
 });
 
 if (!Proto.rm) {
-  scope.pauseWhenOffscreen($$('.hero, [data-breathe]'));
+  scope.pauseWhenOffscreen($$('.hero, .balloon, [data-breathe]'));
   $$('[data-breathe]').forEach(el => Kira.startBlink(el));
-  scope.io($$('.chapter, .receipt, .calc, .safe, .post'), el => el.classList.add('arrive'));
+  scope.io($$('.chapter, .paper, .calc, .safe, .post'), el => el.classList.add('arrive'));
   $$('[data-depth]').forEach(el => {
     const kira = el.querySelector('.kira');
     function point(x, y) {

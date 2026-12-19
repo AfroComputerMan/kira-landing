@@ -5,14 +5,7 @@ var esc = K.esc, clamp = K.clamp, ic = K.ic, list = K.list;
 
 var E1 = 0.26, E2 = 0.6;
 
-var SCAN = [
-  { raw: 'SALARY CREDIT', cat: 'inc', sign: '+', amt: 3800 },
-  { raw: 'VISA POS ZUS COFFEE KLCC', nm: 'ZUS Coffee', logo: 'zus-coffee', cat: 'food', amt: 12.9, how: 'Card' },
-  { raw: 'HIB- 8Q2MTK41ZR7D3 MK ENT 2917', cat: 'unc', amt: 240, to: true },
-  { raw: 'VISA POS 99 SPEEDMART 1177', nm: '99 Speedmart', logo: '99-speedmart', cat: 'groc', amt: 32.45, how: 'Card' },
-  { raw: 'VISA POS SHPE MY 2938175 PJ', nm: 'Shopee', logo: 'shopee', cat: 'shop', amt: 64, how: 'Card' },
-  { raw: 'VISA POS GRAB*A-8KQ2LM5WAGX', nm: 'Grab Rides', logo: 'grab-rides', cat: 'trans', amt: 14, how: 'Card' }
-];
+var SCAN = K.ROWS.slice(0, 6);
 var MON = { Jan: '01', Feb: '02', Mar: '03', Apr: '04', May: '05', Jun: '06', Jul: '07', Aug: '08', Sep: '09', Oct: '10', Nov: '11', Dec: '12' };
 function isoDate(s) { var m = /^(\d{2})([A-Za-z]{3})(\d{4})$/.exec(s); return m ? m[3] + '-' + MON[m[2]] + '-' + m[1] : s; }
 
@@ -38,10 +31,10 @@ function scanRows() {
     var same = !r.nm, c = K.CAT[r.cat];
     var fin = r.logo ? K.logoTok(r.logo, 'ap-fin') : K.catTok(r.cat, 'ap-fin');
     var tk = skel() + '<span class="ap-tok">' + K.catTok('unc', 'ap-unc') + fin + '<img class="ap-bank" src="' + K.IMG + 'hsbc-malaysia.webp" alt="" width="64" height="64"></span>';
-    var title = '<span class="ap-raw">' + esc(r.raw) + '</span>' + (same ? '' : '<span class="ap-new">' + esc(r.nm) + '</span>');
+    var title = '<span class="ap-raw">' + esc(r.dep ? r.t[0] : r.sh) + '</span>' + (same ? '' : '<span class="ap-new">' + esc(r.nm) + '</span>');
     var s0 = '<span class="ap-s0"><span>Uncategorized</span>' + K.badge('To sort', 'sand') + '</span>';
-    var s1 = '<span class="ap-s1"><span>' + (r.to ? 'Uncategorized' : c.nm) + '</span>' + (r.to ? K.badge('To sort', 'sand') : (r.how ? K.badge(r.how, 'muted') : '')) + '</span>';
-    return K.row({ cls: 'sx-clean', style: '--i:' + i, tok: tk, tcls: same ? 'is-same' : '', title: title, sub: s0 + s1, amt: K.rm(r.amt, r.sign), inc: r.sign === '+', date: isoDate(K.ROWS[i].d) });
+    var s1 = '<span class="ap-s1"><span>' + (c.nm) + '</span>' + (r.cat === 'unc' ? K.badge('To sort', 'sand') : (r.logo ? K.badge('Card', 'muted') : '')) + '</span>';
+    return K.row({ cls: 'sx-clean', style: '--i:' + i, tok: tk, tcls: same ? 'is-same' : '', title: title, sub: s0 + s1, amt: K.rm(r.dep ?? r.wd, r.dep ? '+' : undefined), inc: !!r.dep, date: isoDate(r.d) });
   }).join('');
 }
 

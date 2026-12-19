@@ -1,0 +1,97 @@
+---
+import { HOME } from '../../lib/home-copy';
+import type { Lang } from '../../lib/i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const label = HOME[lang].hero.roadmap;
+const ms = lang === 'ms';
+const stages = ms ? [
+  {
+    id: 'now', label: 'Sekarang', items: [
+      ['Ujian tertutup Android', 'Import penyata PDF dan CSV. Kira menyemak baki dan menyusun transaksi pada telefon anda.'],
+      ['Belanja bulanan', 'Tetapkan bajet, kesan langganan dan semak caj yang mungkin berganda.'],
+      ['Data anda', 'Eksport penyata ke CSV atau Excel dan simpan sandaran yang disulitkan.'],
+    ],
+  },
+  {
+    id: 'next', label: 'Seterusnya', items: [
+      ['Imbas resit', 'Gabungkan beberapa foto menjadi satu resit dan tetapkan kategori bagi setiap barang.'],
+      ['Lebih banyak bank', 'Kami merancang sokongan penyata CIMB, Hong Leong Bank dan RHB.'],
+      ['Ansuran kad', 'Kenal pasti pelan ansuran, tarikh akhir dan bayaran minimum pada penyata kad.'],
+    ],
+  },
+  {
+    id: 'later', label: 'Kemudian', items: [
+      ['Bajet isi rumah', 'Bahagikan bil, semak siapa perlu membayar siapa dan rancang perbelanjaan bersama.'],
+      ['Aplikasi desktop', 'Perluas akses kepada aplikasi desktop dan segerakkan data dengan telefon melalui rangkaian tempatan anda.'],
+      ['Sambungan pilihan', 'Kami merancang untuk memperluas penyegerakan Wise dan menambah Splitwise. Anda boleh memilih bank untuk disambungkan apabila API Kewangan Terbuka tersedia di Malaysia.'],
+    ],
+  },
+] : [
+  {
+    id: 'now', label: 'Now', items: [
+      ['Android closed test', 'Import PDF and CSV statements. Kira checks the balances and sorts transactions on your phone.'],
+      ['Monthly spending', 'Set budgets, spot subscriptions and check for duplicate charges.'],
+      ['Your data', 'Export statements to CSV or Excel and keep an encrypted backup.'],
+    ],
+  },
+  {
+    id: 'next', label: 'Next', items: [
+      ['Receipt scanning', 'Combine several photos into one receipt and give each item its own category.'],
+      ['More bank statements', 'We’re planning support for CIMB, Hong Leong Bank and RHB statements.'],
+      ['Card instalments', 'Spot instalment plans, due dates and minimum payments on card statements.'],
+    ],
+  },
+  {
+    id: 'later', label: 'Later', items: [
+      ['Household budgets', 'Split bills, see who owes whom and plan spending together.'],
+      ['Desktop app', 'Expand desktop access and sync with your phone over your home network.'],
+      ['Optional connections', 'We plan to expand Wise sync and add Splitwise. You’ll be able to connect banks you choose as Malaysia’s Open Finance APIs become available.'],
+    ],
+  },
+];
+---
+<section id="roadmap" aria-labelledby="roadmap-h">
+  <div class="wrap split">
+    <div>
+      <p class="chapter">05 / {label}</p>
+      <h2 id="roadmap-h">{ms ? 'Hala tuju Kira' : 'Where Kira is headed.'}</h2>
+      <div class="sky" aria-hidden="true" data-depth>
+        <svg viewBox="0 0 460 284" fill="none">
+          <circle cx="363" cy="83" r="57" fill="#ffca65"/>
+          <path d="M-8 134h155c-1-16-17-25-31-23-7-45-77-46-87-2-18-4-33 9-37 25m290 36h180c-4-22-19-33-40-30-19-56-89-39-95 5-12-3-38 1-45 25" fill="#fffaf1"/>
+          <path d="M0 195Q115 150 223 230T460 187V284H0" fill="#a4cdb7"/>
+          <path d="M0 250Q135 298 300 202Q410 151 460 205V284H0" fill="#529778"/>
+          <path d="M0 227Q75 194 197 246T460 228V284H0" fill="#175d49"/>
+          <path d="M15 176Q103 147 142 170T262 170T446 92" stroke="#35686c" stroke-width="2" stroke-dasharray="6 7"/>
+          <path d="M58 45q8-3 15 6 2-10 13-12m7 24q7-1 11 6 3-8 11-9" stroke="#153d32" stroke-linecap="round" stroke-width="3"/>
+        </svg>
+        <div class="balloon">
+          <svg viewBox="0 0 150 240">
+            <path d="M41 121 52 204H98L109 121M75 124v62" fill="none" stroke="#543622" stroke-width="3"/>
+            <path d="M53 144C33 119 4 106 4 70a71 68 0 0 1 142 0c0 36-29 49-49 74Z" fill="#ee692c"/>
+            <path d="M60 144C57 122 31 95 31 69Q31 5 75 2q44 3 44 67c0 26-26 53-29 75Z" fill="#ffedc3"/>
+            <ellipse cx="75" cy="74" rx="16" ry="72" fill="#f68241"/>
+            <rect x="49" y="138" width="52" height="9" rx="4" fill="#b44f22"/>
+          </svg>
+          <div data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="choices" role="group" aria-label={label}>
+        {stages.map(({ id, label }, i) => <button type="button" data-phase={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`plan-${id}`}>{label}</button>)}
+      </div>
+      <div aria-live="polite">
+        {stages.map(({ id, items }, i) => (
+          <div id={`plan-${id}`} data-stage={id} hidden={i !== 0}>
+            {items.map(([title, body]) => <div><h3>{title}</h3><p>{body}</p></div>)}
+            {id === 'later' && <a href="https://www.bnm.gov.my/en/news/policy-document-on-open-finance/">{ms ? 'Dasar Kewangan Terbuka Bank Negara Malaysia' : 'Bank Negara Malaysia’s Open Finance policy'}</a>}
+          </div>
+        ))}
+      </div>
+      <small>{ms ? 'Rancangan ini boleh berubah. Tarikh pelancaran belum ditetapkan.' : 'Plans can change. We haven’t set release dates yet.'}</small>
+    </div>
+  </div>
+</section>
