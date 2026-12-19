@@ -1,21 +1,8 @@
 ---
-import '../styles/legal.css';
-import Base from '../layouts/Base.astro';
-import LangSwitch from '../components/LangSwitch.astro';
-import WebsiteDataNotice from '../components/WebsiteDataNotice.astro';
-import { Content } from '../legal/privacy.md';
+import Reader from '../layouts/Reader.astro';
+import { Content, getHeadings } from '../legal/privacy.md';
 ---
 
-<Base alternate="/ms/privacy" title="Privacy policy | Kira Kira" description="How the Kira Kira app handles your data, and what this website records.">
-  <main class="legal">
-    <div class="legal-head">
-      <a class="legal-brand" href="/"><img src="/kira-logo.png" alt="" width="36" height="36" /><span>Kira Kira</span></a>
-      <LangSwitch lang="en" alternate="/ms/privacy" />
-    </div>
-    <p class="legal-pointer">This page has two parts: the Kira app policy, and a separate section about this website: <a href="#this-website">This website</a>.</p>
-    <article class="legal-body">
-      <Content />
-    </article>
-    <WebsiteDataNotice lang="en" />
-  </main>
-</Base>
+<Reader alternate="/ms/privacy" title="Privacy policy | Kira Kira" description="How the Kira Kira app handles your data, and what this website records." headings={getHeadings()}>
+  <Content />
+</Reader>

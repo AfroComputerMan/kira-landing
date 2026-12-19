@@ -1,0 +1,51 @@
+---
+import '../styles/legal.css';
+import type { MarkdownHeading } from 'astro';
+import LangSwitch from '../components/LangSwitch.astro';
+import WebsiteDataNotice from '../components/WebsiteDataNotice.astro';
+import mascot from '../components/kira.svg?url';
+import type { Lang } from '../lib/i18n';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  headings: MarkdownHeading[];
+  lang?: Lang;
+  alternate?: string;
+}
+const { title, description, headings, lang = 'en', alternate } = Astro.props;
+const malay = lang === 'ms';
+const links = headings.filter(h => h.depth === 2);
+const label = malay ? 'Kandungan' : 'On this page';
+---
+<Base title={title} description={description} lang={lang} alternate={alternate}>
+  <header class="legal-head">
+    <a class="legal-brand" href={malay ? '/ms' : '/'}><img src={mascot} alt="" width="50" height="50"/>Kira Kira</a>
+    {alternate && <LangSwitch lang={lang} alternate={alternate}/>}
+  </header>
+  <main class="reader">
+    <nav class="contents" aria-label={label}>
+      <strong>{label}</strong>
+      {links.map(h => <a href={`#${h.slug}`}>{h.text}</a>)}
+      {alternate && <a href="#this-website-title">{malay ? 'Laman web ini' : 'This website'}</a>}
+    </nav>
+    <article class="legal">
+      <slot />
+      {alternate && <WebsiteDataNotice lang={lang}/>}
+    </article>
+  </main>
+</Base>
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.contents a'));
+  const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))!);
+  function highlight() {
+    const index = sections.findLastIndex(section => section.getBoundingClientRect().top <= innerHeight * .3);
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  highlight();
+  window.addEventListener('scroll', highlight, { passive: true });
+</script>

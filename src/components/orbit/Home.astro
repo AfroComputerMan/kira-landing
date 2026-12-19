@@ -9,11 +9,8 @@ import KiraTemplate from '../KiraTemplate.astro';
 import Sprite from './Sprite.astro';
 import Hero from './Hero.astro';
 import Problem from './Problem.astro';
-import Phone from './Phone.astro';
 import Sorting from './Sorting.astro';
-import Intelligence from './Intelligence.astro';
 import Afford from './Afford.astro';
-import Today from './Today.astro';
 import Privacy from './Privacy.astro';
 import Faq from './Faq.astro';
 import Join from './Join.astro';
@@ -66,19 +63,16 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   <KiraTemplate />
   <div id="orbit">
     <Sprite />
-    <Hero lang={lang} alternate={alternate} />
+    <Dock lang={lang} alternate={alternate} />
+    <Hero lang={lang} />
     <main>
       <Problem lang={lang} />
-      <Phone lang={lang} />
       <Sorting lang={lang} />
-      <Intelligence lang={lang} />
       <Afford lang={lang} />
-      <Today lang={lang} />
       <Privacy lang={lang} />
       <Faq lang={lang} />
       <Join lang={lang} steps={steps} />
     </main>
-    <Dock lang={lang} />
   </div>
   <script>
     import '../../scripts/orbit.js';

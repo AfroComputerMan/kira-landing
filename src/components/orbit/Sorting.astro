@@ -2,64 +2,49 @@
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
-const c = HOME[lang].sorting;
-const appLang = lang === 'en' ? undefined : 'en';
+const { sorting: c, intelligence, today, tour, hero } = HOME[lang];
+const demos = [
+  ['sort', tour.spending, c.goesHeading, c.goesBody],
+  ['identify', tour.merchants, c.paidHeading, c.paidBody],
+  ['subs', tour.subs, c.subsHeading, [c.subsCommon, c.subsRest, c.subsEnd].join(' ')],
+  ['rule', tour.rules, intelligence.heading, intelligence.body],
+  ['spend', tour.budget, today.heading, today.budget],
+  ['save', tour.savings, 'Maybank Tabung', today.tabung],
+];
 ---
-
-<section class="sec2 w" id="sorting" aria-labelledby="sorting-h">
-  <div class="glo glo-p" style="--gx:68%;--gy:260px;--gs:620px" aria-hidden="true"></div>
+<section id="sorting" aria-labelledby="features-h">
   <div class="wrap">
-    <header class="head head-sort">
-      <h2 id="sorting-h">{c.heading}</h2>
-    </header>
-
-    <article class="beat" aria-labelledby="b1-h">
-      <div class="beat-t">
-        <h3 id="b1-h">{c.paidHeading}</h3>
-        <p>{c.paidBody}</p>
-        <p class="beat-s">{c.paidShare}</p>
+    <p class="chapter">02 / {hero.navSorting}</p>
+    <h2 id="features-h">{c.heading}</h2>
+    <div class="choices" role="group" aria-label={hero.navSorting}>
+      {demos.map(([id, label], i) => <button type="button" data-demo={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+    </div>
+    <div class="tour split" data-show="sort">
+      <div class="showroom" data-depth>
+        {demos.slice(0, -1).map(([id]) => <div class="sx" lang="en" data-scene={id} hidden={id !== 'sort'}></div>)}
       </div>
-      <div class="orb sr">
-        <div class="sort-kira" aria-hidden="true"><div class="kira-id" data-kira data-eyes="open" data-breathe style="--k:172px"></div></div>
-        <ul class="tiles" aria-hidden="true">
-          <li class="tile nf" style="--a:158deg;--lr:-5deg;--ft:6s"><img src="/img/merchants/zus-coffee.webp" alt="" width="84" height="84" loading="lazy"></li>
-          <li class="tile nf" style="--a:-24deg;--lr:-4deg;--ft:9s"><img src="/img/merchants/grab-rides.webp" alt="" width="84" height="84" loading="lazy"></li>
-        </ul>
-        <div class="sx" lang={appLang} data-scene="identify" data-drive="scrub" data-a="0.92" data-b="0.58"></div>
+      <div class="explain">
+        <div aria-live="polite">
+          {demos.map(([id, , heading, body], i) => (
+            <div data-copy={id} hidden={i !== 0}>
+              <small>0{i + 1} / 0{demos.length}</small>
+              <h3>{heading}</h3>
+              <p class="lead">{body}</p>
+              {id === 'spend' && <section id="today"><button type="button" id="pockets">{tour.savings}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button></section>}
+              {id === 'identify' && <details><summary>{tour.share}</summary>{c.paidShare}</details>}
+              {id === 'rule' && <section id="intelligence"><p>{intelligence.small}</p></section>}
+            </div>
+          ))}
+        </div>
+        <div class="controls">
+          <button type="button" class="round" id="prev" aria-label={lang === 'ms' ? 'Sebelum' : 'Previous'}><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" class="round" id="next" aria-label={lang === 'ms' ? 'Seterusnya' : 'Next'}><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" id="replay"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>{tour.replay}</button>
+        </div>
+        <input type="range" id="timeline" min="0" max="100" value="0" aria-label={tour.progress}/>
       </div>
-    </article>
-
-    <article class="beat beat-r" aria-labelledby="b2-h">
-      <div class="beat-t">
-        <h3 id="b2-h">{c.goesHeading}</h3>
-        <p>{c.goesBody}</p>
-      </div>
-      <div class="orb orb-bare sr">
-        <div class="sort-kira sort-kira-l" aria-hidden="true"><div class="kira-sort" data-kira data-eyes="open" data-breathe style="--k:172px"></div></div>
-        <div class="sx" lang={appLang} data-scene="sort" data-drive="scrub" data-a="0.92" data-b="0.58"></div>
-      </div>
-    </article>
-
-    <article class="beat-big" aria-labelledby="b3-h">
-      <div class="bb-kira" aria-hidden="true"><div class="kira-subs" data-kira data-eyes="open" data-breathe style="--k:230px"></div></div>
-      <h3 id="b3-h">{c.subsHeading}</h3>
-      <div class="bb-lines">
-        <p>{c.subsCommon}</p>
-        <p>{c.subsRest}</p>
-      </div>
-      <div class="orb orb-3 sr">
-        <ul class="tiles" aria-hidden="true">
-          <li class="tile nf" style="--a:162deg;--lr:-5deg;--ft:7s"><img src="/img/merchants/netflix.webp" alt="" width="84" height="84" loading="lazy"></li>
-          <li class="tile nf" style="--a:20deg;--lr:4deg;--ft:8s"><img src="/img/merchants/spotify.webp" alt="" width="84" height="84" loading="lazy"></li>
-        </ul>
-        <div class="sx" lang={appLang} data-scene="subs" data-drive="scrub" data-a="0.92" data-b="0.58"></div>
-      </div>
-      <p class="beat-end">{c.subsEnd}</p>
-    </article>
+    </div>
   </div>
 </section>

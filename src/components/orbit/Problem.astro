@@ -2,28 +2,40 @@
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
-interface Props {
-  lang: Lang;
-}
-
+interface Props { lang: Lang }
 const { lang } = Astro.props;
-const c = HOME[lang].problem;
-const appLang = lang === 'en' ? undefined : 'en';
+const { hero, problem, phone, tour } = HOME[lang];
+const rows = [
+  ['03', 'VISA POS ZUS COFFEE KLCC', 'zus-coffee', 'ZUS Coffee', tour.food, '12.90'],
+  ['05', 'SHPE MY 2938175 PJ', 'shopee', 'Shopee', tour.shop, '64.00'],
+  ['06', 'GRAB*A-8KQ2LM5WAGX', 'grab-rides', 'Grab', tour.travel, '14.00'],
+  ['08', 'NETFLIX.COM US358751', 'netflix', 'Netflix', tour.subs, '54.90'],
+];
 ---
-
-<section class="sec2" id="problem" aria-labelledby="problem-h">
-  <div class="glo glo-p" style="--gx:-200px;--gy:40px;--gs:640px" aria-hidden="true"></div>
-  <div class="glo glo-f" style="--gx:calc(100% - 380px);--gy:640px;--gs:640px" aria-hidden="true"></div>
-  <div class="wrap">
-    <header class="head head-prob">
-      <h2 id="problem-h">{c.heading}</h2>
-      <p class="big">{c.bigLead} <span class="hl-u">{c.bigAccent}</span></p>
-    </header>
-    <div class="msg">
-      <div class="msg-paper" lang={appLang}><div data-hsbc></div></div>
-      <div class="msg-kira" aria-hidden="true">
-        <div class="kira-sq" data-kira data-eyes="squint" style="--k:230px"></div>
-      </div>
+<section id="problem" aria-labelledby="problem-h">
+  <div class="wrap split">
+    <div>
+      <p class="chapter">01 / {tour.how}</p>
+      <h2 id="problem-h">{problem.heading}</h2>
+      <p class="lead">{problem.bigLead} {problem.bigAccent} {phone.scan}</p>
+      <button class="cta" id="scan" aria-controls="phone" type="button" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>
+        <span>{hero.navPhone}</span><span>{tour.original}</span>
+      </button>
+      <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>{phone.storage}</p>
     </div>
+    <section id="phone" data-depth aria-label={tour.sample} aria-live="polite">
+      <div class="receipt">
+        <h3>{tour.sample}<small>11 / 2026</small></h3>
+        {rows.map(([day, raw, icon, name, category, amount], i) => (
+          <div class="transaction" style={`--row:${i}`}>
+            <code>{day} NOV<br/>{raw}</code>
+            <span><img width="42" height="42" src={`/img/merchants/${icon}.webp`} alt="" /><b>{name}<small>{category}</small></b></span>
+            <strong>RM {amount}</strong>
+          </div>
+        ))}
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </section>
   </div>
 </section>

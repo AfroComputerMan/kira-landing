@@ -12,23 +12,28 @@ const copy = HOME[lang];
 const items = lang === 'ms' ? FAQ_MS : FAQ;
 ---
 
-<section class="sec2 w" id="faq" aria-labelledby="faq-h">
-  <div class="glo glo-p" style="--gx:calc(100% - 420px);--gy:60px;--gs:640px" aria-hidden="true"></div>
-  <div class="wrap faq">
-    <header class="head faq-head">
+<section id="faq" aria-labelledby="faq-h">
+  <div class="wrap split">
+    <header>
+      <p class="chapter">05 / {copy.hero.navFaq}</p>
       <h2 id="faq-h">{copy.faq.heading}</h2>
+      <label class="search">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="faq-search" type="search" placeholder={copy.tour.search} aria-label={copy.tour.search}/>
+      </label>
+      <p id="empty" role="status" hidden>{copy.tour.empty}</p>
     </header>
     <ul class="qas">
       {
         items.map((item, i) => (
-          <li class:list={['qa', 'fl', { open: i === 0 }]} style={`--r:0deg;--rs:${i * 2}%`}>
+          <li class:list={['qa', { open: i === 0 }]}>
             <h3>
               <button class="q" type="button" id={`faq-${item.id}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`faq-${item.id}-a`} data-faq={item.id}>
                 <span>{item.question}</span>
                 <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down" /></svg>
               </button>
             </h3>
-            <div class="qa-a" id={`faq-${item.id}-a`} role="region" aria-labelledby={`faq-${item.id}`}>
+            <div class="qa-a" inert={i !== 0} id={`faq-${item.id}-a`} role="region" aria-labelledby={`faq-${item.id}`}>
               <div>
                 <p>
                   {item.answer}

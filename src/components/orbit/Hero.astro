@@ -1,45 +1,17 @@
 ---
-import LangSwitch from '../LangSwitch.astro';
+import Landscape from './Landscape.astro';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
   lang: Lang;
-  alternate: string;
 }
 
-const { lang, alternate } = Astro.props;
+const { lang } = Astro.props;
 const c = HOME[lang].hero;
-const links = [
-  ['problem', c.navProblem],
-  ['sorting', c.navSorting],
-  ['afford', c.navAfford],
-  ['privacy', c.navPrivacy],
-  ['faq', c.navFaq],
-];
 ---
-
 <header class="hero" id="top">
-  <nav class="nav" id="nav" aria-label={c.navLabel}>
-    <a class="brand" href="#top"><img src="/kira-mascot.png" alt="" width="52" height="52">Kira Kira</a>
-    <div class="nav-links" id="links">
-      {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-    </div>
-    <div class="nav-end">
-      <button id="sound" class="round" type="button" aria-pressed="false" aria-label={c.sound} title={c.sound}>
-        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
-          <path class="muted" d="m16 10 5 5m0-5-5 5"/>
-          <path class="audible" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
-        </svg>
-      </button>
-      <LangSwitch lang={lang} alternate={alternate} />
-      <a class="cta" href="#join" data-cta="nav">{c.cta}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-      <button id="menu" class="round" aria-label={c.menu} aria-expanded="false" aria-controls="links" type="button">
-        <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg>
-      </button>
-    </div>
-  </nav>
+  <Landscape />
   <div class="intro">
     <div class="pitch">
       <p class="badge">
@@ -54,46 +26,46 @@ const links = [
       <h1>{c.headlineTop} <span>{c.headlineAccent}<svg viewBox="0 0 300 22" aria-hidden="true"><path fill="currentColor" d="M3 18Q115 -12 292 11Q306 15 292 16Q130 6 6 22Q-2 22 3 18"/></svg></span></h1>
       <p class="sub">{c.sub}</p>
       <div class="hero-cta">
-        <a class="cta cta-lg" href="#join" data-cta="hero">
+        <a class="cta" href="#join" data-cta="hero">
           <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm5-4a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Z"/><path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           {c.android}
         </a>
-        <a class="see" href="#problem">{c.navProblem}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+        <a class="see" href="#problem"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>{c.navProblem}</a>
       </div>
     </div>
-    <div class="playground">
-      <button id="preview" type="button" aria-pressed="false" aria-label={c.preview}>
-        <span class="turntable">
-          <img class="mascot" src="/img/kira-wallet.webp" alt="" width="1254" height="1254" fetchpriority="high" />
-          <span class="preview-phone"><img src="/img/app-home.webp" alt="" width="1020" height="4563" /></span>
-        </span>
-        <span class="hint" aria-hidden="true">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M4 9a9 5 0 1 1-1 5m1-9v4h4"/></svg>
-          <span>{c.preview}</span><span>{c.back}</span>
-        </span>
+    <div class="stage" data-depth>
+      <div class="sun"></div>
+      <svg class="trail" viewBox="0 0 600 580" fill="none" aria-hidden="true">
+        <path d="M5 350C-14 264 165 182 312 200S503 221 549 108C573 46 505 52 523 89S623 112 635 51" stroke="#b27035" stroke-width="2" stroke-dasharray="6 7" />
+        <path d="M65 143Q68 164 82 164Q68 166 65 185Q62 166 48 164Q62 164 65 143M529 254Q532 282 553 282Q532 286 529 311Q525 285 505 282Q526 282 529 254" fill="#f38b37"/>
+        <path d="M496 322l13-19m-2 28 25-8" stroke="#165840" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+      <button id="preview" type="button" aria-haspopup="dialog" aria-label={c.preview}>
+        <img src="/img/app-home.webp" alt="" width="1020" height="4563" fetchpriority="high"/>
+        <span class="zoom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
       </button>
-      <div class="treasure" aria-hidden="true">
-        {['near', 'high', 'low'].map(place => (
-          <span class={`coin ${place}`}>
-            <span class="metal">
-              {Array.from({ length: 24 }, (_, i) => <i style={`--angle:${i * 15}deg`}></i>)}
-              <b>RM</b><b>RM</b>
-            </span>
-          </span>
-        ))}
-        <svg class="sparkles" viewBox="0 0 600 540">
-          <defs><path id="star" d="M0-24Q3-3 19 0Q3 3 0 24Q-3 3-19 0Q-3-3 0-24"/></defs>
-          <use href="#star" transform="translate(138 90) rotate(12) scale(.75)"/>
-          <use href="#star" transform="translate(119 67) scale(.38)"/>
-          <use href="#star" transform="translate(565 230) rotate(9) scale(.83)"/>
-          <use href="#star" transform="translate(588 212) scale(.42)"/>
-          <use href="#star" transform="translate(50 378) rotate(-10) scale(.59)"/>
-        </svg>
+      <div class="purchase" aria-hidden="true">
+        <img src="/img/merchants/zus-coffee.webp" width="42" height="42" alt="" />
+        <span>ZUS Coffee<small>{HOME[lang].tour.food}</small></span><b>−RM 12.90</b>
       </div>
+      <div class="budget" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#dfede4" stroke-width="8"/><circle cx="24" cy="24" r="19" fill="none" stroke="#288b63" stroke-width="8" stroke-dasharray="82 120" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg>
+        <span>{HOME[lang].tour.monthly}<b>RM 680 {HOME[lang].tour.left}</b></span>
+      </div>
+      <div class="hero-kira" data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
+      {['high','low'].map(place => (
+        <span class={`coin ${place}`} aria-hidden="true">
+          <span class="metal">
+            {Array.from({ length: 24 }, (_, i) => <i style={`--angle:${i * 15}deg`}></i>)}
+            <b>RM</b><b>RM</b>
+          </span>
+        </span>
+      ))}
     </div>
   </div>
-  <a class="explore" href="#problem">
-    <svg class="ic" viewBox="0 0 24 30" aria-hidden="true"><rect x="4" y="2" width="16" height="25" rx="8"/><path d="M12 8v5"/></svg>
-    {c.scroll}
-  </a>
+  <a class="explore" href="#problem">{c.scroll}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+  <dialog aria-label={c.preview}>
+    <button class="round" type="button" aria-label={c.back}>×</button>
+    <img src="/img/app-home.webp" alt={c.preview} width="1020" height="4563"/>
+  </dialog>
 </header>

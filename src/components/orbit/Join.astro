@@ -11,11 +11,14 @@ const { lang, steps } = Astro.props;
 const c = HOME[lang].join;
 ---
 
-<section class="sec2 join" id="join" aria-labelledby="join-h">
-  <div class="join-glow" aria-hidden="true"></div>
-  <div class="wrap join-wrap">
-    <div class="join-card fl" style="--r:0deg;--rs:0%">
-      <img class="join-kira" src="/img/kira-peek.webp" alt="" loading="lazy" width="720" height="360" />
+<section id="join" aria-labelledby="join-h">
+  <div class="wrap split">
+    <div class="post" data-depth aria-hidden="true">
+      <div class="letter"></div>
+      <div data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
+      <div class="envelope"><svg class="ic"><use href="#i-mail"/></svg></div>
+    </div>
+    <div class="invite">
       <h2 id="join-h">{c.heading}</h2>
       <p>{c.body}</p>
       <form class="join-form" id="signup" method="post" action="/api/waitlist">

@@ -1,13 +1,11 @@
-.site-foot { width: min(1200px, calc(100% - 48px)); margin: 56px auto 56px; }
-.foot { width: 100%; padding: 48px 56px 36px; border-radius: 28px; background: var(--ink); color: #fff; font-family: var(--font-body); }
-.foot-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.foot-brand { display: flex; align-items: center; gap: 12px; font: 800 28px/34px var(--font-display); font-variation-settings: "opsz" 14; letter-spacing: -.5px; }
-.foot-brand img { width: 44px; height: 44px; border-radius: 12px; }
+.site-foot { background: #113f34; color: #fff8e9; }
+.foot { width: min(86%, 1170px); margin: auto; padding: 64px 0 40px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 800 32px/1 var(--font-display); }
 .foot-tag { margin: 12px 0 0; font: 400 16px/24px var(--font-body); }
-.foot-cta { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding-inline: 28px; border-radius: 999px; background: #fff; color: var(--ink); font: 600 16px/22px var(--font-body); text-decoration: none; white-space: nowrap; transition: background-color 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94), scale 200ms var(--ease-std); }
+.foot-cta { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding-inline: 28px; border-radius: 999px; background: #ffda7a; color: #113f34; font: 600 16px/22px var(--font-body); text-decoration: none; white-space: nowrap; transition: background-color 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94), scale 200ms var(--ease-std); }
 .foot-cta:active { scale: .98; transition-duration: 120ms; }
 .foot-rule { display: block; height: 1px; margin: 32px 0 24px; background: rgba(255, 255, 255, .2); }
-.foot-bot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.foot-top, .foot-bot { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0; padding: 0; list-style: none; }
 .foot-links a { color: #fff; text-decoration: none; font: 500 15px/20px var(--font-body); transition: color 120ms cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .foot-note { display: flex; flex-direction: column; gap: 2px; max-width: 520px; margin: 0; text-align: right; font: 400 13px/20px var(--font-body); }
@@ -17,8 +15,8 @@
   .foot-links a:hover { color: var(--orange-l); }
 }
 @media (max-width: 720px) {
-  .site-foot { width: calc(100% - 32px); margin-top: 36px; }
-  .foot { padding: 30px 22px 26px; }
+
+  .foot { padding: 40px 0; }
   .foot-top, .foot-bot { flex-direction: column; align-items: flex-start; }
   .foot-cta { width: 100%; }
   .foot-note { text-align: left; }
