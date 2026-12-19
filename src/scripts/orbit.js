@@ -9,73 +9,68 @@ scenes.build(document);
 Kira.mountAll(document);
 
 const hero = $('.hero');
-const main = $('.kira-main');
 const supportsST = CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-timeline: view()');
 root.classList.toggle('no-st', !supportsST);
 
-function watch(s, el, onChange) {
-  let visible = true;
-  const apply = () => {
-    const off = !visible || document.hidden;
-    el.classList.toggle('is-offscreen', off);
-    if (onChange) onChange(off);
-  };
-  const io = new IntersectionObserver((entries) => {
-    visible = entries[entries.length - 1].intersectionRatio >= 0.1;
-    apply();
-  }, { threshold: [0, 0.1] });
-  io.observe(el);
-  s.on(document, 'visibilitychange', apply);
-  s.add(() => { io.disconnect(); el.classList.remove('is-offscreen'); });
+const preview = $('#preview');
+const menu = $('#menu');
+preview.addEventListener('click', () => {
+  preview.setAttribute('aria-pressed', String(preview.getAttribute('aria-pressed') !== 'true'));
+});
+document.addEventListener('click', (event) => {
+  const open = menu.contains(event.target) && menu.getAttribute('aria-expanded') !== 'true';
+  menu.setAttribute('aria-expanded', String(open));
+  if (open) $('#links a').focus();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    menu.setAttribute('aria-expanded', 'false');
+    menu.focus();
+  }
+});
+
+const sound = $('#sound');
+let audio;
+function chime(frequency, delay = 0) {
+  const tone = audio.createOscillator();
+  const gain = audio.createGain();
+  const start = audio.currentTime + delay;
+  tone.frequency.value = frequency;
+  gain.gain.setValueAtTime(0, start);
+  gain.gain.linearRampToValueAtTime(.065, start + .012);
+  gain.gain.exponentialRampToValueAtTime(.0001, start + .32);
+  tone.connect(gain).connect(audio.destination);
+  tone.start(start);
+  tone.stop(start + .34);
 }
+sound.hidden = !window.AudioContext;
+root.addEventListener('click', (event) => {
+  const control = event.target.closest('button, a');
+  if (!control) return;
+  if (control === sound) {
+    audio ??= new AudioContext();
+    const enabled = sound.getAttribute('aria-pressed') !== 'true';
+    sound.setAttribute('aria-pressed', String(enabled));
+    if (enabled) audio.resume();
+  }
+  if (sound.getAttribute('aria-pressed') !== 'true') return;
+  if (control === preview || control === sound) {
+    chime(659);
+    chime(988, .08);
+  } else {
+    chime(control.matches('[aria-expanded=true], [data-af-preset], .pv-i') ? 784 : 523);
+  }
+});
 
-const lookAround = (s) => {
-  Kira.look(main, -5, 0, 200);
-  s.timeout(() => Kira.look(main, -2, 5, 200), 200);
-  s.timeout(() => Kira.look(main, 0, 0, 200), 400);
-};
-
-function resetHero() {
-  const k = main.__kira;
-  Kira.breathe(main, false);
-  Kira.eyes(main, 'open', 0);
-  Kira.look(main, 0, 0, 0);
-  Kira.tilt(main, 0, 0);
-  k.hop.getAnimations().forEach((a) => a.cancel());
-  if (k.burst) k.burst.replaceChildren();
-  hero.classList.remove('live');
-  hero.style.removeProperty('--hp');
-}
-
-function startHero(s) {
-  const k = main.__kira;
-  void hero.offsetWidth;
-  hero.classList.add('live');
-  s.add(() => hero.classList.remove('live'));
-
-  s.timeout(() => Kira.breathe(main, true), 1100);
-  const hopFrames = Kira.hopFrames(48, { total: 760 }).map((f) => (f.easing === Proto.EASE.fall ? { ...f, easing: 'cubic-bezier(0.32,0,0.67,0)' } : f));
-  s.timeout(() => s.anim(Proto.animate(k.hop, hopFrames, { duration: 760 })), 1300);
-  s.timeout(() => Kira.burst(main, { scale: 2, cy: 'calc(33.1% - 32px)' }), 1540);
-  s.add(Kira.startBlink(main, { first: 2600 }));
-
-  const sine = Proto.EASE.sine;
-  const tilt = Proto.animate(k.tilt, [
-    { transform: 'rotate(0deg)', easing: sine },
-    { transform: 'rotate(-6deg)', offset: 0.25, easing: sine },
-    { transform: 'rotate(0deg)', offset: 0.5, easing: sine },
-    { transform: 'rotate(6deg)', offset: 0.75, easing: sine },
-    { transform: 'rotate(0deg)' },
-  ], { duration: 12000, delay: 2100, iterations: Infinity });
-  s.anim(tilt);
-
-  s.timeout(() => {
-    lookAround(s);
-    s.interval(() => { if (!hero.classList.contains('is-offscreen') && !hero.dataset.hover) lookAround(s); }, 10000);
-  }, 5000);
-
-  watch(s, hero, (off) => { if (off) tilt.pause(); else tilt.play(); });
-
+function startMotion(s) {
+  $$('.step button').forEach(button => {
+    s.on(button, 'click', () => {
+      const track = button.closest('[data-pin]');
+      const pin = track.firstElementChild;
+      const top = track.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(pin).top);
+      window.scrollTo({ top: top + (track.offsetHeight - pin.offsetHeight) * Number(button.dataset.progress) });
+    });
+  });
   s.onScroll((y) => {
     const span = Math.max(420, hero.offsetHeight * 0.85);
     hero.style.setProperty('--hp', Math.min(1, Math.max(0, y / span)).toFixed(4));
@@ -178,69 +173,15 @@ function startSubs(s) {
   });
 }
 
-const pvTrack = $('[data-pv-pin]');
-const pvPin = $('.pv-pin', pvTrack);
-const pv = $('.pv', pvTrack);
-const pvStage = $('.pv-stage-col', pvTrack);
-const pvRing = $('.pv-ring', pvTrack);
-const pvItems = $$('.pv-i', pvTrack);
-const pvDots = $$('.pv-dot-pip', pvTrack);
-function resetPv() {
-  pv.classList.remove('is-done');
-  pvRing.classList.remove('is-pick');
-  pvItems.forEach((el) => el.classList.remove('on'));
-  pvStage.setAttribute('data-i', '0');
-  pvRing.setAttribute('data-i', '0');
-  pvRing.style.setProperty('--i', 0);
-  pvTrack.style.removeProperty('--p');
+const pvRing = $('.pv-ring');
+const pvItems = $$('.pv-i');
+function selectPrivacy(index) {
+  pvRing.dataset.i = index;
+  pvRing.style.setProperty('--i', index);
+  pvItems.forEach((item, i) => item.setAttribute('aria-pressed', String(i === index)));
 }
-function startPv(s) {
-  let picked = -1;
-  let done = false;
-  const setActive = (idx, pick) => {
-    pvStage.setAttribute('data-i', String(idx));
-    pvRing.setAttribute('data-i', String(idx));
-    pvRing.style.setProperty('--i', idx);
-    pvRing.classList.toggle('is-pick', Boolean(pick));
-    pvItems.forEach((el, i) => el.classList.toggle('on', i === idx));
-  };
-  const metrics = () => {
-    const r = pvTrack.getBoundingClientRect();
-    const top = parseFloat(getComputedStyle(pvPin).top) || 0;
-    return { r, top, run: r.height - pvPin.offsetHeight };
-  };
-  const scrollToIdx = (i) => {
-    const { r, top, run } = metrics();
-    if (run <= 0) return;
-    const targetP = 0.06 + (i / 4) * 0.68;
-    window.scrollTo({ top: window.scrollY + r.top - top + targetP * run, behavior: 'smooth' });
-  };
-  const update = () => {
-    const { r, top, run } = metrics();
-    const p = Math.min(1, Math.max(0, run > 0 ? (top - r.top) / run : 0));
-    pvTrack.style.setProperty('--p', p.toFixed(4));
-    done = p >= 0.84;
-    pv.classList.toggle('is-done', done);
-    if (!done) picked = -1;
-    if (picked < 0) {
-      const pr = Math.min(1, Math.max(0, (p - 0.06) / 0.68));
-      setActive(Math.min(4, Math.round(pr * 4)), false);
-    }
-  };
-  pvItems.forEach((el, i) => {
-    s.on(el, 'pointerenter', (e) => { if (done && e.pointerType === 'mouse') { picked = i; setActive(i, true); } });
-    s.on(el, 'pointerleave', (e) => { if (done && e.pointerType === 'mouse') { picked = -1; setActive(4, false); } });
-    s.on(el, 'click', () => { if (done) { picked = i; setActive(i, true); } });
-  });
-  $$('.pv-node', pvRing).forEach((n, i) => {
-    s.on(n, 'click', () => { if (done) { picked = i; setActive(i, true); } else scrollToIdx(i); });
-  });
-  pvDots.forEach((d, i) => {
-    s.on(d, 'click', () => scrollToIdx(i));
-  });
-  s.onScroll(update);
-  update();
-}
+pvItems.forEach((item, i) => item.addEventListener('click', () => selectPrivacy(i)));
+$$('.pv-node').forEach((node, i) => node.addEventListener('click', () => pvItems[i].click()));
 
 const calc = $('#calc');
 const askKira = $('.kira-ask');
@@ -272,23 +213,6 @@ calc.addEventListener('input', reactCalc);
 calc.addEventListener('change', reactCalc);
 calc.addEventListener('click', (e) => { if (e.target.closest('[data-af-preset]')) reactCalc(); });
 
-const joinKira = $('.join-kira');
-function resetJoin() {
-  Kira.eyes(joinKira, Proto.rm ? 'wink-left' : 'open', 0);
-}
-function startJoin(s) {
-  s.io($('.join-card'), () => {
-    s.timeout(() => {
-      s.anim(Kira.hop(joinKira, { height: 36 }));
-      Kira.burst(joinKira, { scale: 1.6, cy: 'calc(33.1% - 24px)' });
-    }, 300);
-    s.timeout(() => Kira.eyes(joinKira, 'wink-left', 120), 1100);
-    s.timeout(() => Kira.eyes(joinKira, 'open', 120), 1100 + 1800);
-  }, { threshold: 0.3 });
-  s.add(Kira.startBlink(joinKira, { first: 3500 }));
-  watch(s, $('.join-kira-w'));
-}
-
 const reveals = $$('.fl, .sr');
 function resetReveals() {
   reveals.forEach((e) => e.classList.remove('pre', 'in'));
@@ -304,7 +228,7 @@ const dockGate = $('.hero-cta') || $('#nav');
 function startDock(s) {
   if (!dock || !dockGate) return;
   const links = $$('[data-dock-link]', dock);
-  const map = { privacy: 'privacy', problem: 'problem', phone: 'phone', sorting: 'sorting', intelligence: 'sorting', afford: 'afford', today: 'afford', faq: 'faq' };
+  const map = { problem: 'problem', phone: 'phone', sorting: 'sorting', intelligence: 'sorting', afford: 'afford', today: 'afford', privacy: 'privacy', faq: 'faq', join: '' };
   const secs = Object.keys(map).map((id) => [document.getElementById(id), map[id]]).filter((p) => p[0]);
   let active = '', shown = false;
   dock.inert = true;
@@ -315,6 +239,7 @@ function startDock(s) {
     dock.classList.toggle('is-on', on);
     dock.setAttribute('aria-hidden', on ? 'false' : 'true');
     dock.inert = !on;
+    sound.classList.toggle('floating', on);
   };
   s.onScroll(() => {
     setShow(dockGate.getBoundingClientRect().bottom < 0);
@@ -345,13 +270,13 @@ function startDock(s) {
 function startDepth(s) {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const items = [
-    [hero, main],
+    [hero, null],
     [$('.msg'), msgKira],
     [$('.p3-scene'), null],
     [$('.intel-stage'), ruleKira],
     [$('.calc-stage'), askKira],
     [pvRing, null],
-    [$('.join-wrap'), joinKira],
+    [$('.join-wrap'), null],
   ]
     .concat($$('.orb').map((el) => [el, $('.kira-subs, .kira-id, .kira-sort', el)]))
     .filter((p) => p[0])
@@ -392,12 +317,10 @@ function startDepth(s) {
       if (!r.width || !r.height) return;
       it.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width - 0.5) * 2));
       it.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height - 0.5) * 2));
-      if (it.el === hero) hero.dataset.hover = '1';
       wake();
     }, { passive: true });
     s.on(it.el, 'pointerleave', () => {
       it.tx = 0; it.ty = 0;
-      if (it.el === hero) delete hero.dataset.hover;
       wake();
     });
   });
@@ -409,17 +332,13 @@ function startDepth(s) {
       it.el.style.removeProperty('--my');
       it.el.style.removeProperty('--mag');
     });
-    delete hero.dataset.hover;
   });
 }
 
-resetHero();
 resetMsg();
 resetSubs();
-resetPv();
 Kira.tilt(askKira, 0, 0);
 resetReveals();
-resetJoin();
 
 Proto.ready.then(() => {
   const s = Proto.scope();
@@ -427,14 +346,12 @@ Proto.ready.then(() => {
   asks(root, s);
   startDock(s);
   if (Proto.rm) return;
-  startHero(s);
+  startMotion(s);
   startMsg(s);
   startSort(s);
   startRule(s);
   startSubs(s);
-  startPv(s);
-  startJoin(s);
   startDepth(s);
-  s.pauseWhenOffscreen($$('.nf, .hl, [data-breathe]'));
+  s.pauseWhenOffscreen($$('.hero, .pv-ring, .nf, .hl, [data-breathe]'));
   if (!supportsST) startFallbackReveals(s);
 });

@@ -2,6 +2,7 @@
 import '../../styles/kira.css';
 import '../../styles/scenes.css';
 import '../../styles/orbit.css';
+import '../../styles/hero.css';
 import { TESTERS_GROUP } from 'astro:env/server';
 import Base from '../../layouts/Base.astro';
 import KiraTemplate from '../KiraTemplate.astro';
@@ -67,13 +68,13 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <Sprite />
     <Hero lang={lang} alternate={alternate} />
     <main>
-      <Privacy lang={lang} />
       <Problem lang={lang} />
       <Phone lang={lang} />
       <Sorting lang={lang} />
       <Intelligence lang={lang} />
       <Afford lang={lang} />
       <Today lang={lang} />
+      <Privacy lang={lang} />
       <Faq lang={lang} />
       <Join lang={lang} steps={steps} />
     </main>

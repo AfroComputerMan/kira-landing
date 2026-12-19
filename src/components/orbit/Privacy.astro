@@ -9,7 +9,6 @@ interface Props {
 const { lang } = Astro.props;
 const copy = HOME[lang];
 const c = copy.privacy;
-const [stay, passwords, sell, model, leaves] = c.items;
 const icons = [
   ['smartphone', 'ic-f'],
   ['shield-check', 'ic-b'],
@@ -17,7 +16,6 @@ const icons = [
   ['cloud-off', 'ic-f'],
   ['eye', 'ic-b'],
 ] as const;
-const list = [stay, passwords, sell, model, leaves];
 ---
 
 <section class="sec2 w pvs" id="privacy" aria-labelledby="privacy-h">
@@ -26,83 +24,56 @@ const list = [stay, passwords, sell, model, leaves];
     <header class="head">
       <h2 id="privacy-h">{c.heading}</h2>
     </header>
-    <div class="pv-track" data-pv-pin>
-      <div class="pv-pin">
-        <div class="pv">
-          <div class="pv-stage-col" data-i="0">
-            <div class="pv-ring" data-i="0" aria-hidden="true">
-              <div class="pv-plane">
-                <span class="pv-orbit"></span>
-                <span class="pv-arm"></span>
-                <div class="pv-core">
-                  <div class="pv-scr">
-                    <span class="pv-island"></span>
-                    <span class="pv-logo"><img src="/kira-logo.png" alt="" width="28" height="28" /></span>
-                    <div class="pv-stage">
-                      <div class="pv-viz" data-v="0">
-                        <span class="pv-doc"><svg class="ic"><use href="#i-file-text"/></svg></span>
-                        <span class="pv-vault"><svg class="ic"><use href="#i-lock"/></svg></span>
-                      </div>
-                      <div class="pv-viz" data-v="1">
-                        <span class="pv-pwd">••••••</span>
-                        <span class="pv-shd"><svg class="ic"><use href="#i-shield-check"/></svg></span>
-                      </div>
-                      <div class="pv-viz" data-v="2">
-                        <span class="pv-ring-p"></span>
-                        <span class="pv-lck"><svg class="ic"><use href="#i-lock"/></svg></span>
-                      </div>
-                      <div class="pv-viz" data-v="3">
-                        <span class="pv-ml"><i></i><i></i><i></i><i></i></span>
-                        <span class="pv-off"><svg class="ic"><use href="#i-cloud-off"/></svg></span>
-                      </div>
-                      <div class="pv-viz" data-v="4">
-                        <span class="pv-scan-bar"><i></i></span>
-                        <span class="pv-eye-v"><svg class="ic"><use href="#i-eye"/></svg></span>
-                      </div>
-                    </div>
-                  </div>
+    <div class="pv">
+      <div class="pv-ring" data-i="0" aria-hidden="true">
+        <div class="pv-plane">
+          <span class="pv-orbit"></span>
+          <span class="pv-arm"></span>
+          <div class="pv-core">
+            <div class="pv-scr">
+              <span class="pv-island"></span>
+              <span class="pv-logo"><img src="/kira-logo.png" alt="" width="28" height="28" /></span>
+              <div class="pv-stage">
+                <div class="pv-viz" data-v="0">
+                  <span class="pv-doc"><svg class="ic"><use href="#i-file-text"/></svg></span>
+                  <span class="pv-vault"><svg class="ic"><use href="#i-lock"/></svg></span>
                 </div>
-                {
-                  icons.map(([icon], i) => (
-                    <span class="pv-node" data-n={i} style={`--a:${i * 72}deg`}>
-                      <span class="pv-dot"><svg class="ic" aria-hidden="true"><use href={`#i-${icon}`}/></svg></span>
-                    </span>
-                  ))
-                }
-              </div>
-            </div>
-            <div class="pv-cap" aria-hidden="true">
-              <div class="pv-caps">
-                {
-                  list.map((item, i) => (
-                    <div class="pv-cap-i" data-c={i}>
-                      <span class="pv-cap-t">{item.title}</span>
-                      <span class="pv-cap-b">{item.body}</span>
-                    </div>
-                  ))
-                }
-              </div>
-              <div class="pv-dots">
-                {
-                  list.map((_, i) => (
-                    <span class="pv-dot-pip" data-d={i}></span>
-                  ))
-                }
+                <div class="pv-viz" data-v="1">
+                  <span class="pv-pwd">••••••</span>
+                  <span class="pv-shd"><svg class="ic"><use href="#i-shield-check"/></svg></span>
+                </div>
+                <div class="pv-viz" data-v="2">
+                  <span class="pv-ring-p"></span>
+                  <span class="pv-lck"><svg class="ic"><use href="#i-lock"/></svg></span>
+                </div>
+                <div class="pv-viz" data-v="3">
+                  <span class="pv-ml"><i></i><i></i><i></i><i></i></span>
+                  <span class="pv-off"><svg class="ic"><use href="#i-cloud-off"/></svg></span>
+                </div>
+                <div class="pv-viz" data-v="4">
+                  <span class="pv-scan-bar"><i></i></span>
+                  <span class="pv-eye-v"><svg class="ic"><use href="#i-eye"/></svg></span>
+                </div>
               </div>
             </div>
           </div>
-          <ol class="pv-list">
-            {
-              list.map((item, i) => (
-                <li class="pv-i" data-pvi={i} style={`--st:${(i * 0.024).toFixed(3)}`}>
-                  <span class={`pv-ic ${icons[i][1]}`}><svg class="ic" aria-hidden="true"><use href={`#i-${icons[i][0]}`}/></svg></span>
-                  <h3>{item.title}</h3>
-                  <p>{item.body}</p>
-                </li>
-              ))
-            }
-          </ol>
+          {
+            icons.map(([icon], i) => (
+              <span class="pv-node" data-n={i} style={`--a:${i * 72}deg`}>
+                <span class="pv-dot"><svg class="ic" aria-hidden="true"><use href={`#i-${icon}`}/></svg></span>
+              </span>
+            ))
+          }
         </div>
+      </div>
+      <div class="pv-list">
+        {c.items.map((item, i) => (
+          <button type="button" class="pv-i" aria-pressed={i === 0 ? 'true' : 'false'}>
+            <span class={`pv-ic ${icons[i][1]}`}><svg class="ic" aria-hidden="true"><use href={`#i-${icons[i][0]}`}/></svg></span>
+            <strong>{item.title}</strong>{' '}
+            <span>{item.body}</span>
+          </button>
+        ))}
       </div>
     </div>
     <p class="pv-more"><a class="policy-link" href={copy.policyHref}>{copy.policyLink}</a></p>

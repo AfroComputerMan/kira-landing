@@ -9,13 +9,13 @@ interface Props {
 const { lang } = Astro.props;
 const c = HOME[lang].hero;
 const leftLinks = [
-  ['privacy', c.navPrivacy, 'shield-check'],
   ['problem', c.navProblem, 'file-text'],
   ['phone', c.navPhone, 'smartphone'],
+  ['sorting', c.navSorting, 'layers'],
 ] as const;
 const rightLinks = [
-  ['sorting', c.navSorting, 'layers'],
   ['afford', c.navAfford, 'piggy-bank'],
+  ['privacy', c.navPrivacy, 'shield-check'],
   ['faq', c.navFaq, 'help-circle'],
 ] as const;
 ---

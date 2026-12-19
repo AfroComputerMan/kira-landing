@@ -15,9 +15,7 @@ const appLang = lang === 'en' ? undefined : 'en';
   <div class="p3">
     <div class="wrap">
       <header class="p3-head">
-        <div class="p3-ht">
-          <h2 id="phone-h">{c.heading}</h2>
-        </div>
+        <h2 id="phone-h">{c.heading}</h2>
       </header>
       <div class="ocr">
         <h3 class="ocr-h">{c.ocrHeading}</h3>
@@ -26,7 +24,12 @@ const appLang = lang === 'en' ? undefined : 'en';
       <div class="p3-track" data-pin>
         <div class="p3-pin">
           <ol class="steps">
-            {c.steps.map((step, i) => <li class="step"><span class="step-n">{i + 1}</span><p>{step}</p></li>)}
+            {c.steps.map((step, i) => (
+              <li class="step">
+                <span class="step-n" aria-hidden="true">{i + 1}</span><p>{step}</p>
+                <button type="button" aria-label={step} data-progress={[0.13, 0.45, 0.95][i]}></button>
+              </li>
+            ))}
           </ol>
           <div class="p3-scene">
             <div class="p3-ring p3-ring-w" aria-hidden="true"></div>
