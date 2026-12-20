@@ -1,0 +1,39 @@
+<g id="banana" fill="currentColor">
+  <path d="M0 0Q-3-63 46-93Q58-102 76-101Q73-90 67-80L46-72L63-74Q57-62 53-58L31-51L49-52Q34-30 14-29L8-30Q4-16 3 0Z"/>
+  <path d="M5-26Q14-74 76-101Q43-95 30-80L34-67L24-74Q11-61 8-46L11-39L6-41Z" fill="#fff6bd" opacity=".25"/>
+</g>
+<g id="fern" fill="currentColor">
+  <path d="M0 0Q20-77 112-90Q21-72 4 0"/>
+  {[0,1,2,3,4,5].map(i => (
+    <g transform={`translate(${9+i*11+i*i*1.5} ${-22-i*21+i*i*1.7}) rotate(${i*8}) scale(${1-i*.11})`}>
+      <path d="M0 0Q-17-19 0-45Q8-29 0 0M0 0Q10-20 48-11Q29 3 0 0"/>
+    </g>
+  ))}
+</g>
+<g id="hibiscus">
+  {[0,72,144,216,288].map(a => (
+    <g transform={`rotate(${a})`}>
+      <path d="M0 2C-20-2-23-25-12-26Q-2-36 9-28C23-29 19 1 0 2" fill="currentColor"/>
+      <path d="M0 1Q-11-5-8-21Q-4-11 0-10L5-19L3-5Z" fill="#b63325" opacity=".45"/>
+    </g>
+  ))}
+  <circle r="7" fill="#b63227"/>
+  <path d="M0 1Q13-7 24-25" stroke="#ffbe47" stroke-width="3" fill="none"/>
+  <path d="M19-24l3-2m0 7l5-3m-5-7l3-1" stroke="#ffe697" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="thicket">
+  <use href="#banana" color="#337f58" transform="rotate(-60) scale(1.35)"/>
+  <use href="#banana" color="#66b570" transform="rotate(-21) scale(.88)"/>
+  <use href="#fern" color="#20735e" transform="rotate(7)"/>
+  <use href="#banana" color="#15594a" transform="rotate(25) scale(.76)"/>
+  <use href="#banana" color="#93bf54" transform="scale(-.64 .64) rotate(15)"/>
+  <use href="#hibiscus" color="#ff6846" x="10" y="-45"/>
+  <use href="#hibiscus" color="#ff9c3c" transform="translate(52 -25) scale(.6)"/>
+</g>
+<g id="swift" fill="currentColor"><path d="M-29-12Q-8-12 0-2Q10-17 31-17Q10-10 1 6Q-10-7-29-12"/></g>
+<g id="butterfly">
+  <path d="M0 0Q-40-10-31-34Q-6-34 0-6Q7-34 31-34Q41-13 0 0" fill="#183d39"/>
+  <path d="M-4-5Q-27-9-27-28Q-12-27-4-5M4-5Q27-9 27-28Q12-27 4-5" fill="#ff9743"/>
+  <path d="M0-5C-37-15-21 22-8 9L0 0Q12 21 21 7Q28-9 0-5" fill="#ffbe3e"/>
+  <path d="M0 5V-9M0-7L-5-14M0-7L5-14" stroke="#113f34" stroke-width="3" stroke-linecap="round"/>
+</g>

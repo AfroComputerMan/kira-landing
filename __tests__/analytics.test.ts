@@ -7,10 +7,13 @@ import { FAQ } from '../src/lib/faq.ts';
 const orbit = new URL('../src/components/orbit/', import.meta.url);
 const markup = readdirSync(orbit).map((file) => readFileSync(new URL(file, orbit), 'utf8')).join('\n');
 
-test('PostHog sets no cookies or storage and records nothing automatically', () => {
+test('PostHog only persists after consent and collects heatmaps without session replay', () => {
   const options = posthogOptions('https://eu.i.posthog.com');
   assert.equal(options.api_host, 'https://eu.i.posthog.com');
-  assert.equal(options.persistence, 'memory');
+  assert.equal(options.persistence, 'cookie');
+  assert.equal(options.capture_heatmaps, true);
+  assert.equal(options.opt_out_capturing_by_default, true);
+  assert.equal(options.opt_out_persistence_by_default, true);
   assert.equal(options.respect_dnt, true);
   assert.equal(options.person_profiles, 'never');
   assert.equal(options.autocapture, false);
@@ -59,7 +62,7 @@ test('Do Not Track and Global Privacy Control both refuse tracking', () => {
   assert.equal(trackingRefused({ globalPrivacyControl: true }), true);
 });
 
-test('no signal, or an explicit 0, leaves tracking on', () => {
+test('no signal, or an explicit 0, allows a consent choice', () => {
   assert.equal(trackingRefused({}), false);
   assert.equal(trackingRefused({ doNotTrack: null }), false);
   assert.equal(trackingRefused({ doNotTrack: '0', globalPrivacyControl: false }), false);

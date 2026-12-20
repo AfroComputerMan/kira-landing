@@ -20,7 +20,7 @@ Astro, static pages, one Vercel function (`/api/waitlist`). Designs live in `AI 
 
 ## Languages
 
-English lives at the existing paths and Bahasa Melayu under `/ms` (`/` ↔ `/ms`, `/privacy` ↔ `/ms/privacy`); section ids are the same in both, so `/#faq` maps to `/ms#faq`. URLs have no trailing slash (`trailingSlash: 'never'`; Vercel 308s `/ms/` to `/ms`), and each page's `<head>` carries its canonical URL and `hreflang` links to its counterpart. Each page with a counterpart has an EN/BM switcher (`src/components/LangSwitch.astro`). An English page with a BM counterpart redirects to it once, from a script in `<head>` (`src/layouts/Base.astro`), only when the visitor arrived from outside the site (empty or cross-origin referrer) and the first of Malay or English in `navigator.languages` is Malay (`prefersMalay` in `src/lib/i18n.ts`). The switcher is a same-origin navigation, so choosing English on a BM page never bounces back, and BM pages never redirect. Nothing is stored: no cookies, no local or session storage. The app itself is English only, so the phone screens, scene animations and hero notification chips stay English in both languages. `/notices` is English only and has no switcher.
+English lives at the existing paths and Bahasa Melayu under `/ms` (`/` ↔ `/ms`, `/privacy` ↔ `/ms/privacy`); section ids are the same in both, so `/#faq` maps to `/ms#faq`. URLs have no trailing slash (`trailingSlash: 'never'`; Vercel 308s `/ms/` to `/ms`), and each page's `<head>` carries its canonical URL and `hreflang` links to its counterpart. Each page with a counterpart has an EN/BM switcher (`src/components/LangSwitch.astro`). An English page with a BM counterpart redirects to it once, from a script in `<head>` (`src/layouts/Base.astro`), only when the visitor arrived from outside the site (empty or cross-origin referrer) and the first of Malay or English in `navigator.languages` is Malay (`prefersMalay` in `src/lib/i18n.ts`). The switcher is a same-origin navigation, so choosing English on a BM page never bounces back, and BM pages never redirect. The language switcher stores no preference. The app itself is English only, so the phone screens, scene animations and hero notification chips stay English in both languages. `/notices` is English only and has no switcher.
 
 ```bash
 nvm use            # Node from .nvmrc
@@ -60,13 +60,15 @@ One-time setup in Google:
 
 ## Analytics
 
-PostHog, configured in `src/lib/analytics.ts` so it sets no cookies and uses no local or session storage (`persistence: 'memory'`, so every page load is a new anonymous visitor). No autocapture, no session recording, no surveys, no feature-flag requests, inputs and text masked, and nothing is initialised when the browser sends Do Not Track or Global Privacy Control. There is no cookie banner because there is nothing to consent to; keep it that way when adding events. The site shares the app's PostHog project: the app never sends `$pageview`, so Web analytics shows only the site.
+PostHog loads only after consent. The footer reopens cookie settings. The `kira_analytics` cookie remembers either choice for 180 days. Do Not Track or Global Privacy Control keeps analytics off. With consent, PostHog uses a first-party cookie and session storage for page views, click and pointer heatmaps and the events below. Form values, session replay, autocapture and surveys stay off. The site shares the app's PostHog project: the app never sends `$pageview`, so Web analytics shows only the site.
 
 | Event | Properties |
 |---|---|
 | `$pageview` | PostHog's own |
 | `cta_clicked` | `placement`: `nav`, `hero`, `footer` (any element with `data-cta`) |
 | `calculator_used` | none: once per page load, on the first change; the amounts are never sent |
-| `section_reached` | `section`: `problem`, `phone`, `sorting`, `intelligence`, `afford`, `today`, `privacy`, `faq`, `join` |
+| `section_reached` | `section`: `privacy`, `problem`, `phone`, `sorting`, `intelligence`, `afford`, `today`, `roadmap`, `faq`, `join` |
 | `faq_opened` | `question`: the id in `src/lib/faq.ts` |
 | `waitlist_submitted` | none |
+
+To exercise consent and inspect intercepted heatmap payloads in the UI suite, set `PUBLIC_POSTHOG_KEY=phc_test` for both `npm run build` and `npm run test:ui`. Run both without the key to check the disabled state.
