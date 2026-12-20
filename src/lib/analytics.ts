@@ -12,16 +12,27 @@ export type EventName = (typeof EVENTS)[keyof typeof EVENTS];
 
 export const SECTIONS = ['privacy', 'problem', 'phone', 'sorting', 'intelligence', 'afford', 'today', 'roadmap', 'faq', 'join'] as const;
 
+export const CONSENT_COOKIE = 'kira_analytics';
+
 export function posthogOptions(apiHost: string): Partial<PostHogConfig> {
   return {
     api_host: apiHost,
-    persistence: 'memory',
+    persistence: 'cookie',
+    cookie_expiration: 180,
+    cross_subdomain_cookie: false,
+    consent_persistence_name: CONSENT_COOKIE,
+    opt_out_capturing_persistence_type: 'cookie',
+    opt_out_capturing_by_default: true,
+    opt_out_persistence_by_default: true,
+    request_batching: false,
+    disable_capture_url_hashes: true,
+    mask_personal_data_properties: true,
     respect_dnt: true,
     person_profiles: 'never',
     autocapture: false,
     capture_pageview: true,
     capture_pageleave: false,
-    capture_heatmaps: false,
+    capture_heatmaps: true,
     capture_dead_clicks: false,
     capture_performance: false,
     capture_exceptions: false,

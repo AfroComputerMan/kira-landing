@@ -7,6 +7,7 @@ import { TESTERS_GROUP } from 'astro:env/server';
 import Base from '../../layouts/Base.astro';
 import KiraTemplate from '../KiraTemplate.astro';
 import Sprite from './Sprite.astro';
+import Crossing from './Crossing.astro';
 import Hero from './Hero.astro';
 import Privacy from './Privacy.astro';
 import Problem from './Problem.astro';
@@ -68,12 +69,19 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <Hero lang={lang} />
     <main>
       <Privacy lang={lang} />
+      <Crossing scene="river" />
       <Problem lang={lang} />
+      <Crossing scene="terraces" />
       <Sorting lang={lang} />
+      <Crossing scene="garden" />
       <Afford lang={lang} />
+      <Crossing scene="peaks" />
       <Roadmap lang={lang} />
+      <Crossing scene="mist" />
       <Faq lang={lang} />
+      <Crossing scene="grove" />
       <Join lang={lang} steps={steps} />
+      <Crossing scene="dusk" />
     </main>
   </div>
   <script>

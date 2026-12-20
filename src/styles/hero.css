@@ -14,9 +14,11 @@
   --ink-2: #45564e;
   .hero { position: relative; isolation: isolate; overflow: clip; min-height: calc(100svh - var(--nav)); display: grid; --hp: 0; background: linear-gradient(#fff8e9, #fff3d6); }
   .land { position: absolute; bottom: -1px; width: 100%; height: 33%; z-index: -1; }
-  .far { translate: 0 calc(var(--hp)*35%); }
+  .far { translate: 0 calc(var(--hp)*11%); }
   .mid { translate: 0 calc(var(--hp)*18%); }
   .near { translate: 0 calc(var(--hp)*-7%); }
+  .breeze { transform-origin: center bottom; transform: skewX(calc(var(--hp)*-6deg)); }
+  .glide { translate: calc(var(--hp)*15%) calc(var(--hp)*-17%); }
   .nav { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; padding-inline: max(5%, (100% - 1380px)/2); z-index: 10; height: var(--nav); background: #fff8e9f5; backdrop-filter: blur(14px); }
   .progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--orange); scale: var(--progress,0) 1; transform-origin: left; }
   .nav-links [aria-current] { color: #af4216; }
@@ -46,7 +48,7 @@
   .hero-cta .cta { height: 58px; gap: 11px; padding-inline: 26px; box-shadow: 0 4px 0 #0c382c, 0 12px 24px #44371422; }
   .see { font-size: 16px; font-weight: 620; gap: 9px; height: 48px; }
   .see .ic { transition: translate var(--standard) var(--ease-emph); }
-  .explore { position: absolute; bottom: 2%; color: white; left: 50%; translate: -50%; gap: 7px; font-size: 13px; font-weight: 550; }
+  .explore { position: absolute; bottom: 2.8%; color: white; left: 50%; translate: -50%; gap: 7px; font-size: 13px; font-weight: 550; }
   .explore .ic { rotate: 90deg; height: 22px; stroke-width: 1.7; }
 
   .stage { position: relative; width: min(100%, 72svh); justify-self: center; aspect-ratio: 1.08; container-type: inline-size; perspective: 1100px; }
@@ -116,22 +118,22 @@
   @media (max-width: 1120px) {
     .nav-links { display: none; }
     #dock {
-      position: fixed; z-index: 11; bottom: max(12px, env(safe-area-inset-bottom)); inset-inline: 0; margin: auto;
+      position: fixed; z-index: 11; bottom: max(8px, env(safe-area-inset-bottom)); inset-inline: 0; margin: auto;
       display: grid; grid-template-columns: repeat(7, minmax(0,1fr)); align-items: end;
       width: min(490px, 96%); border-radius: 32px; padding: 5px 6px;
       background: #fffcf3fa; border: 1px solid #153d3226; box-shadow: 0 5px 22px #09271f36;
       transition: translate .35s var(--ease-emph), opacity .24s;
     }
-    #dock[inert] { visibility: hidden; opacity: 0; translate: 0 18px; }
+    #dock[inert], &:has(main input:focus:not([type=range])) #dock { visibility: hidden; opacity: 0; translate: 0 18px; }
     #dock a {
-      color: var(--ink); text-decoration: none; border-radius: 25px; display: flex; flex-direction: column;
-      align-items: center; gap: 4px; height: 50px; justify-content: end; padding-bottom: 6px;
+      color: var(--ink); text-decoration: none; border-radius: 16px; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; height: 44px; justify-content: end; padding-bottom: 5px;
       font: 620 clamp(9px,2.55vw,12px)/1 var(--font-body); transition: color .2s, background .2s;
     }
     #dock .ic { stroke-width: 1.85; }
     #dock .dock-home[aria-current] { color: var(--ink); background: transparent; }
     #dock [aria-current] { background: var(--forest); color: white; }
-    #dock .dock-home img { width: 50px; max-width: none; height: 50px; border-radius: 50%; background: #ffda7a; border: 3px solid #fffcf3; flex: none; }
+    #dock .dock-home img { width: 38px; max-width: none; height: 38px; border-radius: 50%; background: #ffda7a; border: 3px solid #fffcf3; flex: none; }
     #dock a:active { scale: .95; }
     .hero-cta { gap: 16px; }
     .hero-cta a { font-size: 14px; }
@@ -145,7 +147,9 @@
     h1 { font-size: min(8.9vw, 54px); margin: 16px 0 26px; }
     .sub { font-size: 16px; line-height: 1.45; max-width: 26em; }
     .hero-cta { justify-content: center; margin-top: 18px; }
-    .land { height: 17%; }
+    .land { height: max(120px, 17%); }
+    .glide { transform: translateX(673px); }
+    .skyline { transform: translate(405px, 254px) scale(1.25, .86); }
 
     .stage { width: min(94%, 46svh, 450px); }
     .explore { display: none; }
@@ -164,6 +168,7 @@
   }
   @media (max-width: 360px) {
     .see .ic { display: none; }
+    .see { text-decoration: underline; text-underline-offset: 3px; }
     .brand { font-size: 19px; }
     .nav [data-cta=dock] { padding-inline: 10px; }
   }

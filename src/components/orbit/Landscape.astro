@@ -1,5 +1,9 @@
+---
+import Botanical from './Botanical.astro';
+---
 <svg class="land" viewBox="0 0 1500 330" preserveAspectRatio="none" aria-hidden="true">
   <defs>
+    <Botanical />
     <g id="palm" fill="currentColor">
       <path d="M-7 5Q4-55-13-137Q15-70 5 5"/>
       <path d="M-11-132Q-85-204-115-106Q-78-140-11-132Q-85-133-74-56Q-54-98-11-132Q-37-194-91-184Q-43-193-11-132Q-7-209 45-209Q17-178-11-132Q53-206 91-139Q31-161-11-132Q61-145 62-71Q33-108-11-132Q14-83-12-63Q-6-86-11-132"/>
@@ -18,7 +22,8 @@
   </defs>
   <g class="far">
     <path d="M0 115Q132 106 286 201T728 174T1186 157T1500 85V330H0" fill="#cbdfbc"/>
-    <g color="#87ba9f" transform="translate(1370 235)">
+    <g class="skyline" color="#73ae91" fill="currentColor" transform="translate(594 258) scale(.85)">
+      <path d="M-74-24v-84h-5l-5-12 12-3 1-34 2 34 11 3-4 12h-6v84Z"/>
       <use href="#tower" x="-30"/><use href="#tower" x="19"/>
       <path fill="currentColor" d="M-24-82h42v7h-42zM-115 0v-68h29v-25h18V0M49 0v-56h15v-23h27V0M96 0v-95h13V0"/>
     </g>
@@ -29,14 +34,19 @@
   <path d="M0 191Q224 302 496 251C770 195 898 240 1113 203Q1327 157 1500 218V330H0" fill="#4d9777"/>
   <path d="M0 234C430 151 579 309 912 252S1273 286 1500 181V330H0Z" fill="#2a765d"/>
   <g class="near">
-    <path d="M0 217C233 216 267 315 539 283Q742 222 1002 270T1500 224V365H0Z" fill="#113f34"/>
-    <use href="#sprig" transform="translate(-7 279) rotate(3)" color="#195a43"/>
-    <use href="#sprig" transform="translate(1515 279) scale(-1.2 1.2)" color="#195a43"/>
-    <use href="#sprig" transform="translate(0 314) rotate(30) scale(1.3)" color="#113f34"/>
-    <use href="#sprig" transform="translate(1480 320) scale(-1.4 1.4) rotate(28)" color="#113f34"/>
-    {[62,156,1375,1466].map((x,i)=><g transform={`translate(${x} ${264-i%2*22})`}>
-      {[0,72,144,216,288].map(a=><ellipse rx="5" ry="9" cy="-7" transform={`rotate(${a})`} fill={i%2?'#ff9656':'#fff5cf'}/>)}
-      <circle r="5" fill="#ffca4c"/>
-    </g>)}
+    <path class="ground" d="M0 217C233 216 267 315 539 283Q742 222 1002 270T1500 224V365H0Z" fill="var(--jungle)"/>
+    <g class="breeze">
+      <use href="#thicket" transform="translate(84 260) rotate(-16) scale(.83)"/>
+      <use href="#thicket" transform="translate(1388 260) scale(-.92 .92)"/>
+      <use href="#sprig" transform="translate(-25 280) rotate(4)" color="#195a43"/>
+      <use href="#sprig" transform="translate(1528 286) scale(-1.1 1.1)" color="#195a43"/>
+      <use href="#sprig" transform="translate(-20 311) rotate(49) scale(1.16)" color="var(--jungle)"/>
+      <use href="#sprig" transform="translate(1520 322) scale(-1.32 1.32) rotate(48)" color="var(--jungle)"/>
+    </g>
+  </g>
+  <g class="glide" color="#276954">
+    <use href="#swift" transform="translate(256 160) scale(.61)"/>
+    <use href="#swift" transform="translate(298 145) scale(.45)"/>
+    <use href="#swift" transform="translate(322 171) scale(.33)"/>
   </g>
 </svg>

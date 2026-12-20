@@ -26,6 +26,7 @@ const icons = ['smartphone', 'shield-check', 'lock', 'cloud-off', 'eye'];
         <div>
           <button type="button" class="pv-i" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`promise-${i}`}>
             <svg class="ic" aria-hidden="true"><use href={`#i-${icons[i]}`}/></svg>{item.title}
+            <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down" /></svg>
           </button>
           <p id={`promise-${i}`} hidden={i !== 0}>{item.body}</p>
         </div>

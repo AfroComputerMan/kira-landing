@@ -12,13 +12,18 @@ const copy = {
   en: {
     links: [
       { href: '/#problem', label: 'How it works' },
-      { href: '/#afford', label: 'Calculator' },
       { href: '/#sorting', label: 'Features' },
+      { href: '/#afford', label: 'Calculator' },
       { href: '/#roadmap', label: 'Roadmap' },
       { href: '/#faq', label: 'FAQ' },
       { href: '/privacy', label: 'Privacy' },
       { href: '/notices', label: 'Notices' },
     ],
+    cookies: 'Cookie settings',
+    notice: 'Allow PostHog cookies to count visits and map clicks and pointer movement?',
+    decline: 'Decline',
+    accept: 'Allow cookies',
+    privacy: 'Privacy',
     navLabel: 'Footer',
     tag: 'A personal finance app that works offline.',
     cta: { href: '/#join', label: 'Join the Android closed test' },
@@ -28,13 +33,18 @@ const copy = {
   ms: {
     links: [
       { href: '/ms#problem', label: 'Cara ia berfungsi' },
-      { href: '/ms#afford', label: 'Kalkulator' },
       { href: '/ms#sorting', label: 'Ciri' },
+      { href: '/ms#afford', label: 'Kalkulator' },
       { href: '/ms#roadmap', label: 'Pelan pembangunan' },
       { href: '/ms#faq', label: 'Soalan lazim' },
       { href: '/ms/privacy', label: 'Privasi' },
       { href: '/notices', label: 'Notis' },
     ],
+    cookies: 'Tetapan kuki',
+    notice: 'Benarkan kuki PostHog untuk mengira lawatan dan memetakan klik serta pergerakan penuding?',
+    decline: 'Tolak',
+    accept: 'Benarkan kuki',
+    privacy: 'Privasi',
     navLabel: 'Pengaki halaman',
     tag: 'Aplikasi kewangan peribadi yang berfungsi di luar talian.',
     cta: { href: '/ms#join', label: 'Sertai ujian tertutup Android' },
@@ -58,6 +68,7 @@ const copy = {
       <nav aria-label={copy.navLabel}>
         <ul class="foot-links">
           {copy.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+          <li id="cookie-settings" hidden><button type="button" popovertarget="cookies">{copy.cookies}</button></li>
         </ul>
       </nav>
       <p class="foot-note">
@@ -67,3 +78,9 @@ const copy = {
     </div>
   </div>
 </footer>
+
+<aside id="cookies" hidden popover aria-label={copy.cookies}>
+  <p>{copy.notice} <a href={lang === 'ms' ? '/ms/privacy#this-website-title' : '/privacy#this-website-title'}>{copy.privacy}</a></p>
+  <button type="button" value="0">{copy.decline}</button>
+  <button type="button" value="1">{copy.accept}</button>
+</aside>
