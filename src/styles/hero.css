@@ -29,8 +29,6 @@
   .nav-links a { padding-block: 12px; transition: color var(--standard); }
   .nav-end { gap: clamp(12px, 1.3vw, 24px); }
   .round { display: grid; place-items: center; padding: 0; width: 42px; height: 42px; border-radius: 50%; border: 1px solid #183d322e; background: #ffffff42; cursor: pointer; }
-  .round[hidden], [aria-pressed="false"] .audible, [aria-pressed="true"] .muted { display: none; }
-  #sound[aria-pressed="true"] { color: white; background: var(--forest); }
   .nav .lang-switch { padding: 0; gap: 0; border: 0; background: none; }
   .nav .lang-opt { padding: 0 6px; min-width: 0; color: #657268; font-size: 14px; background: none; }
   .nav span.lang-opt { color: var(--ink); font-weight: 750; }
@@ -40,8 +38,8 @@
   .intro { width: min(87%, 1380px); margin-inline: auto; align-items: center; display: grid; grid-template-columns: 50% 50%; padding-block: 24px max(15svh, 106px); }
   .badge { width: fit-content; gap: 10px; padding: 8px 15px; background: #fffdf4a8; border: 1px solid #aa84443d; border-radius: 30px; font-size: 14px; font-weight: 600; }
   .badge svg { border-radius: 3px; }
-  h1 { margin: clamp(20px, 3svh, 36px) 0 clamp(34px, 4.6svh, 50px); font: 800 min(6.08vw, 96px)/.99 var(--font-display); letter-spacing: -.023em; }
-  h1 span { display: block; position: relative; color: var(--orange); width: fit-content; }
+  h1 { margin: clamp(20px, 3svh, 36px) 0 clamp(34px, 4.6svh, 50px); font: 800 min(4.4vw, 70px)/1.03 var(--font-display); letter-spacing: -.023em; text-wrap: balance; }
+  h1 span { display: block; position: relative; color: #df6527; width: fit-content; }
   h1 svg { position: absolute; width: 54%; right: 4%; top: 103%; }
   .sub { font: 450 clamp(17px, 1.42vw, 22px)/1.54 var(--font-body); max-width: min(91%, 25em); color: var(--ink-2); text-wrap: pretty; }
   .hero-cta { gap: clamp(18px, 2.3vw, 36px); margin-top: clamp(24px, 4svh, 40px); }
@@ -144,7 +142,7 @@
     .pitch { text-align: center; }
     .badge, h1 span, .sub { margin-inline: auto; }
     .badge { font-size: 12px; padding: 6px 12px; }
-    h1 { font-size: min(12.5vw, 68px); margin: 16px 0 26px; }
+    h1 { font-size: min(8.9vw, 54px); margin: 16px 0 26px; }
     .sub { font-size: 16px; line-height: 1.45; max-width: 26em; }
     .hero-cta { justify-content: center; margin-top: 18px; }
     .land { height: 17%; }

@@ -14,7 +14,6 @@ const dialog = $('dialog');
 const mascot = $('.hero-kira');
 preview.addEventListener('click', () => {
   dialog.showModal();
-  pluck(240, 0, .13);
   dialog.scrollTop = 0;
 });
 dialog.addEventListener('click', (e) => {
@@ -23,69 +22,6 @@ dialog.addEventListener('click', (e) => {
 dialog.addEventListener('close', () => Kira.nod(mascot));
 preview.addEventListener('pointerenter', () => Kira.eyes(mascot, 'wink-right'));
 preview.addEventListener('pointerleave', () => Kira.eyes(mascot, 'open'));
-
-const sound = $('#sound');
-let audio;
-function pluck(hz, delay = 0, duration = .24) {
-  if (!audio) return;
-  const start = audio.currentTime + delay;
-  const tone = audio.createOscillator();
-  const gain = audio.createGain();
-  tone.type = 'triangle';
-  tone.frequency.setValueAtTime(hz * 1.3, start);
-  tone.frequency.exponentialRampToValueAtTime(hz, start + .024);
-  gain.gain.setValueAtTime(0, start);
-  gain.gain.linearRampToValueAtTime(.055, start + .005);
-  gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
-  tone.connect(gain).connect(audio.destination);
-  tone.start(start);
-  tone.stop(start + duration);
-}
-function confirmSave(delay = 0) {
-  pluck(523, delay);
-  pluck(784, delay + .085, .4);
-}
-sound.hidden = !window.AudioContext;
-sound.onclick = () => {
-  if (audio) {
-    audio.close();
-    audio = null;
-  } else {
-    audio = new AudioContext();
-    audio.resume();
-    pluck(392);
-  }
-  sound.setAttribute('aria-pressed', String(!!audio));
-};
-$('.sx-yes').addEventListener('click', () => confirmSave());
-$('.sx-add').addEventListener('click', e => {
-  if (e.currentTarget.classList.contains('is-added')) confirmSave();
-});
-
-const scan = $('#scan');
-scan.addEventListener('click', () => {
-  const scanned = $('#phone').classList.toggle('scanned');
-  scan.setAttribute('aria-pressed', String(scanned));
-  $('.statement').setAttribute('aria-hidden', String(scanned));
-  $('.results').setAttribute('aria-hidden', String(!scanned));
-  if (!audio) return;
-  if (!scanned || Proto.rm) {
-    pluck(scanned ? 523 : 196);
-    return;
-  }
-  const start = audio.currentTime;
-  const paper = audio.createBufferSource();
-  paper.buffer = audio.createBuffer(1, audio.sampleRate * .7, audio.sampleRate);
-  const data = paper.buffer.getChannelData(0);
-  for (let i = 0; i < data.length; i++) data[i] = (Math.random() - .5) * .16 * Math.sin(Math.PI * i / data.length);
-  const filter = audio.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(400, start);
-  filter.frequency.exponentialRampToValueAtTime(2200, start + .65);
-  paper.connect(filter).connect(audio.destination);
-  paper.start(start);
-  confirmSave(.7);
-});
 
 const scope = Proto.scope();
 const tour = $('.tour');
@@ -194,7 +130,6 @@ new MutationObserver(() => {
   if (sent) {
     Kira.hop(post, { height: 24 });
     Kira.burst(post);
-    confirmSave();
   }
 }).observe($('#signup'), { attributes: true, attributeFilter: ['aria-busy'] });
 
@@ -219,9 +154,27 @@ scope.onScroll(y => {
 });
 
 if (!Proto.rm) {
+  const problem = $('#problem');
+  const panel = $('#problem .split');
+  const paper = $('.paper');
+  const beam = $('.scan-line');
+  const entries = $$('.entry');
+  problem.classList.add('scanning');
+  scope.onScroll(() => {
+    const viewport = innerHeight - nav.offsetHeight;
+    const start = nav.offsetHeight - problem.getBoundingClientRect().top;
+    const progress = Math.min(1, Math.max(0, start / (problem.offsetHeight - viewport)));
+    const y = progress * paper.offsetHeight;
+    const line = paper.getBoundingClientRect().top + y;
+    const last = entries.findLastIndex(row => row.getBoundingClientRect().top + row.offsetHeight / 2 <= line);
+    panel.style.top = nav.offsetHeight - progress * (panel.offsetHeight - viewport) + 'px';
+    beam.hidden = progress === 0 || progress === 1;
+    if (!beam.hidden) beam.style.transform = `translateY(${y}px)`;
+    entries.forEach((row, i) => row.classList.toggle('unread', i > last));
+  });
   scope.pauseWhenOffscreen($$('.hero, .balloon, [data-breathe]'));
   $$('[data-breathe]').forEach(el => Kira.startBlink(el));
-  scope.io($$('.chapter, .paper, .calc, .safe, .post'), el => el.classList.add('arrive'));
+  scope.io($$('.chapter, .calc, .safe, .post'), el => el.classList.add('arrive'));
   $$('[data-depth]').forEach(el => {
     const kira = el.querySelector('.kira');
     function point(x, y) {

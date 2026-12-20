@@ -12,10 +12,10 @@ interface Props {
 const { lang, alternate } = Astro.props;
 const c = HOME[lang].hero;
 const links = [
+  ['privacy', c.navPrivacy, 'shield-check', c.navPrivacy],
   ['problem', c.navProblem, 'file-text', c.scan],
   ['sorting', c.navSorting, 'layers', c.navSorting],
   ['afford', c.navAfford, 'calculator', c.calc],
-  ['privacy', c.navPrivacy, 'shield-check', c.navPrivacy],
   ['roadmap', c.roadmap, 'map', c.plan],
   ['faq', c.navFaq, 'help-circle', 'FAQ'],
 ];
@@ -27,13 +27,6 @@ const links = [
     {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
   </div>
   <div class="nav-end">
-    <button id="sound" class="round" type="button" aria-pressed="false" aria-label={c.sound} title={c.sound}>
-      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M11 4 5.5 9H2v6h3.5l5.5 5z"/>
-        <path class="muted" d="m16 10 5 5m0-5-5 5"/>
-        <path class="audible" d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/>
-      </svg>
-    </button>
     <LangSwitch lang={lang} alternate={alternate} />
     <a class="cta" href="#join" data-cta="dock" aria-label={c.cta}>{c.join}</a>
     <a class="cta" href="#join" data-cta="nav">{c.cta}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>

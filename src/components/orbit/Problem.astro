@@ -1,33 +1,30 @@
 ---
 import { HS, ROWS } from '../../lib/statement.js';
+import { icons } from '../../scripts/scenes/icons.js';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const { hero, problem, phone, tour } = HOME[lang];
-const purchases = ROWS.filter(row => row.logo);
+const { problem, phone, tour } = HOME[lang];
 const money = new Intl.NumberFormat('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format;
 let balance = HS.open;
 const rows = ROWS.filter(row => row.dep || row.logo).map(row => {
   balance += (row.dep ?? 0) - (row.wd ?? 0);
   return { ...row, balance };
 });
-const spent = purchases.reduce((sum, row) => sum + row.wd!, 0);
+const spent = rows.reduce((sum, row) => sum + (row.wd ?? 0), 0);
 ---
 <section id="problem" aria-labelledby="problem-h">
   <div class="wrap split">
     <div>
-      <p class="chapter">01 / {tour.how}</p>
+      <p class="chapter">02 / {tour.how}</p>
       <h2 id="problem-h">{problem.heading}</h2>
       <p class="lead">{phone.scan}</p>
-      <button class="cta" id="scan" aria-controls="phone" type="button" aria-pressed="false">
-        <svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg>
-        <span>{hero.navPhone}</span><span>{tour.original}</span>
-      </button>
       <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>{phone.storage}</p>
+      <p class="summary">{tour.spent} <strong>RM {money(spent)}</strong></p>
     </div>
-    <section id="phone" data-depth aria-label={tour.sample} aria-live="polite">
+    <section id="phone" aria-label={tour.sample}>
       <div class="paper">
         <div class="statement" lang="en">
           <div class="bank-head">
@@ -51,11 +48,19 @@ const spent = purchases.reduce((sum, row) => sum + row.wd!, 0);
             <tbody>
               <tr><td>01 Nov</td><td colspan="3">BALANCE BROUGHT FORWARD</td><td>{money(HS.open)}</td></tr>
               {rows.map(row => (
-                <tr>
+                <tr class="entry">
                   <td>{row.dd}</td>
-                  <td>{row.dep ? row.t[0] : row.sh}<small>{row.t.at(-1)}</small></td>
-                  <td>{row.dep && money(row.dep)}</td>
-                  <td>{row.wd && money(row.wd)}</td>
+                  <td>
+                    <span class="raw">{row.dep ? row.t[0] : row.sh}<small>{row.t.at(-1)}</small></span>
+                    <span class="transaction" lang={lang}>
+                      {row.logo
+                        ? <img width="42" height="42" src={`/img/merchants/${row.logo}.webp`} alt="" />
+                        : <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons['trending-up']} />}
+                      <span>{row.nm ?? tour.salary}<small>{tour[row.cat as keyof typeof tour]}</small></span>
+                    </span>
+                  </td>
+                  <td>{row.dep && <strong><span>+RM </span>{money(row.dep)}</strong>}</td>
+                  <td>{row.wd && <strong><span>−RM </span>{money(row.wd)}</strong>}</td>
                   <td>{money(row.balance)}</td>
                 </tr>
               ))}
@@ -65,19 +70,7 @@ const spent = purchases.reduce((sum, row) => sum + row.wd!, 0);
           <div class="bank-foot"><b>{HS.bank}</b><span>1 / 1</span></div>
           <p lang={lang}>{tour.example}</p>
         </div>
-        <div class="results" aria-hidden="true">
-          <div class="summary">
-            <span>{tour.spent}<strong>RM {money(spent)}</strong></span>
-            <small>HSBC ••117<br/>Nov 2026</small>
-          </div>
-          {purchases.map((row, i) => (
-            <div class="transaction" style={`--row:${i}`}>
-              <img width="42" height="42" src={`/img/merchants/${row.logo}.webp`} alt="" />
-              <span>{row.nm}<small>{row.dd} · {tour[row.cat as keyof typeof tour]}</small></span>
-              <strong>RM {money(row.wd!)}</strong>
-            </div>
-          ))}
-        </div>
+        <span class="scan-line" aria-hidden="true" hidden></span>
       </div>
     </section>
   </div>
