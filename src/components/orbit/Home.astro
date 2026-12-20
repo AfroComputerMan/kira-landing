@@ -8,10 +8,10 @@ import Base from '../../layouts/Base.astro';
 import KiraTemplate from '../KiraTemplate.astro';
 import Sprite from './Sprite.astro';
 import Hero from './Hero.astro';
+import Privacy from './Privacy.astro';
 import Problem from './Problem.astro';
 import Sorting from './Sorting.astro';
 import Afford from './Afford.astro';
-import Privacy from './Privacy.astro';
 import Roadmap from './Roadmap.astro';
 import Faq from './Faq.astro';
 import Join from './Join.astro';
@@ -67,10 +67,10 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <Dock lang={lang} alternate={alternate} />
     <Hero lang={lang} />
     <main>
+      <Privacy lang={lang} />
       <Problem lang={lang} />
       <Sorting lang={lang} />
       <Afford lang={lang} />
-      <Privacy lang={lang} />
       <Roadmap lang={lang} />
       <Faq lang={lang} />
       <Join lang={lang} steps={steps} />

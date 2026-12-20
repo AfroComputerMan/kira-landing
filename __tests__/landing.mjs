@@ -7,14 +7,6 @@ try {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion });
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.addInitScript(() => {
-      window.notes = 0;
-      const start = OscillatorNode.prototype.start;
-      OscillatorNode.prototype.start = function (...args) {
-        window.notes++;
-        return start.apply(this, args);
-      };
-    });
     await page.route('https://kira.test/**', route => {
       const path = new URL(route.request().url()).pathname;
       return route.fulfill({ path: '.vercel/output/static' + (path.endsWith('/') ? path + 'index.html' : path) });
@@ -23,28 +15,40 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     assert.equal(await page.locator('.hero .k-svg .k-nose').count(), 1);
-    const sound = page.locator('#sound');
-    assert.equal(await sound.getAttribute('aria-pressed'), 'false');
-    await sound.click();
-    const beforePreview = await page.evaluate(() => window.notes);
+    assert.match(await page.locator('h1').textContent(), base ? /privasi dahulu/i : /privacy first/i);
+    assert.match(await page.locator('.hero .sub').textContent(), base ? /pembelajaran mesin/i : /machine learning/i);
+    assert.equal(await page.locator('main > section').first().getAttribute('id'), 'privacy');
+    for (const selector of ['#links a', '#dock a', '.explore']) {
+      assert.equal(await page.locator(selector).first().getAttribute('href'), '#privacy');
+    }
+    assert.equal(await page.locator('#sound, #problem button').count(), 0);
     await page.click('#preview');
     await page.waitForSelector('dialog[open] img');
-    assert.ok(await page.evaluate(() => window.notes) > beforePreview);
     await page.keyboard.press('Escape');
-    const afterPreview = await page.evaluate(() => window.notes);
     const dock = page.locator('#dock');
     assert.equal(await dock.isVisible(), false);
     await page.click('.hero-cta a[href="#problem"]');
     await page.waitForURL('**/#problem');
-    assert.equal(await page.evaluate(() => window.notes), afterPreview);
     assert.equal(await page.getByRole('columnheader', { name: 'Balance' }).count(), 1);
-    assert.equal(await page.locator('#phone tfoot td:last-child').textContent(), '6,040.40');
-    await page.click('#scan');
-    await page.waitForSelector('#phone .transaction img');
-    assert.ok(await page.evaluate(() => window.notes) > afterPreview);
-    assert.match(await page.locator('#phone .summary').innerText(), /178\.25/);
-    await page.click('#scan');
-    await page.waitForSelector('#phone table');
+    const matches = page.locator('#phone tr .transaction');
+    if (reducedMotion === 'no-preference') {
+      const scroll = block => page.locator('#problem').evaluate((el, block) => el.scrollIntoView({ block, behavior: 'instant' }), block);
+      await scroll('center');
+      await matches.first().waitFor();
+      assert.match(await matches.first().innerText(), /Income/);
+      assert.equal(await matches.nth(2).isVisible(), false);
+      await scroll('start');
+      await matches.first().waitFor({ state: 'hidden' });
+      assert.ok(await page.getByRole('cell', { name: /VISA POS ZUS COFFEE/ }).isVisible());
+      await scroll('end');
+    }
+    await matches.nth(5).waitFor();
+    assert.equal(await page.getByRole('cell', { name: /VISA POS/ }).count(), 0);
+    assert.equal(await page.locator('#phone .transaction img').count(), 5);
+    assert.deepEqual(await page.locator('#phone tbody strong').allInnerTexts(),
+      ['+RM 3,800.00', '−RM 12.90', '−RM 32.45', '−RM 64.00', '−RM 14.00', '−RM 54.90']);
+    assert.match(await page.locator('#problem .summary').innerText(), /RM 178\.25/);
+    assert.equal(await page.locator('#phone tfoot td:last-child').innerText(), '6,040.40');
     if (width < 800) {
       await dock.locator('a[href="#privacy"]').click();
       await page.waitForSelector('#dock a[href="#privacy"][aria-current]');
@@ -52,10 +56,6 @@ try {
       await page.waitForURL('**/#top');
       await dock.waitFor({ state: 'hidden' });
     }
-    await sound.click();
-    const whenMuted = await page.evaluate(() => window.notes);
-    await page.click('#scan');
-    assert.equal(await page.evaluate(() => window.notes), whenMuted);
     for (const demo of ['identify', 'subs', 'rule', 'spend', 'sort']) {
       await page.click('[data-demo=' + demo + ']');
       await page.waitForSelector('[data-scene=' + demo + '] .sx-phone');
