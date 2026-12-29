@@ -1,5 +1,7 @@
 ---
-import Landscape from './Landscape.astro';
+import { icons } from '../../scripts/scenes/icons.js';
+import Animal from './Animal.astro';
+import Valley from './Valley.astro';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
@@ -8,10 +10,36 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const c = HOME[lang].hero;
+const { hero: c, tour } = HOME[lang];
+const art = import.meta.glob<string>('../../assets/valley/tree_*.svg', { eager: true, query: '?url', import: 'default' });
+const locale = lang === 'ms' ? 'ms-MY' : 'en-MY';
+const months = [
+  ['may', 5, 412.3, 58, 165, 0.11, 3],
+  ['jun', 6, 655.1, 95, 171.6, 0.14, 6],
+  ['jul', 7, -120.45, 134, 180.4, 0.34, 0],
+  ['aug', 8, 538, 172, 190, 0.14, 14],
+  ['sep', 9, 902.75, 214, 199, 0.17, 19],
+  ['oct', 10, 1237.6, 256, 205.5, 0.2, 25],
+].map(([art, month, sum, x, y, size, stem]) => {
+  const date = new Date(2026, Number(month) - 1, 1);
+  const name = date.toLocaleDateString(locale, { month: 'long' });
+  return {
+    art, x, y, size, stem,
+    brief: date.toLocaleDateString(locale, { month: 'short' }),
+    amount: 'RM ' + Math.abs(Number(sum)).toLocaleString('en-MY', { minimumFractionDigits: 2 }),
+    words: `${Number(sum) < 0 ? c.short : c.kept} ${name}`,
+    verdict: Number(sum) < 0 ? c.tight : art === 'oct' ? c.good : '',
+  };
+});
+const last = months[months.length - 1]!;
+const stones = [
+  ['heart-pulse', c.health, `RM 18 ${c.over}`],
+  ['zap', c.bills, `RM 39 ${tour.left}`],
+  ['utensils', tour.food, `RM 212 ${tour.left}`],
+] as const;
 ---
+
 <header class="hero" id="top">
-  <Landscape />
   <div class="intro">
     <div class="pitch">
       <p class="badge">
@@ -23,49 +51,45 @@ const c = HOME[lang].hero;
         </svg>
         {c.badge}
       </p>
-      <h1>{c.headlineTop} <span>{c.headlineAccent}<svg viewBox="0 0 300 22" aria-hidden="true"><path fill="currentColor" d="M3 18Q115 -12 292 11Q306 15 292 16Q130 6 6 22Q-2 22 3 18"/></svg></span></h1>
+      <h1>{c.headlineTop} {c.headlineAccent}</h1>
       <p class="sub">{c.sub}</p>
       <div class="hero-cta">
-        <a class="cta" href="#join" data-cta="hero">
-          <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M1 18a11 11 0 0 1 22 0H1Zm5-4a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm9.7 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Z"/><path d="m5 4 3 5m11-5-3 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-          {c.android}
-        </a>
-        <a class="see" href="#problem"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor"/></svg>{c.navProblem}</a>
+        <a class="cta" href="#join" data-cta="hero">{c.android}</a>
+        <a class="see" href="#problem">{c.navProblem}</a>
       </div>
     </div>
-    <div class="stage" data-depth>
-      <div class="sun"></div>
-      <svg class="trail" viewBox="0 0 600 580" fill="none" aria-hidden="true">
-        <path d="M5 350C-14 264 165 182 312 200S503 221 549 108C573 46 505 52 523 89S623 112 635 51" stroke="#b27035" stroke-width="2" stroke-dasharray="6 7" />
-        <path d="M65 143Q68 164 82 164Q68 166 65 185Q62 166 48 164Q62 164 65 143M529 254Q532 282 553 282Q532 286 529 311Q525 285 505 282Q526 282 529 254" fill="#f38b37"/>
-        <path d="M496 322l13-19m-2 28 25-8" stroke="#165840" stroke-width="6" stroke-linecap="round"/>
-      </svg>
-      <button id="preview" type="button" aria-haspopup="dialog" aria-label={c.preview}>
-        <img src="/img/app-home.webp" alt="" width="1020" height="4563" fetchpriority="high"/>
-        <span class="zoom"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M4 14v6h6m-6 0 7-7"/></svg></span>
-      </button>
-      <div class="purchase" aria-hidden="true">
-        <img src="/img/merchants/zus-coffee.webp" width="42" height="42" alt="" />
-        <span>ZUS Coffee<small>{HOME[lang].tour.food}</small></span><b>−RM 12.90</b>
+    <div class="handset">
+      <Animal is="arrive" />
+      <div class="glass">
+        <div aria-live="polite">
+          <p class="sum" data-month-sum>{last.amount}</p>
+          <p class="when" data-month-words>{last.words}</p>
+          <p class="verdict" data-month-verdict>{last.verdict}</p>
+        </div>
+        <ul class="stones">
+          {stones.map(([icon, name, left], i) => (
+            <li class:list={{ over: i === 0 }}>
+              <span class="stone"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} /></span>
+              {name}<b>{left}</b>
+            </li>
+          ))}
+        </ul>
+        <span class="demo">{c.demo}</span>
       </div>
-      <div class="budget" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="#dfede4" stroke-width="8"/><circle cx="24" cy="24" r="19" fill="none" stroke="#288b63" stroke-width="8" stroke-dasharray="82 120" stroke-linecap="round" transform="rotate(-90 24 24)"/></svg>
-        <span>{HOME[lang].tour.monthly}<b>RM 680 {HOME[lang].tour.left}</b></span>
-      </div>
-      <div class="hero-kira" data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
-      {['high','low'].map(place => (
-        <span class={`coin ${place}`} aria-hidden="true">
-          <span class="metal">
-            {Array.from({ length: 24 }, (_, i) => <i style={`--angle:${i * 15}deg`}></i>)}
-            <b>RM</b><b>RM</b>
-          </span>
-        </span>
-      ))}
     </div>
   </div>
-  <a class="explore" href="#privacy">{c.scroll}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-  <dialog aria-label={c.preview}>
-    <button class="round" type="button" aria-label={c.back}>×</button>
-    <img src="/img/app-home.webp" alt={c.preview} width="1020" height="4563"/>
-  </dialog>
+  <Valley scene="dawn" height={258} first>
+    <Animal is="leaving" x={300} y={128} size={0.13} shift={[0, -26]} />
+    <Animal is="peeper" x={372} y={194} size={0.2} shift={[60, -26]} />
+    <Animal is="deer" x={292} y={207} size={0.19} shift={[0, -26]} />
+    <div class="trees" role="group" aria-label={c.trees}>
+      {months.map((m) => (
+        <button type="button" data-month={m.art} data-sum={m.amount} data-words={m.words} data-verdict={m.verdict} aria-pressed={m === last ? 'true' : 'false'} style={`--x:${m.x};--y:${m.y};--size:${m.size};--stem:${m.stem}`}>
+          <img src={art[`../../assets/valley/tree_${m.art}.svg`]} alt="" />
+          <span>{m.brief}</span>
+        </button>
+      ))}
+    </div>
+    <p class="hint">{c.trees}</p>
+  </Valley>
 </header>

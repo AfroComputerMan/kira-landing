@@ -1,192 +1,92 @@
-import { Proto, Kira } from './core.js';
-import { scenes } from './scenes/index.js';
-
 const root = document.getElementById('orbit');
 const $ = s => root.querySelector(s);
 const $$ = s => Array.from(root.querySelectorAll(s));
+const still = document.documentElement.classList.contains('rm');
 
-scenes.build(document);
-Kira.mountAll(document);
-
-const hero = $('.hero');
-const preview = $('#preview');
-const dialog = $('dialog');
-const mascot = $('.hero-kira');
-preview.addEventListener('click', () => {
-  dialog.showModal();
-  dialog.scrollTop = 0;
-});
-dialog.addEventListener('click', (e) => {
-  if (e.target !== $('dialog img')) dialog.close();
-});
-dialog.addEventListener('close', () => Kira.nod(mascot));
-preview.addEventListener('pointerenter', () => Kira.eyes(mascot, 'wink-right'));
-preview.addEventListener('pointerleave', () => Kira.eyes(mascot, 'open'));
-
-const scope = Proto.scope();
-const tour = $('.tour');
-const choices = $$('[data-demo]');
-const timeline = $('#timeline');
-let frame;
-function play(id) {
-  cancelAnimationFrame(frame);
-  tour.dataset.show = id;
-  choices.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.demo === id)));
-  $$('[data-copy]').forEach(el => el.hidden = el.dataset.copy !== id);
-  const name = id === 'save' ? 'spend' : id;
-  $$('.sx').forEach(el => el.hidden = el.dataset.scene !== name);
-  const scene = $('.sx:not([hidden])');
-  scene.removeAttribute('data-ans');
-  scenes.measure(scene);
-  const from = id === 'save' ? .44 : 0;
-  const to = id === 'spend' ? .44 : 1;
-  timeline.hidden = id === 'subs' || id === 'save';
-  timeline.oninput = () => {
-    cancelAnimationFrame(frame);
-    scenes.setP(scene, to * timeline.valueAsNumber / 100);
-  };
-  const start = performance.now();
-  function advance(now) {
-    const progress = Proto.rm ? 1 : Math.min(1, (now - start) / (id === 'subs' ? 1800 : 3200));
-    timeline.value = Math.round(progress * 100);
-    scenes.setP(scene, from + (to - from) * progress);
-    if (progress < 1) frame = requestAnimationFrame(advance);
-  }
-  advance(start);
-}
-choices.forEach(b => b.addEventListener('click', () => {
-  play(b.dataset.demo);
-  if ($('.showroom').getBoundingClientRect().top > innerHeight * .6) tour.scrollIntoView();
+const trees = $$('[data-month]');
+trees.forEach(tree => tree.addEventListener('click', () => {
+  trees.forEach(other => other.setAttribute('aria-pressed', String(other === tree)));
+  $('[data-month-sum]').textContent = tree.dataset.sum;
+  $('[data-month-words]').textContent = tree.dataset.words;
+  $('[data-month-verdict]').textContent = tree.dataset.verdict;
 }));
-function step(offset) {
-  const index = choices.findIndex(b => b.dataset.demo === tour.dataset.show);
-  play(choices[(index + offset + choices.length) % choices.length].dataset.demo);
-}
-$('#pockets').onclick = () => {
-  play('save');
-  $('[data-demo=save]').focus({ preventScroll: true });
-};
-$$('.sx-so-cta button').forEach((button, i) => {
-  button.tabIndex = 0;
-  button.onclick = () => {
-    play(i ? 'spend' : 'identify');
-    $('#replay').focus({ preventScroll: true });
-  };
-});
-$('#prev').onclick = () => step(-1);
-$('#next').onclick = () => step(1);
-$('#replay').onclick = () => step(0);
-function deepLink() {
-  const name = { '#intelligence': 'rule', '#today': 'spend' }[location.hash];
-  if (!name) return;
-  play(name);
-  $('.choices').scrollIntoView();
-}
-window.addEventListener('hashchange', deepLink);
-deepLink();
-scope.io($('.showroom'), () => { if (!timeline.oninput) play('sort'); });
-new ResizeObserver(() => scenes.measure($('.sx:not([hidden])'))).observe($('.showroom'));
 
-const promises = $$('.pv-i');
-const guard = $('.safe .kira');
-promises.forEach((button, i) => button.addEventListener('click', () => {
-  const open = button.getAttribute('aria-expanded') === 'false';
-  promises.forEach((item, j) => {
-    item.setAttribute('aria-expanded', String(open && j === i));
-    item.nextElementSibling.hidden = !open || i !== j;
+const cards = [...$$('[data-card]'), $('[data-sorted]')];
+function deal(at) {
+  cards.forEach((card, i) => {
+    card.inert = i !== at;
+    card.classList.toggle('filed', i < at);
+    card.style.setProperty('--i', Math.max(0, i - at));
   });
-  $$('.dial .ic').forEach((icon, j) => icon.toggleAttribute('hidden', j !== i));
-  $('.door').style.setProperty('--turn', i + 1);
-  Kira.eyes(guard, open ? 'squint' : 'open');
-  Kira.nod(guard);
+}
+$$('[data-pot]').forEach(button => button.addEventListener('click', () => {
+  const card = button.closest('[data-card]');
+  const next = cards.indexOf(card) + 1;
+  card.style.setProperty('--side', button.previousElementSibling ? 1 : -1);
+  button.setAttribute('aria-pressed', 'true');
+  deal(next);
+  cards[next].querySelector('button, [tabindex]').focus({ preventScroll: true });
 }));
+$('[data-again]').addEventListener('click', () => {
+  $$('[data-pot]').forEach(button => button.removeAttribute('aria-pressed'));
+  deal(0);
+  cards[0].querySelector('button').focus({ preventScroll: true });
+});
 
 const phases = $$('[data-phase]');
 phases.forEach(button => button.addEventListener('click', () => {
   phases.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  $$('[data-stage]').forEach(el => el.hidden = el.dataset.stage !== button.dataset.phase);
-  Kira.eyes($('.balloon .kira'), { now: 'open', next: 'wink-right', later: 'squint' }[button.dataset.phase]);
+  $$('[data-stage]').forEach(el => { el.hidden = el.dataset.stage !== button.dataset.phase; });
 }));
 
-const calc = $('#calc');
-const ask = $('.kira-ask');
-Proto.mountAfford(calc);
-function reactCalc() {
-  const state = calc.dataset.state;
-  if (ask.dataset.answer === state) return;
-  Kira.eyes(ask, state === 'yes' ? 'squint' : 'open');
-  Kira.tilt(ask, state === 'no' ? -9 : 0);
-  if (state === 'yes') Kira.hop(ask, { height: 12 });
-  ask.dataset.answer = state;
-}
-reactCalc();
-new MutationObserver(reactCalc).observe(calc, { attributes: true, attributeFilter: ['data-state'] });
-
-const post = $('.post .kira');
+const hanging = $('[data-animal=hang]');
 new MutationObserver(() => {
-  const sent = $('#signup').hidden;
-  Kira.eyes(post, sent ? 'squint' : 'open');
-  Kira.tilt(post, $('#status').classList.contains('error') ? 9 : 0);
-  if (sent) {
-    Kira.hop(post, { height: 24 });
-    Kira.burst(post);
-  }
-}).observe($('#signup'), { attributes: true, attributeFilter: ['aria-busy'] });
+  hanging.dataset.mood = $('#signup').hidden ? 'excited' : 'happy';
+}).observe($('#signup'), { attributes: true, attributeFilter: ['hidden'] });
 
-const nav = $('#nav');
 const dock = $('#dock');
 const gate = $('.hero-cta');
-const links = $$('#links a, #dock a');
-const sections = $$('#links a').map(link => $(link.hash)).concat($('#join'));
+const tabs = $$('#dock .tab');
+const sections = [...tabs.map(link => $(link.hash)), $('#join')];
 let active;
-scope.onScroll(y => {
-  nav.style.setProperty('--progress', y / Math.max(1, document.documentElement.scrollHeight - innerHeight));
-  const hideDock = gate.getBoundingClientRect().bottom > nav.offsetHeight;
-  if (dock.inert !== hideDock) dock.inert = hideDock;
-  if (!Proto.rm) hero.style.setProperty('--hp', Math.min(1, y / hero.offsetHeight));
-  const current = sections.findLast(section => section.getBoundingClientRect().top < innerHeight * .4) ?? hero;
+function follow() {
+  const hidden = gate.getBoundingClientRect().bottom > 0;
+  if (dock.inert !== hidden) dock.inert = hidden;
+  const current = sections.findLast(section => section.getBoundingClientRect().top < innerHeight * .4);
   if (current === active) return;
   active = current;
-  for (const link of links) {
-    if ('#' + current.id === link.hash) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  for (const tab of tabs) {
+    if (current && '#' + current.id === tab.hash) tab.setAttribute('aria-current', 'location');
+    else tab.removeAttribute('aria-current');
   }
-});
+}
+addEventListener('scroll', follow, { passive: true });
+addEventListener('resize', follow);
+follow();
 
-if (!Proto.rm) {
+const reader = $('[data-animal=reader]');
+if (still) reader.dataset.mood = 'happy';
+else {
   const problem = $('#problem');
   const panel = $('#problem .split');
   const paper = $('.paper');
   const beam = $('.scan-line');
   const entries = $$('.entry');
   problem.classList.add('scanning');
-  scope.onScroll(() => {
-    const viewport = innerHeight - nav.offsetHeight;
-    const start = nav.offsetHeight - problem.getBoundingClientRect().top;
-    const progress = Math.min(1, Math.max(0, start / (problem.offsetHeight - viewport)));
+  const scan = () => {
+    const start = -problem.getBoundingClientRect().top;
+    const progress = Math.min(1, Math.max(0, start / (problem.offsetHeight - innerHeight)));
     const y = progress * paper.offsetHeight;
     const line = paper.getBoundingClientRect().top + y;
     const last = entries.findLastIndex(row => row.getBoundingClientRect().top + row.offsetHeight / 2 <= line);
-    panel.style.top = nav.offsetHeight - progress * (panel.offsetHeight - viewport) + 'px';
+    panel.style.top = -progress * Math.max(0, panel.offsetHeight - innerHeight) + 'px';
     beam.hidden = progress === 0 || progress === 1;
-    if (!beam.hidden) beam.style.transform = `translateY(${y}px)`;
+    beam.style.transform = `translateY(${y}px)`;
     entries.forEach((row, i) => row.classList.toggle('unread', i > last));
-  });
-  scope.pauseWhenOffscreen($$('.hero, .balloon, [data-breathe]'));
-  $$('[data-breathe]').forEach(el => Kira.startBlink(el));
-  scope.io($$('.chapter, .calc, .safe, .post'), el => el.classList.add('arrive'));
-  $$('[data-depth]').forEach(el => {
-    const kira = el.querySelector('.kira');
-    function point(x, y) {
-      el.style.setProperty('--mx', x);
-      el.style.setProperty('--my', y);
-      if (kira) Kira.look(kira, x * 11, y * 7);
-    }
-    el.addEventListener('pointermove', e => {
-      if (e.pointerType !== 'mouse') return;
-      const r = el.getBoundingClientRect();
-      point(2 * (e.clientX - r.left) / r.width - 1, 2 * (e.clientY - r.top) / r.height - 1);
-    });
-    el.addEventListener('pointerleave', () => point(0, 0));
-  });
+    reader.dataset.read = progress.toFixed(2);
+    reader.dataset.mood = last === entries.length - 1 ? 'happy' : 'curious';
+  };
+  addEventListener('scroll', scan, { passive: true });
+  addEventListener('resize', scan);
+  scan();
 }

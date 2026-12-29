@@ -1,0 +1,24 @@
+---
+import { SCENES, type Layer } from '../../lib/scenes';
+
+interface Props {
+  scene: keyof typeof SCENES;
+  height?: number;
+  first?: boolean;
+}
+
+const { scene, height, first = false } = Astro.props;
+const art = import.meta.glob<string>('../../assets/valley/*.svg', { eager: true, query: '?url', import: 'default' });
+const { line } = SCENES[scene];
+const layers = SCENES[scene].layers.filter(({ art }) => !first || !/_(ground|rise)$/.test(art));
+const place = ({ box: [x, y, w, h], shift = [0, 0], turn = 0, pivot }: Layer) =>
+  `--x:${x};--y:${y};--w:${w};--h:${h};--sx:${shift[0]};--sy:${shift[1]};--turn:${turn}` +
+  (pivot ? `;transform-origin:${((pivot[0] - x) / w) * 100}% ${((pivot[1] - y) / h) * 100}%` : '');
+---
+
+<div class="valley" data-valley={first ? 'first' : ''} data-scene={scene} style={`--tall:${height ?? line}`}>
+  {layers.map((layer) => (
+    <img class="layer" src={art[`../../assets/valley/${layer.art}.svg`]} style={place(layer)} data-art={layer.art} alt="" loading={first ? 'eager' : 'lazy'} />
+  ))}
+  <slot />
+</div>

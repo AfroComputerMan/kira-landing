@@ -25,13 +25,8 @@ try {
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
     const backgrounds = await page.locator('main > section').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor));
-    assert.equal(backgrounds[0], 'rgb(17, 63, 52)');
-    const scenery = page.locator('.land, main > .crossing');
-    assert.deepEqual(await scenery.evaluateAll(els => els.map(el => getComputedStyle(el.querySelector('.ground')).fill)),
-      [...backgrounds, await page.locator('.site-foot').evaluate(el => getComputedStyle(el).backgroundColor)]);
-    assert.deepEqual(await page.locator('.crossing').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor)), backgrounds);
-    assert.equal(await page.locator('.crossing .flight').first().evaluate(el => getComputedStyle(el).animationName === 'none'),
-      reducedMotion === 'reduce');
+    assert.equal(backgrounds[0], 'rgb(33, 75, 64)');
+    assert.deepEqual(await page.locator('main > .valley').evaluateAll(els => els.map(el => getComputedStyle(el).backgroundColor)), backgrounds.slice(0, -1));
     const notice = page.locator('#cookies');
     assert.equal(await notice.isVisible(), Boolean(process.env.PUBLIC_POSTHOG_KEY));
     assert.deepEqual(analytics, []);
@@ -69,19 +64,17 @@ try {
       assert.equal(await notice.isVisible(), false);
       assert.deepEqual(analytics, []);
     }
-    assert.equal(await page.locator('.hero .k-svg .k-nose').count(), 1);
+    await page.waitForSelector('.hero [data-animal=arrive] .f-kira', { state: 'attached' });
     assert.match(await page.locator('h1').textContent(), base ? /privasi dahulu/i : /privacy first/i);
     assert.match(await page.locator('.hero .sub').textContent(), base ? /pembelajaran mesin/i : /machine learning/i);
+    assert.match(await page.locator('.hero .sub').textContent(), base ? /pembelajaran mesin/i : /machine learning/i);
     assert.equal(await page.locator('main > section').first().getAttribute('id'), 'privacy');
-    for (const selector of ['#links a', '#dock a', '.explore']) {
-      assert.equal(await page.locator(selector).first().getAttribute('href'), '#privacy');
-    }
-    assert.equal(await page.locator('#sound, #problem button').count(), 0);
-    await page.click('#preview');
-    await page.waitForSelector('dialog[open] img');
-    await page.keyboard.press('Escape');
     const dock = page.locator('#dock');
     assert.equal(await dock.isVisible(), false);
+    assert.equal(await page.locator('#dock a').first().getAttribute('href'), '#privacy');
+    await page.click('[data-month=jul]');
+    assert.equal(await page.locator('[data-month-sum]').textContent(), 'RM 120.45');
+    assert.match(await page.locator('[data-month-words]').textContent(), base ? /terkurang/ : /short/);
     await page.click('.hero-cta a[href="#problem"]');
     await page.waitForURL('**/#problem');
     assert.equal(await page.getByRole('columnheader', { name: 'Balance' }).count(), 1);
@@ -112,34 +105,26 @@ try {
       await page.setViewportSize({ width, height });
       await dock.locator('a[href="#privacy"]').click();
       await page.waitForSelector('#dock a[href="#privacy"][aria-current]');
-      await dock.locator('a[href="#top"]').click();
-      await page.waitForURL('**/#top');
+      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
       await dock.waitFor({ state: 'hidden' });
     }
-    for (const demo of ['identify', 'subs', 'rule', 'spend', 'sort']) {
-      await page.click('[data-demo=' + demo + ']');
-      await page.waitForSelector('[data-scene=' + demo + '] .sx-phone');
-      if (demo === 'subs') {
-        await page.click('.sx-yes');
-        await page.waitForSelector('.sx-su-saved');
-      }
+    for (const left of [2, 1, 0]) {
+      await page.locator('[data-card]:not([inert]) [data-pot]').first().click();
+      assert.equal(await page.locator('[data-card]:not([inert])').count(), left ? 1 : 0);
     }
-    await page.locator('#timeline').press('End');
-    assert.equal(await page.locator('[data-so=auto]').textContent(), '39');
-    await page.locator('#timeline').press('Home');
-    assert.equal(await page.locator('[data-so=auto]').textContent(), '0');
-    await page.click('[data-demo=save]');
-    await page.click('.sx-add');
-    await page.waitForSelector('.sx-sp-lk');
+    assert.equal(await page.evaluate(() => document.activeElement.closest('[data-sorted]') !== null), true);
+    await page.click('[data-again]');
+    assert.equal(await page.locator('[data-card]:not([inert])').count(), 1);
     await page.click('[data-af-preset="2400"]');
-    await page.waitForSelector('#calc[data-state=no] .kira-ask[data-eyes=open]');
+    await page.waitForSelector('#calc[data-state=no]');
+    await page.waitForSelector('[data-scene=falls].dry');
     await page.fill('#af-price', '');
     await page.waitForSelector('#calc[data-state=idle]');
     await page.click('[data-af-preset="45"]');
-    await page.waitForSelector('#calc[data-state=yes] .kira-ask[data-eyes=squint]');
-    await page.locator('.pv-i').last().click();
-    await page.waitForSelector('.pv-i[aria-expanded=true] + p');
-    await page.click(width < 800 ? '#dock a[href="#roadmap"]' : '#links a[href="#roadmap"]');
+    await page.waitForSelector('#calc[data-state=yes]');
+    await page.waitForSelector('[data-scene=falls]:not(.dry)');
+    assert.equal(await page.locator('[data-out=spare]').textContent(), 'RM 1,360');
+    await page.click('#dock a[href="#roadmap"]');
     assert.equal(await page.locator('#plan-now [data-status=available] .milestone svg:visible').count(), 3);
     assert.equal(await page.locator('#roadmap [data-stage]:not(#plan-now) [data-status=available]').count(), 0);
     await page.locator('#plan-now summary').nth(1).press('Enter');

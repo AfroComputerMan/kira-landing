@@ -258,7 +258,7 @@ function mountAfford(root) {
 
 var fontsReady = Promise.all([
   document.fonts.load('800 1em "Bricolage Grotesque Variable"'), document.fonts.load('700 1em "Bricolage Grotesque Variable"'),
-  document.fonts.load('400 1em "Inter Variable"'), document.fonts.load('500 1em "Inter Variable"'), document.fonts.load('600 1em "Inter Variable"')
+  document.fonts.load('400 1em "Atkinson Hyperlegible Next Variable"'), document.fonts.load('500 1em "Atkinson Hyperlegible Next Variable"'), document.fonts.load('600 1em "Atkinson Hyperlegible Next Variable"')
 ]).then(function () { return document.fonts.ready; }).catch(function () {});
 
 export var Proto = {

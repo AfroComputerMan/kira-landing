@@ -2,6 +2,7 @@
 import { HS, ROWS } from '../../lib/statement.js';
 import { icons } from '../../scripts/scenes/icons.js';
 import { HOME } from '../../lib/home-copy';
+import Animal from './Animal.astro';
 import type { Lang } from '../../lib/i18n';
 
 interface Props { lang: Lang }
@@ -18,13 +19,13 @@ const spent = rows.reduce((sum, row) => sum + (row.wd ?? 0), 0);
 <section id="problem" aria-labelledby="problem-h">
   <div class="wrap split">
     <div>
-      <p class="chapter">02 / {tour.how}</p>
       <h2 id="problem-h">{problem.heading}</h2>
       <p class="lead">{phone.scan}</p>
       <p class="fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>{phone.storage}</p>
       <p class="summary">{tour.spent} <strong>RM {money(spent)}</strong></p>
     </div>
     <section id="phone" aria-label={tour.sample}>
+      <Animal is="reader" />
       <div class="paper">
         <div class="statement" lang="en">
           <div class="bank-head">
