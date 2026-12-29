@@ -1,4 +1,5 @@
 ---
+import Animal from './Animal.astro';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
 
@@ -8,30 +9,21 @@ const copy = HOME[lang];
 const icons = ['smartphone', 'shield-check', 'lock', 'cloud-off', 'eye'];
 ---
 <section id="privacy" aria-labelledby="privacy-h">
+  <Animal is="snake" />
   <div class="wrap split">
-    <div>
-      <p class="chapter">01 / {copy.hero.navPrivacy}</p>
+    <div class="vow">
       <h2 id="privacy-h">{copy.privacy.heading}</h2>
-      <div class="safe" data-depth aria-hidden="true">
-        <div class="vault">
-          <div class="door">
-            <div class="dial">{icons.map((icon, i) => <svg class="ic" hidden={!!i}><use href={`#i-${icon}`}/></svg>)}</div>
-          </div>
-        </div>
-        <div data-kira data-breathe data-eyes="wink-left" aria-hidden="true"></div>
-      </div>
+      <a class="policy-link" href={copy.policyHref}>{copy.policyLink}</a>
+      <Animal is="watcher" />
     </div>
-    <div class="pv-list">
+    <ul class="promises">
       {copy.privacy.items.map((item, i) => (
-        <div>
-          <button type="button" class="pv-i" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`promise-${i}`}>
-            <svg class="ic" aria-hidden="true"><use href={`#i-${icons[i]}`}/></svg>{item.title}
-            <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down" /></svg>
-          </button>
-          <p id={`promise-${i}`} hidden={i !== 0}>{item.body}</p>
-        </div>
+        <li>
+          <svg class="ic" aria-hidden="true"><use href={`#i-${icons[i]}`}/></svg>
+          <h3>{item.title}</h3>
+          <p>{item.body}</p>
+        </li>
       ))}
-      <a class="policy-link" href={copy.policyHref}>{copy.policyLink} <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-    </div>
+    </ul>
   </div>
 </section>

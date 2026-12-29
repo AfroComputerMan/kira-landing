@@ -1,8 +1,9 @@
 :root{
   color-scheme:light;color-scheme:only light;
-  --cream:#F7F3EC;--surface:#FFFFFF;--sand:#EFE8DC;--border:#E4DCCD;
-  --ink:#1B2420;--ink-2:#5B655F;--ink-muted:#646A65;
-  --jungle:#113f34;--forest:#1F5E45;--forest-d:#16463A;--forest-l:#DCEBE1;
+  --cream:#FFFAEF;--surface:#FFFFFF;--sand:#FFF2DD;--border:#E4DCCD;
+  --dawn:#FFDFC0;--meadow:#E4F0CF;--river:#D3EBE6;
+  --ink:#0E2A22;--ink-2:#324F45;--ink-muted:#646A65;
+  --jungle:#214B40;--forest:#15553F;--forest-d:#16463A;--forest-l:#DCEBE1;
   --orange:#E2703A;--orange-d:#A9481C;--orange-l:#FBE2D3;
   --blue:#4A78A8;--blue-ink:#2F5A85;--blue-l:#DCE7F2;
   --danger:#B33C36;--danger-l:#F8DEDA;
@@ -15,8 +16,8 @@
   --ease-fall:cubic-bezier(0.55,0.055,0.675,0.19);
   --ease-travel:cubic-bezier(0.45,0.05,0.25,1);
 
-  --font-display:"Bricolage Grotesque Variable","Inter Variable",system-ui,sans-serif;
-  --font-body:"Inter Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Bricolage Grotesque Variable",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible Next Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
   --bar-h:0px;
 }
 

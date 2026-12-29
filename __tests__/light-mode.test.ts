@@ -9,7 +9,7 @@ const globalCss = readFileSync(new URL('styles/global.css', srcDir), 'utf8');
 test('Base layout forces light mode and opts out of browser and extension auto-darkening', () => {
   assert.ok(base.includes('<meta name="color-scheme" content="only light" />'));
   assert.ok(base.includes('<meta name="darkreader-lock" />'));
-  assert.ok(base.includes('<meta name="theme-color" content="#F7F3EC" />'));
+  assert.ok(base.includes('<meta name="theme-color" content="#FFFAEF" />'));
 });
 
 test('global stylesheet locks root color-scheme and root canvas to light', () => {

@@ -1,4 +1,5 @@
 ---
+import { icons } from '../../scripts/scenes/icons.js';
 import mascot from '../kira.svg?url';
 import LangSwitch from '../LangSwitch.astro';
 import { HOME } from '../../lib/home-copy';
@@ -12,38 +13,33 @@ interface Props {
 const { lang, alternate } = Astro.props;
 const c = HOME[lang].hero;
 const links = [
-  ['privacy', c.navPrivacy, 'shield-check', c.navPrivacy],
-  ['problem', c.navProblem, 'file-text', c.scan],
+  ['privacy', c.navPrivacy, 'shield', c.navPrivacy],
+  ['problem', c.navProblem, 'scan-text', c.scan],
   ['sorting', c.navSorting, 'layers', c.navSorting],
-  ['afford', c.navAfford, 'calculator', c.calc],
-  ['roadmap', c.roadmap, 'map', c.plan],
-  ['faq', c.navFaq, 'help-circle', 'FAQ'],
-];
+  ['afford', c.navAfford, 'credit-card', c.calc],
+  ['roadmap', c.roadmap, 'calendar', c.plan],
+  ['faq', c.navFaq, 'circle-question-mark', 'FAQ'],
+] as const;
 ---
 
-<nav class="nav" id="nav" aria-label={c.navLabel}>
-  <a class="brand" href="#top"><img src={mascot} alt="" width="52" height="52">Kira Kira</a>
-  <div class="nav-links" id="links">
-    {links.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
-  </div>
-  <div class="nav-end">
+<div class="top">
+  <a class="brand" href="#top"><img src={mascot} alt="" width="44" height="44" />Kira Kira</a>
+  <div class="top-end">
     <LangSwitch lang={lang} alternate={alternate} />
-    <a class="cta" href="#join" data-cta="dock" aria-label={c.cta}>{c.join}</a>
-    <a class="cta" href="#join" data-cta="nav">{c.cta}<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    <a class="cta" href="#join" data-cta="nav" aria-label={c.cta}>{c.join}</a>
   </div>
-  <span class="progress" aria-hidden="true"></span>
-</nav>
+</div>
 
 <nav id="dock" aria-label={c.navLabel} inert>
   {links.map(([id, label, icon, short], i) => (
     <>
       {i === 3 && (
-        <a class="dock-home" href="#top" aria-label={c.home}>
-          <img src={mascot} width="44" height="44" alt=""/>{c.home}
+        <a class="add" href="#join" data-cta="dock" aria-label={c.cta}>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons.plus} />
         </a>
       )}
-      <a href={`#${id}`} aria-label={label}>
-        <svg class="ic" aria-hidden="true"><use href={`#i-${icon}`}/></svg>{short}
+      <a class="tab" href={`#${id}`} aria-label={label}>
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[icon]} />{short}
       </a>
     </>
   ))}

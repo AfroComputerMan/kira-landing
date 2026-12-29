@@ -1,4 +1,5 @@
 ---
+import Animal from './Animal.astro';
 import { afford } from '../../lib/afford';
 import { HOME } from '../../lib/home-copy';
 import type { Lang } from '../../lib/i18n';
@@ -9,45 +10,50 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = HOME[lang].afford;
-const idleTitle = afford({}, lang).title;
+const start = { income: '3800', loans: '900', other: '400', price: '650' };
+const first = afford(start, lang);
 ---
 
 <section id="afford" aria-labelledby="ask-h">
+  <svg class="flow" aria-hidden="true"><path class="water"/><path class="shine"/></svg>
+  <Animal is="rafter" />
   <div class="wrap">
-    <p class="chapter">04 / {HOME[lang].hero.navAfford}</p>
     <h2 id="ask-h">{c.heading}</h2>
     <p class="lead">{c.body}</p>
-    <div class="calc ph-no-capture" data-af-root data-state="idle" id="calc" role="group" aria-label={c.heading}>
-      <div class="calc-form">
-        {([['income', '3800'], ['loans', '900'], ['other', '400'], ['price', '650']] as const).map(([key, value]) => (
-          <div class="cf">
+    <div class="calc ph-no-capture" id="calc" role="group" aria-label={c.heading} data-state={first.state}>
+      <div class="bends">
+        {(['income', 'loans', 'other'] as const).map((key) => (
+          <div class="bend" data-bend={key}>
             <label for={`af-${key}`}>{c[key]}</label>
-            <span class="inp">RM<input id={`af-${key}`} data-af={key} type="text" inputmode="decimal" autocomplete="off" value={value} aria-describedby={`af-${key}-h`}/></span>
+            <span class="inp">RM<input id={`af-${key}`} data-af={key} type="text" inputmode="decimal" autocomplete="off" value={start[key]} aria-describedby={`af-${key}-h`}/></span>
             <small id={`af-${key}-h`}>{c[`${key}Help`]}</small>
           </div>
         ))}
-        <div class="presets" role="group" aria-label={c.presets}>
-          <button type="button" data-af-preset="45" aria-pressed="false">RM 45</button>
-          <button type="button" data-af-preset="650" aria-pressed="false">RM 650</button>
-          <button type="button" data-af-preset="2400" aria-pressed="false">RM 2,400</button>
+        <div class="bend" data-bend="everyday">
+          <p>{c.everyday}<strong data-out="everyday"></strong></p>
+          <small>{c.foot}</small>
+        </div>
+        <div class="bend" data-bend="spare">
+          <p>{c.free}<strong data-out="spare"></strong></p>
+        </div>
+        <div class="bend" data-bend="price">
+          <label for="af-price">{c.price}</label>
+          <span class="inp">RM<input id="af-price" data-af="price" type="text" inputmode="decimal" autocomplete="off" value={start.price} aria-describedby="af-price-h"/></span>
+          <small id="af-price-h">{c.priceHelp}</small>
+          <div class="presets" role="group" aria-label={c.presets}>
+            <button type="button" data-af-preset="45" aria-pressed="false">RM 45</button>
+            <button type="button" data-af-preset="650" aria-pressed="true">RM 650</button>
+            <button type="button" data-af-preset="2400" aria-pressed="false">RM 2,400</button>
+          </div>
         </div>
       </div>
-      <div class="calc-ans">
-        <div class="kira-ask" data-kira data-breathe aria-hidden="true"></div>
-        <p class="chapter">{c.answerBy}</p>
-        <div class="ans" aria-live="polite" data-af-result data-state="idle">
-          <strong class="ans-t" data-af-title>{idleTitle}</strong>
-          <p class="ans-r" data-af-reason></p>
-          <div class="abar" aria-hidden="true"><i class="b-com"></i><i class="b-eve"></i><i class="b-sp"><i class="b-price"></i></i></div>
-          <dl class="legend">
-            <div><dt><i class="k-com"></i>{c.committed}</dt><dd data-af-committed></dd></div>
-            <div><dt><i class="k-eve"></i>{c.everyday}</dt><dd data-af-everyday></dd></div>
-            <div><dt><i class="k-sp"></i>{c.free}</dt><dd data-af-left></dd></div>
-            <div><dt><i class="k-price"></i>{c.purchase}</dt><dd data-price-out></dd></div>
-          </dl>
+      <div class="ans">
+        <p>{c.answerBy}</p>
+        <div aria-live="polite">
+          <strong class="ans-t" data-out="title">{first.title}</strong>
+          <p data-out="reason">{first.reason}</p>
         </div>
-        <p class="ans-foot">{c.foot}</p>
-        <p class="ans-note"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>{c.note}</span></p>
+        <small>{c.note}</small>
       </div>
     </div>
   </div>

@@ -1,0 +1,13 @@
+---
+interface Props {
+  is: string;
+  x?: number;
+  y?: number;
+  size?: number;
+  shift?: [number, number];
+}
+
+const { is, x = 0, y = 0, size = 0.2, shift = [0, 0] } = Astro.props;
+---
+
+<svg class="animal" viewBox="0 0 1000 1000" data-animal={is} style={`--x:${x};--y:${y};--size:${size};--sx:${shift[0]};--sy:${shift[1]}`} aria-hidden="true"></svg>

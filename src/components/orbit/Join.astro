@@ -1,5 +1,6 @@
 ---
 import { HOME } from '../../lib/home-copy';
+import Animal from './Animal.astro';
 import type { Lang } from '../../lib/i18n';
 
 interface Props {
@@ -13,11 +14,7 @@ const c = HOME[lang].join;
 
 <section id="join" aria-labelledby="join-h">
   <div class="wrap split">
-    <div class="post" data-depth aria-hidden="true">
-      <div class="letter"></div>
-      <div data-kira data-eyes="open" data-breathe aria-hidden="true"></div>
-      <div class="envelope"><svg class="ic"><use href="#i-mail"/></svg></div>
-    </div>
+    <div class="perch"><Animal is="hang" /></div>
     <div class="invite">
       <h2 id="join-h">{c.heading}</h2>
       <p>{c.body}</p>
