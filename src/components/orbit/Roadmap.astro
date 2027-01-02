@@ -40,17 +40,17 @@ const stages = [
   {
     id: 'next', label: ms ? 'Seterusnya' : 'Next', items: [
       {
-        icon: 'file-text', status: 'planned',
+        icon: 'file-text', status: 'planned', target: 'Q2 2027',
         title: ms ? 'Cukai pendapatan dan pelepasan' : 'Income tax and reliefs',
         body: ms ? 'Jejaki perbelanjaan yang layak untuk pelepasan cukai. Bandingkan anggaran cukai pendapatan Malaysia dengan jumlah yang sudah dibayar untuk melihat baki cukai atau anggaran bayaran balik.' : 'Track expenses that qualify for tax relief. Compare your estimated Malaysian income tax with what you’ve already paid to see how much you may owe or get back as a refund.',
       },
       {
-        icon: 'receipt-text', status: 'building',
+        icon: 'receipt-text', status: 'building', target: 'Q1 2027',
         title: ms ? 'Imbas resit panjang' : 'Multi-photo receipts',
         body: ms ? 'Kami sedang membina cara untuk menggabungkan beberapa foto menjadi satu resit. Kami juga merancang kategori berasingan untuk setiap barang.' : 'We’re working on scanning a long receipt across several photos. Separate categories for each item are also planned.',
       },
       {
-        icon: 'credit-card', status: 'building',
+        icon: 'credit-card', status: 'building', target: 'Q1 2027',
         title: ms ? 'Ansuran kad' : 'Card instalments',
         body: ms ? 'Kami sedang membina penjejak bayaran bulanan sehingga ansuran terakhir. Bacaan tarikh akhir dan bayaran minimum daripada penyata masih dalam perancangan.' : 'We’re working on tracking monthly payments through the last instalment. Reading due dates and minimum payments from statements is planned separately.',
       },
@@ -60,7 +60,7 @@ const stages = [
         body: ms ? 'Bandingkan bayaran setiap hutang dengan satu pinjaman gabungan. Lihat kesan kadar faedah, fi dan tempoh pinjaman pada bayaran bulanan, jumlah faedah dan tarikh hutang selesai.' : 'Compare paying off debts separately with consolidating them into one loan. See how interest rates, fees and loan terms affect monthly payments, total interest and your payoff date.',
       },
       {
-        icon: 'landmark', status: 'planned',
+        icon: 'landmark', status: 'planned', target: 'Q2 2027',
         title: ms ? 'Penyata bank lain' : 'More bank statements',
         body: ms ? 'Kami merancang import fail penyata CIMB, Hong Leong Bank dan RHB tanpa perlu menyambungkan akaun.' : 'We plan to support statement files from CIMB, Hong Leong Bank and RHB. You won’t need to connect a bank account.',
       },
@@ -74,12 +74,17 @@ const stages = [
         body: ms ? 'Kami sedang meneliti import automatik daripada Interactive Brokers (IBKR), StashAway dan platform lain. Pantau pulangan pelaburan, simpanan dan hutang untuk melihat perubahan nilai bersih anda dari semasa ke semasa.' : 'We’re exploring automatic imports from Interactive Brokers (IBKR), StashAway and other platforms. Track investment returns alongside savings and debt to see how your net worth changes over time.',
       },
       {
-        icon: 'house', status: 'planned',
+        icon: 'file-text', status: 'planned', target: 'Q3 2027',
+        title: ms ? 'Import bajet daripada Excel' : 'Excel budget imports',
+        body: ms ? 'Kira akan membaca fail Excel pada telefon anda dan mencadangkan padanan lajur dengan medan bajet. Semak padanan sebelum mengimport. Formula yang disokong akan kekal berfungsi apabila anda mengubah bajet.' : 'Kira will read your Excel file on your phone and suggest how columns match your budget fields. Review the matches before importing. Supported formulas will keep working as you edit your budget.',
+      },
+      {
+        icon: 'house', status: 'planned', target: 'Q3 2027',
         title: ms ? 'Bajet isi rumah' : 'Household budgets',
         body: ms ? 'Bahagikan bil, semak siapa perlu membayar siapa dan rancang perbelanjaan bersama.' : 'Split bills, see who owes whom and plan spending together across your household.',
       },
       {
-        icon: 'laptop', status: 'planned',
+        icon: 'laptop', status: 'planned', target: 'Q4 2027',
         title: ms ? 'Aplikasi desktop' : 'Desktop app',
         body: ms ? 'Kami merancang untuk memperluas akses desktop dan menyegerakkan data dengan telefon melalui rangkaian tempatan anda.' : 'We plan to expand desktop access and let you sync with your phone over your home network.',
       },
@@ -117,7 +122,7 @@ const stages = [
                   <span>{item.title}
                     <span class="milestone">
                       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" set:html={icons[status[item.status][0]]} />
-                      {status[item.status][1]}
+                      {status[item.status][1]}{'target' in item && ` · ${ms ? item.target.replace('Q', 'S') : item.target}`}
                     </span>
                   </span>
                   <svg class="ic chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
@@ -131,7 +136,7 @@ const stages = [
           </div>
         ))}
       </div>
-      <small>{ms ? 'Disemak Dis 2026 · Tarikh belum ditetapkan' : 'Reviewed Dec 2026 · No release dates set'}</small>
+      <small>{ms ? 'Sasaran suku tahun boleh berubah.' : 'Target quarters may change.'}</small>
     </div>
   </div>
 </section>
